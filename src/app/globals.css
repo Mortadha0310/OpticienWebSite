@@ -78,6 +78,11 @@
 }
 
 @layer components {
+  /* Lining numerals for prices and figures set in the display serif. */
+  .font-display,
+  [class*="display-"] {
+    font-variant-numeric: lining-nums;
+  }
   .container-x {
     width: 100%;
     max-width: 1600px;

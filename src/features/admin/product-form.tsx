@@ -217,7 +217,7 @@ export function ProductForm({
           {variants.fields.length ? (
             <ul className="space-y-4">
               {variants.fields.map((field, i) => (
-                <li key={field.id} className="grid items-end gap-3 border border-line p-4 md:grid-cols-[1.2fr_90px_1fr_1fr_1fr_1fr_auto]">
+                <li key={field.id} className="grid items-end gap-3 border border-line p-4 sm:grid-cols-2 lg:grid-cols-3">
                   <Field label="Nom *" htmlFor={`v-${i}-name`} error={err(`variants.${i}.color_name`)}>
                     <Input id={`v-${i}-name`} {...register(`variants.${i}.color_name`)} />
                   </Field>

@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabaseEnv } from "./env";
 
@@ -10,6 +11,9 @@ import { getSupabaseEnv } from "./env";
 export async function createSupabaseServerClient() {
   const env = getSupabaseEnv();
   if (!env) throw new Error("Supabase n’est pas configuré (variables d’environnement manquantes).");
+  // Authenticated reads must run at request time only: the auth client checks
+  // token expiry with the current time, which cannot be part of a prerender.
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient(env.url, env.anonKey, {

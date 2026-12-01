@@ -88,23 +88,30 @@ export function LineReveal({
   italicLines?: number[];
 }) {
   const lines = text.split("\n").filter(Boolean);
+  // The visibility trigger sits on the (unclipped) heading itself: the masked
+  // lines are translated outside their overflow-hidden wrapper, so observing
+  // them directly would never report an intersection.
+  const MotionTag = MOTION_TAGS[Tag];
   const trigger = animateOnMount
-    ? { animate: { y: "0%" } }
-    : { whileInView: { y: "0%" }, viewport: { once: true, margin: "0px 0px -10% 0px" } };
+    ? { animate: "visible" }
+    : { whileInView: "visible", viewport: { once: true, margin: "0px 0px -8% 0px" } };
   return (
-    <Tag className={className}>
+    <MotionTag className={className} initial="hidden" {...trigger}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
           <motion.span
             className={cn("block", italicLines.includes(i) && "italic", lineClassName)}
-            initial={{ y: "110%" }}
-            {...trigger}
-            transition={{ duration: 1.2, ease: EASE, delay: delay + i * 0.12 }}
+            variants={{
+              hidden: { y: "110%" },
+              visible: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: delay + i * 0.12 } },
+            }}
           >
             {line}
           </motion.span>
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   );
 }
+
+const MOTION_TAGS = { h1: motion.h1, h2: motion.h2, h3: motion.h3, p: motion.p } as const;

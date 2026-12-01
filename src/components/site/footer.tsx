@@ -76,7 +76,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <p className="label-xs text-white/45">{t.footer.visit}</p>
             <div className="mt-5 space-y-3 text-sm text-white/80">
               {addressLines.length ? (
@@ -106,7 +106,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
             </div>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="col-span-2 md:col-span-3">
             <p className="label-xs text-white/45">{t.footer.hours}</p>
             {hours.length ? (
               <dl className="mt-5 space-y-1.5 text-sm">

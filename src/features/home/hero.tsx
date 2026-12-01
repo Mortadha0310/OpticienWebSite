@@ -51,13 +51,12 @@ export function Hero({ content, storeName }: { content: HeroContent; storeName: 
 
       {/* Vertical editorial label */}
       <motion.p
-        className="eyebrow pointer-events-none absolute start-[var(--gutter)] top-1/2 hidden origin-left -translate-y-1/2 -rotate-90 text-white/70 xl:block"
-        style={{ x: "-0.5rem" }}
+        className="eyebrow pointer-events-none absolute start-6 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-white/60 2xl:block"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 1 }}
       >
-        {content.eyebrow || storeName}
+        {storeName}
       </motion.p>
 
       {content.secondary_image_url ? (
