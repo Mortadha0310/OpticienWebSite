@@ -265,7 +265,7 @@ Solid, flat and square, with a slight press (1px down on active).
 A tag-white die-cut label with a brass eyelet whose hole shows the colour behind it (`hole` = the surface it sits on), a dashed perforation, and a drop shadow. It carries the frame's name, brand, reference, measurements (lens □ bridge temple) and price. Used on product cards, the product page summary and the hero, where it hangs tilted -2° off the pinned print.
 
 ### Bench Mat (signature)
-The drawn cutting mat behind every bench section: 40px fine grid, 200px major grid, numbered top and left edge rules in mono 9px, dashed 45° and 60° guides from the top-left. Drawn at 1:1, clipped by its section, never scaled.
+The drawn cutting mat behind every bench section: 40px fine grid, 200px major grid, numbered top and left edge rules in mono 9px (hidden below md, where the gutter is too tight to keep them clear of content), dashed 45° and 60° guides from the top-left with no text labels. Printing stays at the edges, never under or over content. Drawn at 1:1, clipped by its section, never scaled.
 
 ### Booking Ticket
 A one-row workshop-white strip (6px padding) holding name, phone and the brass submit button; becomes a confirmation line with a success-green check square once sent.

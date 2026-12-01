@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T22:00:19.968850+00:00",
+  "title": "Design System: Votre opticien",
+  "extensions": {
+    "colorMeta": {
+      "bench": {
+        "role": "primary",
+        "displayName": "Bench Green",
+        "canonical": "#1f3b34",
+        "tonalRamp": [
+          "#1f2e2a",
+          "#33514a",
+          "#45786b",
+          "#55a08d",
+          "#7db5a7",
+          "#a7c8c0",
+          "#cededa",
+          "#f0f4f3"
+        ],
+        "cssVariable": "--bench"
+      },
+      "bench-deep": {
+        "role": "primary",
+        "displayName": "Deep Bench",
+        "canonical": "#172e28",
+        "tonalRamp": [
+          "#1e2e2a",
+          "#32534a",
+          "#43796b",
+          "#52a28d",
+          "#7bb7a7",
+          "#a6cac0",
+          "#cedfda",
+          "#f0f4f3"
+        ],
+        "cssVariable": "--bench-deep"
+      },
+      "on-bench": {
+        "role": "primary",
+        "displayName": "Mat Print",
+        "canonical": "#eef2ee",
+        "tonalRamp": [
+          "#232923",
+          "#3c493c",
+          "#546954",
+          "#6a8a6a",
+          "#8da58d",
+          "#b0bfb0",
+          "#d3dad3",
+          "#f1f3f1"
+        ],
+        "cssVariable": "--on-bench"
+      },
+      "on-bench-muted": {
+        "role": "primary",
+        "displayName": "Faded Mat Print",
+        "canonical": "#a9bbb1",
+        "tonalRamp": [
+          "#242926",
+          "#3d4842",
+          "#55685d",
+          "#6c8879",
+          "#8ea498",
+          "#b1beb7",
+          "#d3d9d6",
+          "#f1f3f2"
+        ],
+        "cssVariable": "--on-bench-muted"
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Brass",
+        "canonical": "#b98a3e",
+        "tonalRamp": [
+          "#32291b",
+          "#5b482a",
+          "#876836",
+          "#b6883f",
+          "#c6a46c",
+          "#d3be9d",
+          "#e3d9c9",
+          "#f5f3ef"
+        ],
+        "cssVariable": "--accent"
+      },
+      "brass-lit": {
+        "role": "secondary",
+        "displayName": "Lit Brass",
+        "canonical": "#c99a4c",
+        "tonalRamp": [
+          "#33291a",
+          "#5c4928",
+          "#8a6933",
+          "#bb8a3a",
+          "#caa568",
+          "#d5bf9b",
+          "#e4dac8",
+          "#f6f3ef"
+        ],
+        "note": "Hard-coded hover value (#c99a4c) in brass buttons; no CSS variable yet."
+      },
+      "brass-ink": {
+        "role": "secondary",
+        "displayName": "Brass Ink",
+        "canonical": "#7a5a22",
+        "tonalRamp": [
+          "#342a19",
+          "#5e4a27",
+          "#8c6b31",
+          "#be8d37",
+          "#cca766",
+          "#d6c099",
+          "#e5dac8",
+          "#f6f3ef"
+        ],
+        "cssVariable": "--accent-ink"
+      },
+      "workshop-white": {
+        "role": "neutral",
+        "displayName": "Workshop White",
+        "canonical": "#f1f2ee",
+        "tonalRamp": [
+          "#282923",
+          "#46493c",
+          "#646954",
+          "#828a6a",
+          "#9fa58d",
+          "#bbbfb0",
+          "#d8dad3",
+          "#f3f3f1"
+        ],
+        "cssVariable": "--paper"
+      },
+      "steel-tray": {
+        "role": "neutral",
+        "displayName": "Steel Tray",
+        "canonical": "#e2e6e1",
+        "tonalRamp": [
+          "#252824",
+          "#40473e",
+          "#5a6657",
+          "#748570",
+          "#94a191",
+          "#b5bdb3",
+          "#d5d9d4",
+          "#f2f3f2"
+        ],
+        "cssVariable": "--sand"
+      },
+      "tag-white": {
+        "role": "neutral",
+        "displayName": "Tag White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ],
+        "cssVariable": "--white"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#121513",
+        "tonalRamp": [
+          "#242826",
+          "#3f4641",
+          "#58655c",
+          "#718477",
+          "#92a097",
+          "#b3bcb6",
+          "#d4d8d6",
+          "#f2f3f2"
+        ],
+        "cssVariable": "--ink"
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#56615b",
+        "tonalRamp": [
+          "#252826",
+          "#3f4542",
+          "#59635e",
+          "#73827a",
+          "#949e99",
+          "#b4bbb7",
+          "#d5d8d6",
+          "#f2f3f2"
+        ],
+        "cssVariable": "--stone"
+      },
+      "steel-rule": {
+        "role": "neutral",
+        "displayName": "Steel Rule",
+        "canonical": "#cfd6d1",
+        "tonalRamp": [
+          "#242825",
+          "#3e4641",
+          "#58655c",
+          "#718476",
+          "#92a096",
+          "#b3bcb6",
+          "#d4d8d5",
+          "#f2f3f2"
+        ],
+        "cssVariable": "--line"
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "canonical": "#a3392c",
+        "tonalRamp": [
+          "#341c19",
+          "#5e2c26",
+          "#8d3a30",
+          "#bf4536",
+          "#cd7065",
+          "#d79f98",
+          "#e5cbc8",
+          "#f6efef"
+        ],
+        "cssVariable": "--danger"
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "canonical": "#2f6b4f",
+        "tonalRamp": [
+          "#1d2f27",
+          "#2f5544",
+          "#3f7e60",
+          "#4ca97e",
+          "#76bc9b",
+          "#a3cdb9",
+          "#cce0d7",
+          "#f0f5f2"
+        ],
+        "cssVariable": "--success"
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Hero and page-intro titles on the bench."
+      },
+      "display-lg": {
+        "displayName": "Display LG",
+        "purpose": "Section titles, product name, footer closing line."
+      },
+      "display-md": {
+        "displayName": "Display MD",
+        "purpose": "Brand names, mega-menu titles, prose h2."
+      },
+      "display-sm": {
+        "displayName": "Display SM",
+        "purpose": "Service and feature titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Intros and prose in stone, 42-68ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons, nav and text links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column heads, filter groups, field labels; normal case."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Real figures only: measurements, references, prices, counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print-on-mat",
+        "value": "0 28px 40px -24px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
+        "purpose": "White-bordered prints pinned on bench sections."
+      },
+      {
+        "name": "print-on-paper",
+        "value": "0 22px 34px -24px rgb(0 0 0 / 0.45)",
+        "purpose": "Prints on workshop white."
+      },
+      {
+        "name": "tag-drop",
+        "value": "drop-shadow(0 10px 14px rgb(0 0 0 / 0.18)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12))",
+        "purpose": "Workshop tags (filter, follows the die-cut)."
+      },
+      {
+        "name": "brass-edge",
+        "value": "inset 0 -2px 0 rgb(0 0 0 / 0.18)",
+        "purpose": "Pressed lower lip of brass buttons."
+      },
+      {
+        "name": "panel",
+        "value": "0 24px 48px -32px rgb(0 0 0 / 0.35)",
+        "purpose": "Mega-menu panel."
+      },
+      {
+        "name": "toast",
+        "value": "0 12px 30px -12px rgb(0 0 0 / 0.35)",
+        "purpose": "Toasts."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for state transitions and set-down motion."
+      },
+      {
+        "name": "set-down",
+        "value": "translateY(-12..-18px) -> 0, 0.9-1s ease-out-expo",
+        "purpose": "Objects and sections settle into place; never start hidden."
+      },
+      {
+        "name": "image-settle",
+        "value": "scale(1.06) -> 1, 1.4s",
+        "purpose": "Photographs settle as they enter."
+      },
+      {
+        "name": "state",
+        "value": "300ms",
+        "purpose": "Button and link colour transitions."
+      },
+      {
+        "name": "card-hover",
+        "value": "700ms photo crossfade + 1.03 zoom; 500ms tag lift 6px",
+        "purpose": "Product card hover."
+      },
+      {
+        "name": "underline-draw",
+        "value": "background-size 0 -> 100% 1px, 450ms",
+        "purpose": "Nav link underline."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Brass Booking Button",
+      "kind": "button",
+      "refersTo": "button-brass",
+      "description": "The one booking action (Réserver un essai): brass, ink text, pressed lower lip.",
+      "html": "<button class=\"ds-btn-brass\">Réserver un essai <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-brass{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border:0;border-radius:0;background:var(--accent,#b98a3e);color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;letter-spacing:-.005em;box-shadow:inset 0 -2px 0 rgb(0 0 0/.18);cursor:pointer;transition:background-color .3s cubic-bezier(.16,1,.3,1)}.ds-btn-brass:hover{background:#c99a4c}.ds-btn-brass:active{transform:translateY(1px)}.ds-btn-brass:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action on light surfaces (product request); ink that hovers to bench green.",
+      "html": "<button class=\"ds-btn-primary\">Demander cette monture</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:0;background:var(--ink,#121513);color:var(--paper,#f1f2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .3s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:var(--bench,#1f3b34)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light surfaces; fills with ink on hover.",
+      "html": "<button class=\"ds-btn-outline\">Appeler</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:1px solid rgb(18 21 19/.7);border-radius:0;background:transparent;color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1)}.ds-btn-outline:hover{background:var(--ink,#121513);border-color:var(--ink,#121513);color:var(--paper,#f1f2ee)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+    },
+    {
+      "name": "Brass Text Link",
+      "kind": "custom",
+      "refersTo": "ui",
+      "description": "Section 'see all' and secondary links: 2px brass underline that turns ink on hover.",
+      "html": "<a href=\"#\" class=\"ds-link\">Toute la boutique →</a>",
+      "css": ".ds-link{font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;color:var(--ink,#121513);text-decoration:underline;text-decoration-color:var(--accent,#b98a3e);text-decoration-thickness:2px;text-underline-offset:.35em;transition:text-decoration-color .3s}.ds-link:hover{text-decoration-color:var(--ink,#121513)}.ds-link:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square tag-white field with a steel rule; ink stroke on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Votre nom\" />",
+      "css": ".ds-input{height:44px;width:100%;max-width:320px;padding:0 14px;border:1px solid var(--line,#cfd6d1);border-radius:0;background:#fff;color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;outline:none;transition:border-color .2s}.ds-input::placeholder{color:rgb(86 97 91/.8)}.ds-input:hover{border-color:var(--stone,#56615b)}.ds-input:focus-visible{border-color:var(--ink,#121513)}"
+    },
+    {
+      "name": "Product Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Ink block badge over product photos.",
+      "html": "<span class=\"ds-badge\">Nouveau</span> <span class=\"ds-badge\">Best-seller</span>",
+      "css": ".ds-badge{display:inline-block;padding:4px 8px;background:var(--ink,#121513);color:var(--paper,#f1f2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.75rem;font-weight:600;line-height:1}"
+    },
+    {
+      "name": "Workshop Tag",
+      "kind": "card",
+      "refersTo": "workshop-tag",
+      "description": "Signature die-cut tag with brass eyelet carrying name, brand, measurements and price.",
+      "html": "<div class=\"ds-tag-wrap\"><div class=\"ds-tag\"><span class=\"ds-eyelet\"></span><span class=\"ds-perf\"></span><div class=\"ds-tag-body\"><div class=\"ds-tag-row\"><div><div class=\"ds-tag-name\">Orsay</div><div class=\"ds-tag-brand\">Atelier Nord</div></div><span class=\"ds-fig ds-price\">189 €</span></div><div class=\"ds-tag-row ds-tag-foot\"><span class=\"ds-stock\"><i></i>Disponible</span><span class=\"ds-fig\">52□18 145</span></div></div></div></div>",
+      "css": ".ds-tag-wrap{width:280px;filter:drop-shadow(0 10px 14px rgb(0 0 0/.18)) drop-shadow(0 1px 1px rgb(0 0 0/.12));transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-tag-wrap:hover{transform:translateY(-6px)}.ds-tag{position:relative;background:#fff;padding-inline-start:40px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);}.ds-eyelet{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:9999px;background:var(--paper,#f1f2ee);border:3px solid var(--accent,#b98a3e);box-sizing:border-box}.ds-perf{position:absolute;top:12px;bottom:12px;left:32px;border-left:1px dashed var(--line,#cfd6d1)}.ds-tag-body{padding:14px 16px 14px 0}.ds-tag-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ds-tag-foot{align-items:center;margin-top:12px}.ds-tag-name{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}.ds-tag-brand{font-size:.875rem;color:var(--stone,#56615b);margin-top:2px}.ds-fig{font-family:var(--font-mono,'Martian Mono',ui-monospace,monospace);font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--stone,#56615b)}.ds-price{font-size:.875rem;font-weight:500;color:var(--ink,#121513)}.ds-stock{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--stone,#56615b)}.ds-stock i{width:8px;height:8px;border-radius:9999px;background:var(--success,#2f6b4f)}"
+    },
+    {
+      "name": "Bench Header",
+      "kind": "nav",
+      "refersTo": "bench",
+      "description": "Header on the bench with draw-in underlines, brass booking button and ruler ticks along its lower edge.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-logo\">Votre opticien</strong><nav><a href=\"#\" class=\"ds-nav-link\">Lunettes de vue</a><a href=\"#\" class=\"ds-nav-link\">Collections</a><a href=\"#\" class=\"ds-nav-link\">Marques</a></nav><a href=\"#\" class=\"ds-nav-cta\">Réserver un essai</a><span class=\"ds-ruler\"></span></header>",
+      "css": ".ds-nav{position:relative;display:flex;align-items:center;gap:32px;height:72px;padding:0 24px;background:var(--bench-deep,#172e28);color:var(--on-bench,#eef2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);}.ds-logo{font-weight:640;letter-spacing:-.02em}.ds-nav nav{display:flex;gap:28px;margin-inline-start:auto}.ds-nav-link{color:inherit;text-decoration:none;font-size:.9375rem;font-weight:500;padding-bottom:2px;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}.ds-nav-link:hover,.ds-nav-link:focus-visible{background-size:100% 1px;background-position:0 100%;outline:none}.ds-nav-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--accent,#b98a3e);color:var(--ink,#121513);font-size:.875rem;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 0 rgb(0 0 0/.18)}.ds-nav-cta:hover{background:#c99a4c}.ds-ruler{position:absolute;left:0;right:0;bottom:0;height:10px;color:var(--on-bench-muted,#a9bbb1);opacity:.45;background-image:linear-gradient(90deg,currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:40px 10px,8px 4px;background-repeat:repeat-x}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Optician's Workbench",
+    "overview": "The site is the bench an optician works at. The chrome of the site (header, hero, page intros, service band, closing band, footer) is a bench-green cutting mat with its printed grid, numbered edge rules and 45/60 degree angle guides. Reading surfaces are a cool workshop white with a steel-tray grey for photo wells and alternating bands. On that ground, things are set down: photographs as white-bordered prints pinned with a brass pin, frames tagged with a die-cut workshop tag carrying a brass eyelet and the frame's real measurements in mono figures.\n\nDensity is calm and confident: generous section padding, a 12-column grid inside a wide container, and narrowed Archivo headlines set tight in normal case. Expertise is shown through precise data (lens, bridge, temple in millimetres; references; prices), never through decoration. Brass is the only warm note and it is spent on eyelets, pins, the booking action and link underlines.\n\nThe world deliberately rejects the category default it replaced: a cream luxury-editorial page with italic serif headlines over a row of equal cards. Corners are square everywhere except the round hardware (eyelets, pins, status dots, colour swatches).",
+    "keyCharacteristics": [
+      "Bench-green cutting mat owns the frame of every page; workshop white owns reading.",
+      "Square corners and 1px steel rules; millimetre ruler ticks as edge dividers.",
+      "Narrowed variable Archivo for headlines, Martian Mono only for real figures.",
+      "Workshop tag with brass eyelet as the signature product label.",
+      "Motion is \"set down on the bench\": a short drop and settle, never hiding content."
+    ],
+    "rules": [
+      {
+        "name": "The Bench Frames, Paper Reads Rule",
+        "body": "Bench green is for the page's frame and its persuasion bands; long reading, catalogue grids and forms sit on workshop white. A bench section of any size carries the drawn mat.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Is Hardware Rule",
+        "body": "Brass appears as physical hardware (eyelet, pin, underline) or as the one booking action. It is never a background band, a large fill, or body text on light surfaces (use brass-ink there).",
+        "section": "colors"
+      },
+      {
+        "name": "The Admin Palette Rule",
+        "body": "Six roles (background, surface, text, muted, accent, border) are overridable from the admin and map to workshop-white, steel-tray, ink, stone, brass and steel-rule. New UI must read colours through those variables, never hard-code them; the bench greens are not admin-overridable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Figures Rule",
+        "body": "Martian Mono is used only for real data: measurements, references, prices, counts, mat numerals. Never for headings, labels or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Normal Case Rule",
+        "body": "Headlines and labels are normal case with zero or negative tracking. No uppercase tracked labels and no kicker line above a heading on storefront surfaces; a section is a title plus at most one line of intro.",
+        "section": "typography"
+      },
+      {
+        "name": "The Set-Down Rule",
+        "body": "Only objects that could lie on a bench (print, tag, pin) cast shadows. Cards, sections and buttons do not lift on hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the frame of each page on bench green with the drawn mat, and the reading on workshop white.",
+      "Do show every frame's real measurements, reference and price in Martian Mono on a workshop tag.",
+      "Do keep corners square; reserve round shapes for eyelets, pins, dots and swatches.",
+      "Do spend brass on hardware and the one booking action; use brass-ink when brass must be read on a light surface.",
+      "Do divide with 1px steel rules, and mark bench edges with the millimetre ruler.",
+      "Do animate by setting down: a 12–18px drop and settle on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)), visible from first paint, respecting reduced motion."
+    ],
+    "donts": [
+      "Don't return to the cream luxury-editorial look: no italic serif headlines, no row of equal floating cards as the hero.",
+      "Don't put an uppercase tracked kicker or eyebrow above headings on storefront surfaces.",
+      "Don't use Martian Mono for anything that is not a real figure.",
+      "Don't round buttons, inputs, tags, images or panels.",
+      "Don't lift cards or sections with hover shadows; only prints and tags cast shadows.",
+      "Don't invent figures, testimonials or stock data to fill a tag or a band.",
+      "Don't hard-code the six admin-overridable colours; read them through their variables."
+    ]
+  }
+}
