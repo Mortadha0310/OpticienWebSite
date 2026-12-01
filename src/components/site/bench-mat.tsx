@@ -45,12 +45,18 @@ export function BenchMat({ className, id = "mat" }: { className?: string; id?: s
         <line x1={0} y1={0} x2={H} y2={H} />
         <line x1={0} y1={0} x2={Math.round(H * Math.tan(Math.PI / 6))} y2={H} />
       </g>
-      <g fill="var(--on-bench-muted)" fillOpacity="0.55" fontFamily="var(--font-mono)" fontSize="9" stroke="var(--on-bench-muted)" strokeOpacity="0.5">
+      {/* Edge rules stay in the margin: hidden on narrow screens where the
+          gutter is too tight to keep the numerals clear of the content. */}
+      <g
+        className="max-md:hidden"
+        fill="var(--on-bench-muted)"
+        fillOpacity="0.55"
+        fontFamily="var(--font-mono)"
+        fontSize="9"
+        stroke="var(--on-bench-muted)"
+        strokeOpacity="0.5"
+      >
         {ticks}
-      </g>
-      <g fill="var(--on-bench-muted)" fillOpacity="0.45" fontFamily="var(--font-mono)" fontSize="9">
-        <text x={UNIT * 7 + 8} y={UNIT * 7 - 4}>45°</text>
-        <text x={Math.round(UNIT * 7 * Math.tan(Math.PI / 6)) + 8} y={UNIT * 7}>60°</text>
       </g>
     </svg>
   );

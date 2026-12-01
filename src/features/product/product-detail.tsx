@@ -205,9 +205,12 @@ export function ProductDetail({
       </div>
 
       {/* Mobile: the action stays at hand while the visitor scrolls the photos. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-14px_rgb(0_0_0/0.35)] md:hidden">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{product.name}</p>
+          <p className="truncate text-sm font-semibold">
+            {product.name}
+            {code ? <span className="figure ms-2 font-normal text-stone">{code}</span> : null}
+          </p>
           <PriceTag
             product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
             currency={currency}
