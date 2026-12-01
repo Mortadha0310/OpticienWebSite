@@ -10,6 +10,8 @@ import { frameCode, formatPrice } from "@/lib/utils";
 import type { HeroContent } from "@/lib/validation/homepage";
 import type { ProductCard } from "@/types/models";
 import { BookingTicket } from "./booking-ticket";
+import { BenchMat } from "@/components/site/bench-mat";
+import { WorkshopTag } from "@/components/site/workshop-tag";
 
 /**
  * The bench: headline, a working booking ticket, and one real frame laid on
@@ -21,12 +23,14 @@ export function Hero({
   frame,
   currency,
   whatsappHref,
+  demo = false,
 }: {
   content: HeroContent;
   storeName: string;
   frame: ProductCard | null;
   currency: string;
   whatsappHref: string | null;
+  demo?: boolean;
 }) {
   const reduce = useReducedMotion();
   const title = content.title || storeName;
@@ -46,6 +50,7 @@ export function Hero({
 
   return (
     <section data-hero aria-label={storeName} className="bench relative isolate overflow-hidden">
+      <BenchMat id="hero-mat" />
       <div className="container-x grid gap-12 pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 lg:min-h-[min(92svh,860px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+2rem)]">
         <div className="lg:col-span-7">
           <h1 className="display-xl max-w-[13ch] text-on-bench">
@@ -99,33 +104,34 @@ export function Hero({
                   className="object-cover"
                 />
               </div>
-              <span aria-hidden className="eyelet absolute start-1/2 top-0 -translate-x-1/2 -translate-y-1/2" />
+              <span aria-hidden className="absolute start-1/2 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-ink bg-accent" />
             </div>
           </motion.figure>
 
           {frame ? (
             <motion.div
               {...setDown(0.45)}
-              className="absolute -bottom-6 start-0 w-[min(17rem,78%)] -rotate-2 sm:start-[-1.5rem] lg:-bottom-8 lg:start-[-3rem]"
+              className="absolute -bottom-7 start-0 w-[min(19rem,86%)] -rotate-2 sm:start-[-1.5rem] lg:-bottom-9 lg:start-[-3.5rem]"
             >
-              <Link
-                href={`/produit/${frame.slug}`}
-                className="group relative block bg-paper p-4 pt-6 text-ink shadow-[0_18px_30px_-18px_rgb(0_0_0/0.7)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1"
-              >
-                <span aria-hidden className="eyelet absolute start-4 top-2.5" />
-                <span className="block text-[1.125rem] font-semibold leading-tight tracking-[-0.01em]">{frame.name}</span>
-                {frame.brand ? <span className="mt-0.5 block text-sm text-stone">{frame.brand.name}</span> : null}
-                <span className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
-                  <span className="figure text-stone">
-                    {code ? <span className="block text-ink">{code}</span> : null}
-                    <span className="block">Réf. {frame.reference}</span>
+              <WorkshopTag hole="var(--bench)" className="text-ink">
+                <Link href={`/produit/${frame.slug}`} className="group block py-4 pe-5">
+                  <span className="block text-[1.125rem] font-semibold leading-tight tracking-[-0.01em]">{frame.name}</span>
+                  {frame.brand ? <span className="mt-0.5 block text-sm text-stone">{frame.brand.name}</span> : null}
+                  <span className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
+                    <span className="figure text-stone">
+                      {code ? <span className="block text-ink">{code}</span> : null}
+                      <span className="block">Réf. {frame.reference}</span>
+                    </span>
+                    <span className="text-end">
+                      <span className="figure block text-[0.875rem] text-ink">{formatPrice(frame.effective_price, currency)}</span>
+                      {demo ? <span className="block text-[0.75rem] text-stone">prix d’exemple</span> : null}
+                    </span>
                   </span>
-                  <span className="figure text-[0.875rem] text-ink">{formatPrice(frame.effective_price, currency)}</span>
-                </span>
-                <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
-                  Voir la monture <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2.25} />
-                </span>
-              </Link>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
+                    Voir la monture <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2.25} />
+                  </span>
+                </Link>
+              </WorkshopTag>
             </motion.div>
           ) : null}
         </div>

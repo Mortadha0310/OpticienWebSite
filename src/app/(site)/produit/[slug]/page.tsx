@@ -69,8 +69,8 @@ async function ProductContent({ params }: { params: Props["params"] }) {
         )}
       />
       <ProductViewTracker productId={product.id} />
-      <div className="container-x pb-20 pt-8 md:pt-12">
-        <Breadcrumbs items={crumbs} className="mb-8 md:mb-12" />
+      <div className="container-x pb-28 pt-4 md:pb-20 md:pt-12">
+        <Breadcrumbs items={crumbs} className="mb-4 md:mb-12" />
         <ProductDetail product={product} currency={settings.currency} whatsapp={settings.whatsapp} phone={settings.phone} productUrl={url} />
       </div>
       <Suspense fallback={null}>

@@ -62,11 +62,15 @@ const THEME_VARS: Record<keyof ThemeColors, string> = {
   border: "--line",
 };
 
+/** Values of the first (cream) palette: stored by older admin saves, never re-applied. */
+const LEGACY_DEFAULTS = new Set(["#F8F7F4", "#EFECE6", "#171717", "#77736D", "#A78C69", "#E7E3DC"]);
+
 /** Injects the colour palette configured in the admin (validated hex values only). */
 async function ThemeStyle() {
   const { theme } = await getSiteSettings();
   const declarations = (Object.keys(THEME_VARS) as (keyof ThemeColors)[])
     .filter((key) => typeof theme[key] === "string" && HEX.test(theme[key] as string))
+    .filter((key) => !LEGACY_DEFAULTS.has(String(theme[key]).toUpperCase()))
     .map((key) => `${THEME_VARS[key]}:${theme[key]};`)
     .join("");
   if (!declarations) return null;

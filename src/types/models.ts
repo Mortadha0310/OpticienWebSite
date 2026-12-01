@@ -154,6 +154,7 @@ export interface SiteSettings {
   seo_title: string | null;
   seo_description: string | null;
   about_content: AboutContent;
+  demo_notice: boolean;
 }
 
 export interface CatalogFacets {

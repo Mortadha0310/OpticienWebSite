@@ -23,4 +23,5 @@ export interface HeaderData {
   contactHref: string;
   whatsappHref: string | null;
   searchSuggestions: NavLinkItem[];
+  demoNotice: boolean;
 }

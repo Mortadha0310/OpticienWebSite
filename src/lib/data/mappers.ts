@@ -191,6 +191,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   seo_title: null,
   seo_description: null,
   about_content: {},
+  demo_notice: false,
 };
 
 export function mapSettings(r: Row | null): SiteSettings {
@@ -220,5 +221,6 @@ export function mapSettings(r: Row | null): SiteSettings {
     seo_title: strOrNull(r.seo_title),
     seo_description: strOrNull(r.seo_description),
     about_content: obj(r.about_content) as SiteSettings["about_content"],
+    demo_notice: r.demo_notice === true,
   };
 }

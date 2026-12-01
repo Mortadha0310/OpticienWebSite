@@ -62,7 +62,7 @@ export function ProductGallery({
             <button
               key={img.id}
               type="button"
-              className="relative aspect-[4/5] w-full shrink-0 snap-center bg-sand"
+              className="relative aspect-[5/4] w-full shrink-0 snap-center bg-sand"
               onClick={() => setViewer(true)}
               aria-label={`Agrandir l’image ${i + 1}`}
             >

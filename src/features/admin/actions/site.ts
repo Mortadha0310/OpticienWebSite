@@ -31,7 +31,19 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
     if (!parsed.success) return { ok: false, error: "Merci de corriger les champs signalés.", fieldErrors: zodFieldErrors(parsed.error) };
     const data = parsed.data;
     const socials = Object.fromEntries(Object.entries(data.socials).filter(([, v]) => !!v));
-    const theme = Object.fromEntries(Object.entries(data.theme).filter(([, v]) => !!v));
+    // Only colours that differ from the design's palette are stored, so the
+    // defaults keep following the design system.
+    const DESIGN_DEFAULTS: Record<string, string> = {
+      background: "#F1F2EE",
+      surface: "#E2E6E1",
+      text: "#121513",
+      muted: "#56615B",
+      accent: "#B98A3E",
+      border: "#CFD6D1",
+    };
+    const theme = Object.fromEntries(
+      Object.entries(data.theme).filter(([k, v]) => !!v && String(v).toUpperCase() !== DESIGN_DEFAULTS[k]),
+    );
     const { error } = await supabase
       .from("site_settings")
       .update({ ...data, socials, theme, opening_hours: data.opening_hours.filter((h) => h.day) })

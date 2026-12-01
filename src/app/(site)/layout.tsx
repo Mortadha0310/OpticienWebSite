@@ -106,10 +106,14 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       { label: t.nav.collections, href: "/collections" },
       { label: t.nav.brands, href: "/marques" },
     ],
+    demoNotice: settings.demo_notice,
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div
+      className="flex min-h-dvh flex-col"
+      style={settings.demo_notice ? ({ "--header-h": "100px" } as React.CSSProperties) : undefined}
+    >
       <a
         href="#contenu"
         className="sr-only z-[60] bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:start-4 focus:top-4"

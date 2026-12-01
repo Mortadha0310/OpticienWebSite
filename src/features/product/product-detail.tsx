@@ -16,6 +16,7 @@ import { t } from "@/i18n";
 import type { ProductDetail as Product } from "@/types/models";
 import { ProductGallery } from "./gallery";
 import { FrameDiagram } from "./frame-diagram";
+import { WorkshopTag } from "@/components/site/workshop-tag";
 
 export function ProductDetail({
   product,
@@ -65,16 +66,16 @@ export function ProductDetail({
   const hasDimensions = [product.frame_width, product.lens_width, product.bridge_width, product.temple_length].some((v) => v != null);
 
   return (
-    <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
+    <div className="grid gap-5 md:grid-cols-12 md:gap-8 lg:gap-16">
       <div className="md:col-span-7">
         <ProductGallery images={product.images} name={product.name} index={imageIndex} onIndexChange={setImageIndex} />
       </div>
 
       <div className="md:col-span-5">
         <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-          <motion.div initial={{ y: -10 }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }}>
+          <motion.div initial={{ y: -10 }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }} className="flex flex-col">
             <ProductBadges product={product} />
-            <h1 className="display-lg mt-4">{product.name}</h1>
+            <h1 className="display-lg mt-3 md:mt-4">{product.name}</h1>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-stone">
               {product.brand ? (
                 <Link href={`/marques/${product.brand.slug}`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-ink">
@@ -87,8 +88,8 @@ export function ProductDetail({
             </p>
 
             {/* The workshop tag: price, availability and the frame code. */}
-            <div className="relative mt-8 border border-line bg-white p-5">
-              <span aria-hidden className="eyelet absolute -top-[5px] start-5" />
+            <WorkshopTag hole="var(--paper)" className="mt-5 md:mt-8">
+              <div className="py-4 pe-5">
               <div className="flex items-end justify-between gap-6">
                 <PriceTag
                   product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
@@ -103,10 +104,11 @@ export function ProductDetail({
                   <span className="figure text-[0.9375rem] text-ink">{code}</span>
                 </div>
               ) : null}
-            </div>
+              </div>
+            </WorkshopTag>
 
             {product.variants.length > 0 ? (
-              <div className="mt-8">
+              <div className="mt-8 max-md:order-1">
                 <p className="text-[0.9375rem] font-semibold">
                   {t.product.colors} <span className="font-normal text-stone">— {variant?.color_name}</span>
                 </p>
@@ -135,7 +137,7 @@ export function ProductDetail({
               </div>
             ) : null}
 
-            <div className="mt-10 grid gap-3">
+            <div className="mt-5 grid gap-3 md:mt-10">
               {wa ? (
                 <Button asChild size="lg" className="w-full">
                   <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { productId: product.id })}>
@@ -163,7 +165,7 @@ export function ProductDetail({
               </div>
             </div>
 
-            <div className="mt-10 border-t border-line">
+            <div className="mt-10 border-t border-line max-md:order-2">
               {product.description ? (
                 <Disclosure title="Description" defaultOpen>
                   <p className="whitespace-pre-line leading-relaxed text-stone">{product.description}</p>
@@ -200,6 +202,37 @@ export function ProductDetail({
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Mobile: the action stays at hand while the visitor scrolls the photos. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold">{product.name}</p>
+          <PriceTag
+            product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
+            currency={currency}
+            className="text-[0.875rem]"
+          />
+        </div>
+        {wa ? (
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("whatsapp_click", { productId: product.id })}
+            className="inline-flex h-11 shrink-0 items-center gap-2 bg-ink px-4 text-[0.9375rem] font-semibold text-paper"
+          >
+            <WhatsAppIcon className="size-4" /> Demander
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setFormOpen(true)}
+            className="inline-flex h-11 shrink-0 items-center gap-2 bg-ink px-4 text-[0.9375rem] font-semibold text-paper"
+          >
+            <Mail className="size-4" /> Demander
+          </button>
+        )}
       </div>
 
       <Dialog open={formOpen} onOpenChange={setFormOpen}>

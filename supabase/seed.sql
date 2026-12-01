@@ -140,6 +140,11 @@ set content = content || jsonb_build_object('items', (
 ))
 where key = 'featured_collections';
 
+-- Show the "demo catalogue" notice while this content is live, and keep the
+-- social gallery hidden until real posts are added in the admin.
+update public.site_settings set demo_notice = true where id = 1;
+update public.homepage_sections set is_active = false where key = 'social';
+
 -- =============================================================================
 --  RESET (run manually to remove the demo catalogue before going live)
 -- =============================================================================

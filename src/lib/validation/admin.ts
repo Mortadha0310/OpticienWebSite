@@ -230,6 +230,7 @@ export const settingsSchema = z.object({
   theme: z.object({ background: hex, surface: hex, text: hex, muted: hex, accent: hex, border: hex }),
   seo_title: optionalText(70),
   seo_description: optionalText(170),
+  demo_notice: z.boolean(),
   about_content: z.object({
     title: optionalText(120),
     intro: optionalText(400),

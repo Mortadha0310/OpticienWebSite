@@ -317,9 +317,13 @@ create table if not exists public.site_settings (
   seo_title              text,
   seo_description        text,
   about_content          jsonb not null default '{}'::jsonb,
+  demo_notice            boolean not null default false,
   created_at             timestamptz not null default now(),
   updated_at             timestamptz not null default now()
 );
+
+-- Added after the first release: shows a "demo catalogue" notice on the site.
+alter table public.site_settings add column if not exists demo_notice boolean not null default false;
 
 -- -----------------------------------------------------------------------------
 -- Analytics
@@ -563,12 +567,12 @@ on conflict (id) do nothing;
 
 insert into public.homepage_sections (key, label, sort_order, content) values
   ('hero', 'Hero', 10, '{"eyebrow": "", "title": "Vos lunettes,\nchoisies et ajustées ici.", "subtitle": "Examen de vue sur place, atelier de montage et d’ajustement, marques rares et conseil adapté à votre visage : tout se passe chez un opticien indépendant.", "primary_cta_label": "Réserver un essai", "primary_cta_href": "/contact", "secondary_cta_label": "Voir les montures", "secondary_cta_href": "/boutique", "image_url": "", "secondary_image_url": ""}'),
-  ('services', 'Services', 20, '{"eyebrow": "", "title": "Ce que fait l’atelier", "items": [{"title": "Examen de vue sur place", "body": "Un opticien contrôle votre vue et prend vos mesures en boutique avant de vous conseiller des verres."}, {"title": "Montage et ajustement", "body": "Montage des verres, ajustement de la monture à votre visage et petites réparations sont faits ici, dans notre atelier."}, {"title": "Marques rares", "body": "Des créateurs que l’on ne trouve pas ailleurs en ville, aux côtés de montures accessibles pour tous les jours."}, {"title": "Conseil visage et style", "body": "Nous essayons avec vous les formes, les matières et les couleurs qui vont à votre visage et à votre façon de vivre."}]}'),
-  ('bestsellers', 'Sur l’établi', 30, '{"eyebrow": "", "title": "Sur l’établi", "mode": "bestsellers", "product_ids": []}'),
+  ('bestsellers', 'Sur l’établi', 20, '{"eyebrow": "", "title": "Sur l’établi", "mode": "bestsellers", "product_ids": []}'),
+  ('services', 'Services', 30, '{"eyebrow": "", "title": "Ce que fait l’atelier", "items": [{"title": "Examen de vue sur place", "body": "Un opticien contrôle votre vue et prend vos mesures en boutique avant de vous conseiller des verres."}, {"title": "Montage et ajustement", "body": "Montage des verres, ajustement de la monture à votre visage et petites réparations sont faits ici, dans notre atelier."}, {"title": "Marques rares", "body": "Des créateurs que l’on ne trouve pas ailleurs en ville, aux côtés de montures accessibles pour tous les jours."}, {"title": "Conseil visage et style", "body": "Nous essayons avec vous les formes, les matières et les couleurs qui vont à votre visage et à votre façon de vivre."}]}'),
   ('featured_collections', 'Collections à la une', 40, '{"eyebrow": "", "title": "Collections", "items": []}'),
   ('editorial', 'La boutique', 50, '{"eyebrow": "", "title": "Un opticien indépendant, un atelier sur place", "body": "Chaque monture est choisie pour la qualité de ses matériaux, la justesse de ses proportions et son confort au quotidien. En boutique, nous prenons le temps de comprendre votre vue, votre visage et votre style.", "image_url": "", "cta_label": "", "cta_href": ""}'),
-  ('brands', 'Marques à la une', 60, '{"eyebrow": "", "title": "Marques rares et montures de tous les jours"}'),
-  ('promo', 'Bannière promotionnelle', 70, '{"eyebrow": "", "title": "Les nouveautés de la saison", "body": "Découvrez les dernières montures arrivées en boutique.", "cta_label": "Voir les nouveautés", "cta_href": "/boutique?nouveautes=1", "image_url": ""}'),
+  ('promo', 'Bannière promotionnelle', 60, '{"eyebrow": "", "title": "Les nouveautés de la saison", "body": "Découvrez les dernières montures arrivées en boutique.", "cta_label": "Voir les nouveautés", "cta_href": "/boutique?nouveautes=1", "image_url": ""}'),
+  ('brands', 'Marques à la une', 70, '{"eyebrow": "", "title": "Marques rares et montures de tous les jours"}'),
   ('social', 'Galerie sociale', 80, '{"eyebrow": "", "title": "Suivez l’atelier", "handle": "", "images": []}')
 on conflict (key) do nothing;
 

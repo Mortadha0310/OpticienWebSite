@@ -75,7 +75,13 @@ export function Header({ data }: { data: HeaderData }) {
           className="relative text-[var(--hdr-fg)] backdrop-blur-md transition-[background-color,color] duration-500"
           style={{ backgroundColor: "var(--hdr-bg)" }}
         >
-          <div className="container-x flex h-[var(--header-h)] items-center gap-6">
+          {data.demoNotice ? (
+            <p className="flex h-7 items-center justify-center bg-accent px-4 text-center text-[0.75rem] font-semibold leading-none text-ink">
+              <span className="sm:hidden">Catalogue de démonstration (contenus fictifs)</span>
+              <span className="hidden sm:inline">Catalogue de démonstration : produits, marques et photos fictifs, à remplacer.</span>
+            </p>
+          ) : null}
+          <div className="container-x flex h-[72px] items-center gap-6">
             <button
               type="button"
               className="-ms-2 grid size-10 place-items-center lg:hidden"

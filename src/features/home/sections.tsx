@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Eye, Gem, ScanFace, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BenchMat } from "@/components/site/bench-mat";
+import { STATION_DRAWINGS } from "./station-drawings";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ImageReveal, Reveal } from "@/components/site/motion";
 import { SmartImage } from "@/components/ui/smart-image";
@@ -37,44 +39,40 @@ export async function Bestsellers({ content, settings }: { content: BestsellersC
   );
 }
 
-/** The four confirmed services, as the workshop's stations. */
-const STATION_ICONS = [Eye, Wrench, Gem, ScanFace];
-
+/** The four confirmed services, as the stations of the workshop, on the bench. */
 export function Services({ content }: { content: ServicesContent }) {
   const items = content.items.filter((i) => i.title);
   if (!items.length) return null;
   return (
-    <section className="py-20 md:py-28" aria-label={content.title}>
+    <section className="bench relative isolate overflow-hidden py-20 md:py-28" aria-label={content.title}>
+      <BenchMat id="services-mat" />
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
-            <SectionHeading title={content.title || "L’atelier"} />
-            <Reveal delay={0.1}>
+            <SectionHeading title={content.title || "L’atelier"} tone="bench" />
+            <Reveal>
               <Link
                 href="/contact"
-                className="mt-8 inline-flex h-11 items-center gap-2 bg-ink px-5 text-[0.9375rem] font-semibold text-paper transition-colors hover:bg-bench"
+                className="mt-8 inline-flex h-12 items-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c]"
               >
                 Prendre rendez-vous <ArrowRight className="size-4" strokeWidth={2} />
               </Link>
             </Reveal>
           </div>
         </div>
-        <ul className="border-t-2 border-ink lg:col-span-8">
+        <ul className="border-t-2 border-on-bench/70 lg:col-span-8">
           {items.map((item, i) => {
-            const Icon = STATION_ICONS[i % STATION_ICONS.length]!;
+            const Drawing = STATION_DRAWINGS[i % STATION_DRAWINGS.length]!;
             return (
               <Reveal
                 as="li"
                 key={item.title}
                 delay={i * 0.04}
-                y={12}
-                className="grid grid-cols-[2.75rem_1fr] gap-x-5 gap-y-2 border-b border-line py-7 md:grid-cols-[3rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-9"
+                className="grid grid-cols-[3.5rem_1fr] gap-x-5 gap-y-2 border-b border-[var(--bench-line-strong)] py-7 md:grid-cols-[4.5rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-9"
               >
-                <span className="grid size-11 place-items-center bg-bench text-on-bench md:size-12">
-                  <Icon className="size-5" strokeWidth={1.75} />
-                </span>
+                <Drawing className="size-14 text-accent md:size-[4.5rem]" />
                 <h3 className="display-sm self-center">{item.title}</h3>
-                <p className="col-start-2 leading-relaxed text-stone md:col-start-3 md:self-center">{item.body}</p>
+                <p className="col-start-2 leading-relaxed text-on-bench-muted md:col-start-3 md:self-center">{item.body}</p>
               </Reveal>
             );
           })}
@@ -87,10 +85,10 @@ export function Services({ content }: { content: ServicesContent }) {
 export function Editorial({ content }: { content: EditorialContent }) {
   if (!content.title && !content.body) return null;
   return (
-    <section className="bench py-20 md:py-28" aria-label={content.title.replace(/\n/g, " ")}>
+    <section className="py-20 md:py-28" aria-label={content.title.replace(/\n/g, " ")}>
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6 lg:col-start-1">
-          <div className="bg-white p-2.5 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6)]">
+          <div className="bg-white p-2.5 shadow-[0_22px_34px_-24px_rgb(0_0_0/0.45)]">
             <ImageReveal className="aspect-[5/4] bg-sand">
               <SmartImage src={content.image_url} alt="" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </ImageReveal>
@@ -99,10 +97,10 @@ export function Editorial({ content }: { content: EditorialContent }) {
         <div className="lg:col-span-5 lg:col-start-8">
           <Reveal>
             <h2 className="display-lg">{content.title.replace(/\n/g, " ")}</h2>
-            <div className="mt-7 max-w-[56ch] whitespace-pre-line text-[1.0625rem] leading-relaxed text-on-bench-muted">{content.body}</div>
+            <div className="mt-7 max-w-[56ch] whitespace-pre-line text-[1.0625rem] leading-relaxed text-stone">{content.body}</div>
             <Link
               href={content.cta_label && content.cta_href ? content.cta_href : "/a-propos"}
-              className="mt-9 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em] hover:decoration-on-bench"
+              className="mt-9 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em] hover:decoration-ink"
             >
               {content.cta_label || "Découvrir la boutique"} <ArrowRight className="size-4" strokeWidth={2} />
             </Link>
@@ -145,7 +143,7 @@ export function BrandsShowcase({
                 </span>
                 <span className="mt-8 flex items-end justify-between gap-3">
                   <span className="line-clamp-2 max-w-[28ch] text-sm leading-snug text-stone">{brand.description?.split(".")[0]}</span>
-                  <span className="figure shrink-0 text-stone">{counts[brand.id] ?? 0} mod.</span>
+                  <span className="shrink-0 text-sm text-stone"><span className="figure text-ink">{counts[brand.id] ?? 0}</span> modèles</span>
                 </span>
               </Link>
             </Reveal>
@@ -159,24 +157,28 @@ export function BrandsShowcase({
 export function PromoBanner({ content }: { content: PromoContent }) {
   if (!content.title) return null;
   return (
-    <section className="border-y border-line bg-sand" aria-label={content.title.replace(/\n/g, " ")}>
-      <div className="grid lg:grid-cols-12">
-        <div className="relative min-h-[22rem] lg:col-span-7 lg:min-h-[34rem]">
-          <SmartImage src={content.image_url} alt="" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
-        </div>
-        <div className="bench flex flex-col justify-center px-[var(--gutter)] py-14 lg:col-span-5 lg:px-14">
-          <Reveal>
-            <h2 className="display-lg max-w-[14ch]">{content.title.replace(/\n/g, " ")}</h2>
-            {content.body ? <p className="mt-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-on-bench-muted">{content.body}</p> : null}
-            {content.cta_label && content.cta_href ? (
-              <Link
-                href={content.cta_href}
-                className="mt-9 inline-flex h-12 items-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c]"
-              >
-                {content.cta_label} <ArrowRight className="size-4" strokeWidth={2} />
-              </Link>
-            ) : null}
-          </Reveal>
+    <section className="bench relative isolate overflow-hidden py-20 md:py-28" aria-label={content.title.replace(/\n/g, " ")}>
+      <BenchMat id="promo-mat" />
+      <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="lg:col-span-5">
+          <h2 className="display-lg max-w-[14ch]">{content.title.replace(/\n/g, " ")}</h2>
+          {content.body ? <p className="mt-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-on-bench-muted">{content.body}</p> : null}
+          {content.cta_label && content.cta_href ? (
+            <Link
+              href={content.cta_href}
+              className="mt-9 inline-flex h-12 items-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c]"
+            >
+              {content.cta_label} <ArrowRight className="size-4" strokeWidth={2} />
+            </Link>
+          ) : null}
+        </Reveal>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="relative rotate-1 bg-white p-2.5 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6),0_2px_6px_rgb(0_0_0/0.25)]">
+            <div className="relative aspect-[3/2] overflow-hidden bg-sand">
+              <SmartImage src={content.image_url} alt="" fill sizes="(min-width:1024px) 46vw, 100vw" className="object-cover" />
+            </div>
+            <span aria-hidden className="absolute start-1/2 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-ink bg-accent" />
+          </div>
         </div>
       </div>
     </section>

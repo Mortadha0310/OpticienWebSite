@@ -56,8 +56,8 @@ export function FeaturedCollections({
                   <span className="flex items-center justify-between gap-4 px-4 py-4 md:px-5">
                     <span>
                       <span className="display-sm block">{collection.name}</span>
-                      <span className="figure mt-1 block text-stone">
-                        {count} {count > 1 ? "montures" : "monture"}
+                      <span className="mt-1 block text-sm text-stone">
+                        <span className="figure text-ink">{count}</span> {count > 1 ? "montures" : "monture"}
                       </span>
                     </span>
                     <span className="grid size-10 shrink-0 place-items-center border border-line transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">

@@ -41,6 +41,7 @@ export default async function HomePage() {
         frame={featured[0] ?? null}
         currency={settings.currency}
         whatsappHref={whatsappHref(settings.whatsapp, `Bonjour ${settings.store_name}, `)}
+        demo={settings.demo_notice}
       />
       {sections
         .filter((s) => s.key !== "hero")

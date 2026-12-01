@@ -9,6 +9,7 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { track } from "@/components/site/tracker";
 import type { ProductCard as ProductCardType } from "@/types/models";
+import { WorkshopTag } from "@/components/site/workshop-tag";
 import { QuickView } from "./quick-view";
 import { PriceTag, ProductBadges, StockLabel, type CardContext } from "./product-meta";
 
@@ -39,7 +40,7 @@ export function ProductCard({
   const code = frameCode(product);
 
   return (
-    <article className={cn("group/card relative flex h-full flex-col bg-white", className)}>
+    <article className={cn("group/card relative flex h-full flex-col", className)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Link href={href} className="absolute inset-0 block" aria-label={product.name} tabIndex={-1}>
           <SmartImage
@@ -93,37 +94,41 @@ export function ProductCard({
         </div>
       </div>
 
-      {/* The workshop tag */}
-      <div className="relative flex flex-1 flex-col border-t border-line p-4 transition-transform duration-500 ease-[var(--ease-out-expo)] md:group-hover/card:-translate-y-1.5">
-        <span aria-hidden className="eyelet absolute -top-[5px] end-5" />
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="truncate text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em]">
-              <Link href={href} className="after:absolute after:inset-0 md:after:content-none">
-                {product.name}
-              </Link>
-            </h3>
-            {product.brand ? <p className="mt-0.5 truncate text-sm text-stone">{product.brand.name}</p> : null}
+      {/* The workshop tag, hung at the foot of the photo */}
+      <WorkshopTag
+        hole="var(--paper)"
+        className="relative z-[1] -mt-6 me-2 flex-1 transition-transform duration-500 ease-[var(--ease-out-expo)] md:group-hover/card:-translate-y-1.5"
+      >
+        <div className="flex h-full flex-col py-3.5 pe-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="truncate text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em]">
+                <Link href={href} className="after:absolute after:inset-0 md:after:content-none">
+                  {product.name}
+                </Link>
+              </h3>
+              {product.brand ? <p className="mt-0.5 truncate text-sm text-stone">{product.brand.name}</p> : null}
+            </div>
+            <PriceTag product={product} currency={ctx.currency} className="shrink-0 text-[0.875rem]" />
           </div>
-          <PriceTag product={product} currency={ctx.currency} className="shrink-0 text-[0.875rem]" />
+          <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+            <StockLabel status={product.stock_status} />
+            <span className="figure text-stone">{code ?? product.reference}</span>
+          </div>
+          {wa ? (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("whatsapp_click", { productId: product.id })}
+              className="relative z-10 mt-3 inline-flex h-9 items-center justify-center gap-2 border border-line text-[0.8125rem] font-semibold md:hidden"
+              aria-label={`${t.common.whatsapp} — ${product.name}`}
+            >
+              <WhatsAppIcon className="size-3.5" /> Demander
+            </a>
+          ) : null}
         </div>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <StockLabel status={product.stock_status} />
-          <span className="figure text-stone">{code ?? product.reference}</span>
-        </div>
-        {wa ? (
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { productId: product.id })}
-            className="relative z-10 mt-3 inline-flex h-9 items-center justify-center gap-2 border border-line text-[0.8125rem] font-semibold md:hidden"
-            aria-label={`${t.common.whatsapp} — ${product.name}`}
-          >
-            <WhatsAppIcon className="size-3.5" /> Demander
-          </a>
-        ) : null}
-      </div>
+      </WorkshopTag>
 
       <QuickView open={quickOpen} onOpenChange={setQuickOpen} product={product} ctx={ctx} whatsappLink={wa} />
     </article>

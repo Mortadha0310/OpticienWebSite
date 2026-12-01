@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { BenchMat } from "./bench-mat";
 
 export interface Crumb {
   label: string;
@@ -45,7 +46,8 @@ export function PageIntro({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className={cn("bench relative", className)}>
+    <section className={cn("bench relative isolate overflow-hidden", className)}>
+      <BenchMat id="intro-mat" />
       <div className="container-x pb-12 pt-8 md:pb-16 md:pt-10">
         {crumbs ? <Breadcrumbs items={crumbs} tone="bench" /> : null}
         <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-12 md:items-end">

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Loader2, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, NativeSelect, Textarea } from "@/components/ui/form-controls";
-import { AdminCard } from "@/components/admin/ui";
+import { AdminCard, Toggle } from "@/components/admin/ui";
 import { ImageField } from "@/components/admin/image-field";
 import { settingsSchema } from "@/lib/validation/admin";
 import { locales } from "@/i18n/config";
@@ -56,6 +56,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
       theme: { ...DEFAULT_THEME, ...settings.theme },
       seo_title: settings.seo_title ?? "",
       seo_description: settings.seo_description ?? "",
+      demo_notice: settings.demo_notice,
       about_content: {
         title: settings.about_content.title ?? "",
         intro: settings.about_content.intro ?? "",
@@ -187,6 +188,19 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
             </Field>
           ))}
         </div>
+      </AdminCard>
+
+      <AdminCard title="Bandeau « démonstration »" description="À désactiver dès que les vrais produits, marques et photos sont saisis.">
+        <Controller
+          control={control}
+          name="demo_notice"
+          render={({ field }) => (
+            <label className="flex items-center justify-between gap-4 text-sm">
+              Afficher sur le site le bandeau « Catalogue de démonstration »
+              <Toggle checked={!!field.value} onChange={field.onChange} label="Bandeau démonstration" />
+            </label>
+          )}
+        />
       </AdminCard>
 
       <AdminCard title="Boutique & langue">

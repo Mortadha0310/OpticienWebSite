@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/page-intro";
 import { SmartImage } from "@/components/ui/smart-image";
+import { BenchMat } from "@/components/site/bench-mat";
 import { CatalogSkeleton, CatalogView } from "@/features/catalog/catalog-view";
 import { parseCatalogParams } from "@/features/catalog/params";
 import { getCollectionBySlug } from "@/lib/data/products";
@@ -38,7 +39,8 @@ async function CollectionContent({ params, searchParams }: { params: Props["para
 
   return (
     <>
-      <section className="bench relative">
+      <section className="bench relative isolate overflow-hidden">
+        <BenchMat id="collection-mat" />
         <div className="container-x grid gap-10 pb-12 pt-8 md:grid-cols-12 md:items-end md:pb-16 md:pt-10">
           <div className="md:col-span-6">
             <Breadcrumbs
