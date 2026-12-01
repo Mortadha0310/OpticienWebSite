@@ -1,0 +1,51 @@
+import { cn, formatPrice } from "@/lib/utils";
+import { t } from "@/i18n";
+import type { ProductCard as ProductCardType } from "@/types/models";
+
+export interface CardContext {
+  currency: string;
+  whatsapp: string | null;
+}
+
+export function StockLabel({ status, className }: { status: ProductCardType["stock_status"]; className?: string }) {
+  const tone =
+    status === "in_stock" ? "bg-success" : status === "low_stock" ? "bg-accent" : status === "on_order" ? "bg-stone" : "bg-danger";
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-[0.75rem] text-stone", className)}>
+      <span className={cn("size-1.5 rounded-full", tone)} aria-hidden />
+      {t.stock[status]}
+    </span>
+  );
+}
+
+export function ProductBadges({ product, className }: { product: ProductCardType; className?: string }) {
+  const badges: string[] = [];
+  if (product.is_new) badges.push(t.badges.new);
+  if (product.is_bestseller) badges.push(t.badges.bestseller);
+  if (product.discount_price != null) badges.push(t.badges.sale);
+  if (!badges.length) return null;
+  return (
+    <div className={cn("flex flex-wrap gap-1.5", className)}>
+      {badges.map((b) => (
+        <span key={b} className="bg-paper/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-ink">
+          {b}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function PriceTag({ product, currency, className }: { product: ProductCardType; currency: string; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-baseline gap-2 tabular-nums", className)}>
+      {product.discount_price != null ? (
+        <>
+          <span>{formatPrice(product.discount_price, currency)}</span>
+          <s className="text-[0.8em] text-stone">{formatPrice(product.price, currency)}</s>
+        </>
+      ) : (
+        <span>{formatPrice(product.price, currency)}</span>
+      )}
+    </span>
+  );
+}

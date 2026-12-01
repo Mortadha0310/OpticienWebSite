@@ -1,0 +1,234 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { Mail, Minus, Phone, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { WhatsAppIcon } from "@/components/icons/social";
+import { EASE } from "@/components/site/motion";
+import { track } from "@/components/site/tracker";
+import { PriceTag, ProductBadges, StockLabel } from "@/features/catalog/product-meta";
+import { ContactForm } from "@/features/contact/contact-form";
+import { cn, telHref, whatsappHref } from "@/lib/utils";
+import { t } from "@/i18n";
+import type { ProductDetail as Product } from "@/types/models";
+import { ProductGallery } from "./gallery";
+import { FrameDiagram } from "./frame-diagram";
+
+export function ProductDetail({
+  product,
+  currency,
+  whatsapp,
+  phone,
+  productUrl,
+}: {
+  product: Product;
+  currency: string;
+  whatsapp: string | null;
+  phone: string | null;
+  productUrl: string;
+}) {
+  const [imageIndex, setImageIndex] = React.useState(0);
+  const [variantId, setVariantId] = React.useState<string | null>(product.variants[0]?.id ?? null);
+  const [formOpen, setFormOpen] = React.useState(false);
+  const variant = product.variants.find((v) => v.id === variantId) ?? null;
+
+  const message = t.product.whatsappMessage(
+    variant ? `${product.name} — ${variant.color_name}` : product.name,
+    product.reference,
+    productUrl,
+  );
+  const wa = whatsappHref(whatsapp, message);
+  const tel = telHref(phone);
+
+  const selectVariant = (id: string) => {
+    setVariantId(id);
+    const v = product.variants.find((x) => x.id === id);
+    if (v?.image_id) {
+      const i = product.images.findIndex((img) => img.id === v.image_id);
+      if (i >= 0) setImageIndex(i);
+    }
+  };
+
+  const specs = [
+    { label: t.product.shape, value: product.frame_shape },
+    { label: t.product.material, value: product.frame_material },
+    { label: t.product.color, value: product.frame_color },
+    { label: t.product.lens, value: product.lens_type },
+    { label: "Genre", value: t.gender[product.gender] },
+    { label: "Catégorie", value: product.category?.name },
+  ].filter((s): s is { label: string; value: string } => !!s.value);
+
+  const hasDimensions = [product.frame_width, product.lens_width, product.bridge_width, product.temple_length].some((v) => v != null);
+
+  return (
+    <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
+      <div className="md:col-span-7">
+        <ProductGallery images={product.images} name={product.name} index={imageIndex} onIndexChange={setImageIndex} />
+      </div>
+
+      <div className="md:col-span-5">
+        <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }}>
+            <div className="flex items-center justify-between gap-4">
+              {product.brand ? (
+                <Link href={`/marques/${product.brand.slug}`} className="eyebrow link-underline text-stone">
+                  {product.brand.name}
+                </Link>
+              ) : (
+                <span />
+              )}
+              <ProductBadges product={product} className="[&>span]:bg-sand" />
+            </div>
+            <h1 className="display-lg mt-5">{product.name}</h1>
+            <p className="mt-3 text-sm text-stone">
+              {t.common.reference} <span className="tabular-nums text-ink">{product.reference}</span>
+            </p>
+
+            <div className="mt-8 flex items-end justify-between gap-6 border-y border-line py-6">
+              <PriceTag
+                product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
+                currency={currency}
+                className="font-display text-[2rem] leading-none"
+              />
+              <StockLabel status={variant?.stock_status ?? product.stock_status} />
+            </div>
+
+            {product.variants.length > 0 ? (
+              <div className="mt-8">
+                <p className="label-xs text-stone">
+                  {t.product.colors} — <span className="text-ink">{variant?.color_name}</span>
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-3">
+                  {product.variants.map((v) => (
+                    <li key={v.id}>
+                      <button
+                        type="button"
+                        onClick={() => selectVariant(v.id)}
+                        aria-pressed={v.id === variantId}
+                        aria-label={`${v.color_name} — ${t.stock[v.stock_status]}`}
+                        title={v.color_name}
+                        className={cn(
+                          "grid size-10 place-items-center rounded-full border transition-colors duration-300",
+                          v.id === variantId ? "border-ink" : "border-transparent hover:border-line",
+                        )}
+                      >
+                        <span
+                          className={cn("size-7 rounded-full border border-black/10", v.stock_status === "out_of_stock" && "opacity-40")}
+                          style={{ background: v.color_hex ?? "conic-gradient(#ddd,#999,#ddd)" }}
+                        />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            <div className="mt-10 grid gap-3">
+              {wa ? (
+                <Button asChild size="lg" className="w-full">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { productId: product.id })}>
+                    <WhatsAppIcon /> {t.product.askInfo}
+                  </a>
+                </Button>
+              ) : (
+                <Button size="lg" className="w-full" onClick={() => setFormOpen(true)}>
+                  <Mail /> {t.product.askInfo}
+                </Button>
+              )}
+              <div className={cn("grid gap-3", tel && wa ? "grid-cols-2" : "grid-cols-1")}>
+                {wa ? (
+                  <Button variant="outline" size="lg" onClick={() => setFormOpen(true)}>
+                    <Mail /> {t.product.contactForm}
+                  </Button>
+                ) : null}
+                {tel ? (
+                  <Button asChild variant="outline" size="lg">
+                    <a href={tel} onClick={() => track("phone_click", { productId: product.id })}>
+                      <Phone /> {t.common.call}
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="mt-10 border-t border-line">
+              {product.description ? (
+                <Disclosure title="Description" defaultOpen>
+                  <p className="whitespace-pre-line leading-relaxed text-stone">{product.description}</p>
+                </Disclosure>
+              ) : null}
+              {specs.length ? (
+                <Disclosure title={t.product.details} defaultOpen={!product.description}>
+                  <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                    {specs.map((s) => (
+                      <div key={s.label}>
+                        <dt className="label-xs text-stone">{s.label}</dt>
+                        <dd className="mt-1">{s.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Disclosure>
+              ) : null}
+              {hasDimensions ? (
+                <Disclosure title={t.product.dimensions}>
+                  <FrameDiagram
+                    frameWidth={product.frame_width}
+                    lensWidth={product.lens_width}
+                    bridgeWidth={product.bridge_width}
+                    templeLength={product.temple_length}
+                  />
+                </Disclosure>
+              ) : null}
+              <Disclosure title="Conseil & ajustement">
+                <p className="leading-relaxed text-stone">
+                  Nos opticiens vous accompagnent pour le choix des verres, la prise de mesures et l’ajustement de la monture à votre
+                  visage. Contactez-nous pour connaître les options de verres adaptées à votre correction.
+                </p>
+              </Disclosure>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <Dialog open={formOpen} onOpenChange={setFormOpen}>
+        <DialogContent className="max-w-xl">
+          <DialogTitle>{t.product.askInfo}</DialogTitle>
+          <DialogDescription>Nous vous répondons rapidement par téléphone ou par e-mail.</DialogDescription>
+          <div className="mt-8">
+            <ContactForm compact product={{ id: product.id, name: product.name, reference: product.reference }} />
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function Disclosure({ title, defaultOpen = false, children }: { title: string; defaultOpen?: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = React.useState(defaultOpen);
+  const id = React.useId();
+  return (
+    <div className="border-b border-line">
+      <button type="button" className="flex w-full items-center justify-between py-5 text-start" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <span className="label-xs">{title}</span>
+        {open ? <Minus className="size-4" strokeWidth={1.3} /> : <Plus className="size-4" strokeWidth={1.3} />}
+      </button>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            id={id}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="overflow-hidden"
+          >
+            <div className="pb-6">{children}</div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}

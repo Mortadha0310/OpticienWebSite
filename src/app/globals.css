@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+   Design tokens — colours are CSS variables so they can be overridden at
+   runtime from the admin panel (site_settings.theme).
+----------------------------------------------------------------------------- */
+:root {
+  --paper: #f8f7f4;
+  --sand: #efece6;
+  --ink: #171717;
+  --stone: #77736d;
+  --accent: #a78c69;
+  --line: #e7e3dc;
+  --white: #ffffff;
+  --danger: #a4402f;
+  --success: #4d6b4f;
+
+  --header-h: 76px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-white: var(--white);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  /* shadcn/ui semantic aliases */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted: var(--sand);
+  --color-muted-foreground: var(--stone);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-destructive: var(--danger);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  :focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Editorial typography ---------------------------------------------------- */
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.25rem, 9.5vw, 10rem);
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .display-sm {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .label-xs {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .prose-editorial {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--stone);
+  }
+  .prose-editorial p + p {
+    margin-top: 1.1em;
+  }
+  .prose-editorial h2 {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 2.2em 0 0.6em;
+  }
+  .prose-editorial h3 {
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.6em 0 0.4em;
+  }
+  .prose-editorial ul {
+    list-style: disc;
+    padding-inline-start: 1.2em;
+    margin-top: 0.8em;
+  }
+  .prose-editorial li + li {
+    margin-top: 0.35em;
+  }
+  .prose-editorial a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Animated underline link ------------------------------------------------- */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-out-expo);
+    padding-bottom: 2px;
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0% 100%;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Header: transparent over the homepage hero, solid elsewhere / when scrolled */
+.site-header {
+  --hdr-fg: var(--ink);
+  --hdr-bg: color-mix(in oklab, var(--paper) 94%, transparent);
+  --hdr-border: var(--line);
+}
+body:has([data-hero]) .site-header[data-top="true"]:not([data-open="true"]) {
+  --hdr-fg: var(--white);
+  --hdr-bg: transparent;
+  --hdr-border: color-mix(in oklab, var(--white) 18%, transparent);
+  --logo-filter: brightness(0) invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keyframes used by dialogs, sheets and toasts ---------------------------- */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)) scale(0.985); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes sheet-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes sheet-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes sheet-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes sheet-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sheet-out-bottom { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
