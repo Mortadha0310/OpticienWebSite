@@ -64,16 +64,16 @@ on conflict (slug) do nothing;
 with imgs(slug, url, pos) as (values
   ('orsay',      'photo-1574258495973-f010dfbb5371', 0), ('orsay',      'photo-1577803645773-f96470509666', 1), ('orsay', 'photo-1591076482161-42ce6da69f67', 2),
   ('lune-02',    'photo-1591076482161-42ce6da69f67', 0), ('lune-02',    'photo-1509695507497-903c140c43b0', 1),
-  ('riviera',    'photo-1572635196237-14b3f281503f', 0), ('riviera',    'photo-1473496169904-658ba7c44d8a', 1),
+  ('riviera',    'photo-1584036553516-bf83210aa16c', 0), ('riviera',    'photo-1473496169904-658ba7c44d8a', 1),
   ('kyoto-ti',   'photo-1509695507497-903c140c43b0', 0), ('kyoto-ti',   'photo-1574258495973-f010dfbb5371', 1),
   ('capri',      'photo-1511499767150-a48a237f0083', 0), ('capri',      'photo-1508296695146-257a814070b4', 1),
-  ('bastille',   'photo-1577803645773-f96470509666', 0), ('bastille',   'photo-1556306535-0f09a537f0a3', 1),
+  ('bastille',   'photo-1577803645773-f96470509666', 0), ('bastille',   'photo-1614715838608-dd527c46231d', 1),
   ('selene',     'photo-1508296695146-257a814070b4', 0), ('selene',     'photo-1483985988355-763728e1935b', 1),
-  ('maree',      'photo-1556306535-0f09a537f0a3', 0),    ('maree',      'photo-1572635196237-14b3f281503f', 1),
+  ('maree',      'photo-1614715838608-dd527c46231d', 0),    ('maree',      'photo-1584036553516-bf83210aa16c', 1),
   ('ginza',      'photo-1574258495973-f010dfbb5371', 0), ('ginza',      'photo-1591076482161-42ce6da69f67', 1),
   ('portofino',  'photo-1509695507497-903c140c43b0', 0), ('portofino',  'photo-1577803645773-f96470509666', 1),
   ('petit-nord', 'photo-1577803645773-f96470509666', 0), ('petit-nord', 'photo-1574258495973-f010dfbb5371', 1),
-  ('horizon',    'photo-1511499767150-a48a237f0083', 0), ('horizon',    'photo-1572635196237-14b3f281503f', 1)
+  ('horizon',    'photo-1511499767150-a48a237f0083', 0), ('horizon',    'photo-1584036553516-bf83210aa16c', 1)
 )
 insert into public.product_images (product_id, url, alt, sort_order, is_primary)
 select p.id, 'https://images.unsplash.com/' || i.url || '?auto=format&fit=crop&w=1600&q=80', p.name || ' — vue ' || (i.pos + 1), i.pos, i.pos = 0
@@ -125,11 +125,11 @@ where key = 'promo';
 
 update public.homepage_sections
 set content = content || jsonb_build_object('images', jsonb_build_array(
-  jsonb_build_object('url', 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaires sur fond pastel', 'href', ''),
+  jsonb_build_object('url', 'https://images.unsplash.com/photo-1584036553516-bf83210aa16c?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaires sur fond pastel', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&q=80', 'alt', 'Lunettes de vue en détail', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=900&q=80', 'alt', 'Portrait en lumière naturelle', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=900&q=80', 'alt', 'Monture ronde', 'href', ''),
-  jsonb_build_object('url', 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaire posée', 'href', ''),
+  jsonb_build_object('url', 'https://images.unsplash.com/photo-1614715838608-dd527c46231d?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaire posée', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaire noire', 'href', '')
 ))
 where key = 'social';
