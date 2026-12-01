@@ -28,7 +28,7 @@ on conflict (slug) do nothing;
 
 -- Collections ----------------------------------------------------------------------
 insert into public.collections (name, slug, eyebrow, description, image_url, is_featured, sort_order) values
-  ('Nouvelle collection', 'nouvelle-collection', 'Saison 2026', 'Les dernières montures arrivées en boutique.', 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1600&q=80', true, 10),
+  ('Nouvelle collection', 'nouvelle-collection', 'Saison 2026', 'Les dernières montures arrivées en boutique.', 'https://images.unsplash.com/photo-1625591339971-4c9a87a66871?auto=format&fit=crop&w=1600&q=80', true, 10),
   ('Collection solaire', 'collection-solaire', 'Été', 'Des solaires pour accompagner la lumière, de la ville au bord de mer.', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1600&q=80', true, 20),
   ('Collection élégance', 'collection-elegance', 'Intemporel', 'Des lignes fines et des matériaux précieux pour un regard raffiné.', 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1600&q=80', true, 30),
   ('Collection femme', 'collection-femme', 'Femme', 'Une sélection de montures pensées pour elle.', 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80', true, 40),
@@ -64,7 +64,7 @@ on conflict (slug) do nothing;
 with imgs(slug, url, pos) as (values
   ('orsay',      'photo-1574258495973-f010dfbb5371', 0), ('orsay',      'photo-1577803645773-f96470509666', 1), ('orsay', 'photo-1591076482161-42ce6da69f67', 2),
   ('lune-02',    'photo-1591076482161-42ce6da69f67', 0), ('lune-02',    'photo-1509695507497-903c140c43b0', 1),
-  ('riviera',    'photo-1584036553516-bf83210aa16c', 0), ('riviera',    'photo-1473496169904-658ba7c44d8a', 1),
+  ('riviera',    'photo-1584036553516-bf83210aa16c', 0), ('riviera',    'photo-1625591339971-4c9a87a66871', 1),
   ('kyoto-ti',   'photo-1509695507497-903c140c43b0', 0), ('kyoto-ti',   'photo-1574258495973-f010dfbb5371', 1),
   ('capri',      'photo-1511499767150-a48a237f0083', 0), ('capri',      'photo-1508296695146-257a814070b4', 1),
   ('bastille',   'photo-1577803645773-f96470509666', 0), ('bastille',   'photo-1614715838608-dd527c46231d', 1),
@@ -111,7 +111,7 @@ on conflict do nothing;
 -- Temporary editorial imagery for the homepage ------------------------------------
 update public.homepage_sections
 set content = content
-  || jsonb_build_object('image_url', 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=2400&q=80')
+  || jsonb_build_object('image_url', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=2400&q=80')
   || jsonb_build_object('secondary_image_url', 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1200&q=80')
 where key = 'hero';
 
@@ -127,7 +127,7 @@ update public.homepage_sections
 set content = content || jsonb_build_object('images', jsonb_build_array(
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1584036553516-bf83210aa16c?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaires sur fond pastel', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&q=80', 'alt', 'Lunettes de vue en détail', 'href', ''),
-  jsonb_build_object('url', 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=900&q=80', 'alt', 'Portrait en lumière naturelle', 'href', ''),
+  jsonb_build_object('url', 'https://images.unsplash.com/photo-1625591339971-4c9a87a66871?auto=format&fit=crop&w=900&q=80', 'alt', 'Monture transparente', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=900&q=80', 'alt', 'Monture ronde', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1614715838608-dd527c46231d?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaire posée', 'href', ''),
   jsonb_build_object('url', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80', 'alt', 'Solaire noire', 'href', '')
