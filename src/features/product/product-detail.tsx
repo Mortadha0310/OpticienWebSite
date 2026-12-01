@@ -11,7 +11,7 @@ import { EASE } from "@/components/site/motion";
 import { track } from "@/components/site/tracker";
 import { PriceTag, ProductBadges, StockLabel } from "@/features/catalog/product-meta";
 import { ContactForm } from "@/features/contact/contact-form";
-import { cn, telHref, whatsappHref } from "@/lib/utils";
+import { cn, frameCode, telHref, whatsappHref } from "@/lib/utils";
 import { t } from "@/i18n";
 import type { ProductDetail as Product } from "@/types/models";
 import { ProductGallery } from "./gallery";
@@ -42,6 +42,7 @@ export function ProductDetail({
   );
   const wa = whatsappHref(whatsapp, message);
   const tel = telHref(phone);
+  const code = frameCode(product);
 
   const selectVariant = (id: string) => {
     setVariantId(id);
@@ -71,35 +72,43 @@ export function ProductDetail({
 
       <div className="md:col-span-5">
         <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }}>
-            <div className="flex items-center justify-between gap-4">
+          <motion.div initial={{ y: -10 }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }}>
+            <ProductBadges product={product} />
+            <h1 className="display-lg mt-4">{product.name}</h1>
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-stone">
               {product.brand ? (
-                <Link href={`/marques/${product.brand.slug}`} className="eyebrow link-underline text-stone">
+                <Link href={`/marques/${product.brand.slug}`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-ink">
                   {product.brand.name}
                 </Link>
-              ) : (
-                <span />
-              )}
-              <ProductBadges product={product} className="[&>span]:bg-sand" />
-            </div>
-            <h1 className="display-lg mt-5">{product.name}</h1>
-            <p className="mt-3 text-sm text-stone">
-              {t.common.reference} <span className="tabular-nums text-ink">{product.reference}</span>
+              ) : null}
+              <span className="figure">
+                {t.common.reference} {product.reference}
+              </span>
             </p>
 
-            <div className="mt-8 flex items-end justify-between gap-6 border-y border-line py-6">
-              <PriceTag
-                product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
-                currency={currency}
-                className="font-display text-[2rem] leading-none"
-              />
-              <StockLabel status={variant?.stock_status ?? product.stock_status} />
+            {/* The workshop tag: price, availability and the frame code. */}
+            <div className="relative mt-8 border border-line bg-white p-5">
+              <span aria-hidden className="eyelet absolute -top-[5px] start-5" />
+              <div className="flex items-end justify-between gap-6">
+                <PriceTag
+                  product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
+                  currency={currency}
+                  className="text-[1.5rem] leading-none"
+                />
+                <StockLabel status={variant?.stock_status ?? product.stock_status} />
+              </div>
+              {code ? (
+                <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+                  <span className="text-sm text-stone">Verre □ pont · branche (mm)</span>
+                  <span className="figure text-[0.9375rem] text-ink">{code}</span>
+                </div>
+              ) : null}
             </div>
 
             {product.variants.length > 0 ? (
               <div className="mt-8">
-                <p className="label-xs text-stone">
-                  {t.product.colors} — <span className="text-ink">{variant?.color_name}</span>
+                <p className="text-[0.9375rem] font-semibold">
+                  {t.product.colors} <span className="font-normal text-stone">— {variant?.color_name}</span>
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-3">
                   {product.variants.map((v) => (
@@ -165,7 +174,7 @@ export function ProductDetail({
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
                     {specs.map((s) => (
                       <div key={s.label}>
-                        <dt className="label-xs text-stone">{s.label}</dt>
+                        <dt className="text-[0.8125rem] text-stone">{s.label}</dt>
                         <dd className="mt-1">{s.value}</dd>
                       </div>
                     ))}
@@ -212,8 +221,8 @@ function Disclosure({ title, defaultOpen = false, children }: { title: string; d
   return (
     <div className="border-b border-line">
       <button type="button" className="flex w-full items-center justify-between py-5 text-start" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="label-xs">{title}</span>
-        {open ? <Minus className="size-4" strokeWidth={1.3} /> : <Plus className="size-4" strokeWidth={1.3} />}
+        <span className="text-[0.9375rem] font-semibold">{title}</span>
+        {open ? <Minus className="size-4" strokeWidth={1.75} /> : <Plus className="size-4" strokeWidth={1.75} />}
       </button>
       <AnimatePresence initial={false}>
         {open ? (

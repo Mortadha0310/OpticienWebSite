@@ -21,7 +21,7 @@ const strOrNull = (v: unknown) => (typeof v === "string" && v.length > 0 ? v : n
 const bool = (v: unknown) => v === true;
 
 export const PRODUCT_CARD_SELECT =
-  "id,name,slug,reference,price,discount_price,effective_price,stock_status,is_new,is_bestseller,is_featured,created_at,brand:brands(name,slug),images:product_images(url,alt,sort_order,is_primary)";
+  "id,name,slug,reference,price,discount_price,effective_price,stock_status,is_new,is_bestseller,is_featured,created_at,frame_shape,lens_width,bridge_width,temple_length,brand:brands(name,slug),images:product_images(url,alt,sort_order,is_primary)";
 
 export const PRODUCT_DETAIL_SELECT =
   "*,brand:brands(id,name,slug,logo_url),category:categories(id,name,slug),images:product_images(*),variants:product_variants(*)";
@@ -51,6 +51,10 @@ export function mapProductCard(row: Row): ProductCard {
     is_bestseller: bool(row.is_bestseller),
     is_featured: bool(row.is_featured),
     created_at: str(row.created_at),
+    frame_shape: strOrNull(row.frame_shape),
+    lens_width: numOrNull(row.lens_width),
+    bridge_width: numOrNull(row.bridge_width),
+    temple_length: numOrNull(row.temple_length),
     brand: brand ? { name: str(brand.name), slug: str(brand.slug) } : null,
     images: sortImages(
       images.map((i) => ({

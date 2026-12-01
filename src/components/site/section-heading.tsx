@@ -1,57 +1,44 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LineReveal, Reveal } from "./motion";
+import { Reveal } from "./motion";
 
+/** Section title with an optional one-line intro and a "see all" link. No kicker. */
 export function SectionHeading({
-  index,
-  eyebrow,
   title,
+  intro,
   link,
   className,
-  children,
-  align = "start",
+  tone = "paper",
+  as: Tag = "h2",
 }: {
-  index?: string;
-  eyebrow?: string;
   title: string;
+  intro?: string | null;
   link?: { href: string; label: string };
   className?: string;
-  children?: React.ReactNode;
-  align?: "start" | "center";
+  tone?: "paper" | "bench";
+  as?: "h1" | "h2";
 }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-6 md:flex-row md:items-end md:justify-between",
-        align === "center" && "items-center text-center md:flex-col md:items-center",
-        className,
-      )}
-    >
-      <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
-        {eyebrow || index ? (
-          <Reveal y={10}>
-            <p className="eyebrow flex items-center gap-3 text-stone">
-              {index ? <span className="text-ink">{index}</span> : null}
-              {index && eyebrow ? <span className="h-px w-8 bg-stone/50" aria-hidden /> : null}
-              {eyebrow}
-            </p>
-          </Reveal>
+    <Reveal y={14} className={cn("flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10", className)}>
+      <div className="max-w-3xl">
+        <Tag className="display-lg">{title.replace(/\n/g, " ")}</Tag>
+        {intro ? (
+          <p className={cn("mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed", tone === "bench" ? "text-on-bench-muted" : "text-stone")}>{intro}</p>
         ) : null}
-        <LineReveal text={title} className="display-lg mt-5 text-balance" />
       </div>
-      {children}
       {link ? (
-        <Reveal y={10} className="shrink-0">
-          <Link
-            href={link.href}
-            className="group inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em]"
-          >
-            <span className="link-underline">{link.label}</span>
-            <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        </Reveal>
+        <Link
+          href={link.href}
+          className={cn(
+            "group inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors",
+            tone === "bench" ? "hover:decoration-on-bench" : "hover:decoration-ink",
+          )}
+        >
+          {link.label}
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
+        </Link>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

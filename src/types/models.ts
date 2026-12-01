@@ -79,6 +79,10 @@ export interface ProductCard {
   is_bestseller: boolean;
   is_featured: boolean;
   created_at: string;
+  frame_shape: string | null;
+  lens_width: number | null;
+  bridge_width: number | null;
+  temple_length: number | null;
   brand: { name: string; slug: string } | null;
   images: Pick<ProductImage, "url" | "alt" | "sort_order" | "is_primary">[];
 }
@@ -87,14 +91,10 @@ export interface ProductDetail extends Omit<ProductCard, "images"> {
   images: ProductImage[];
   description: string | null;
   gender: Gender;
-  frame_shape: string | null;
   frame_material: string | null;
   frame_color: string | null;
   lens_type: string | null;
   frame_width: number | null;
-  lens_width: number | null;
-  bridge_width: number | null;
-  temple_length: number | null;
   seo_title: string | null;
   seo_description: string | null;
   updated_at: string;

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/site/page-intro";
-import { ImageReveal, LineReveal, Reveal } from "@/components/site/motion";
 import { SmartImage } from "@/components/ui/smart-image";
 import { CatalogSkeleton, CatalogView } from "@/features/catalog/catalog-view";
 import { parseCatalogParams } from "@/features/catalog/params";
@@ -39,28 +38,27 @@ async function CollectionContent({ params, searchParams }: { params: Props["para
 
   return (
     <>
-      <section className="container-x pb-12 pt-10 md:pb-20 md:pt-16">
-        <Breadcrumbs items={[{ label: t.nav.home, href: "/" }, { label: t.nav.collections, href: "/collections" }, { label: collection.name }]} />
-        <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
+      <section className="bench relative">
+        <div className="container-x grid gap-10 pb-12 pt-8 md:grid-cols-12 md:items-end md:pb-16 md:pt-10">
           <div className="md:col-span-6">
-            {collection.eyebrow ? (
-              <Reveal y={8}>
-                <p className="eyebrow text-stone">{collection.eyebrow}</p>
-              </Reveal>
-            ) : null}
-            <LineReveal as="h1" text={collection.name} animateOnMount className="display-xl mt-5 text-balance" />
+            <Breadcrumbs
+              tone="bench"
+              items={[{ label: t.nav.home, href: "/" }, { label: t.nav.collections, href: "/collections" }, { label: collection.name }]}
+            />
+            <h1 className="display-xl mt-10 md:mt-14">{collection.name}</h1>
             {collection.description ? (
-              <Reveal delay={0.2}>
-                <p className="mt-8 max-w-md leading-relaxed text-stone">{collection.description}</p>
-              </Reveal>
+              <p className="mt-6 max-w-[44ch] text-[1.0625rem] leading-relaxed text-on-bench-muted">{collection.description}</p>
             ) : null}
           </div>
           {collection.image_url ? (
-            <ImageReveal className="aspect-[4/3] bg-sand md:col-span-6">
-              <SmartImage src={collection.image_url} alt={collection.name} fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-            </ImageReveal>
+            <div className="bg-white p-2 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6)] md:col-span-6">
+              <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                <SmartImage src={collection.image_url} alt="" fill priority sizes="(min-width:768px) 48vw, 100vw" className="object-cover" />
+              </div>
+            </div>
           ) : null}
         </div>
+        <div aria-hidden className="ruler absolute inset-x-0 bottom-0 text-on-bench-muted" />
       </section>
       <CatalogView filters={filters} basePath={`/collections/${collection.slug}`} collectionId={collection.id} />
     </>

@@ -19,7 +19,7 @@ export default async function PrivacyPage() {
         title={"Politique de\nconfidentialité"}
         crumbs={[{ label: t.nav.home, href: "/" }, { label: t.footer.privacy }]}
       />
-      <article className="container-x pb-28">
+      <article className="container-x py-14 md:py-20">
         <div className="prose-editorial max-w-3xl">
           <p>
             {s.store_name} attache une grande importance à la protection de vos données personnelles. Cette politique décrit les données

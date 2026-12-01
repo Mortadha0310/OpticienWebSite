@@ -11,8 +11,8 @@ export function ProductGrid({ products, ctx, columns = 3 }: { products: ProductC
       {products.map((product, i) => (
         <motion.li
           key={product.id}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: -10 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "0px 0px -6% 0px" }}
           transition={{ duration: 0.9, ease: EASE, delay: (i % 3) * 0.06 }}
           className="relative"

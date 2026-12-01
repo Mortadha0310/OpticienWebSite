@@ -16,13 +16,17 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
 type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number; once?: boolean; as?: "div" | "li" };
 
-/** Fades and lifts content when it scrolls into view. */
-export function Reveal({ children, delay = 0, y = 28, once = true, className, as = "div", ...props }: RevealProps) {
+/**
+ * "Set down on the bench": content settles a few pixels into place as it
+ * scrolls into view. It is visible from the first paint — motion never hides
+ * content (crawlers, slow connections and captures all see it).
+ */
+export function Reveal({ children, delay = 0, y = 12, once = true, className, as = "div", ...props }: RevealProps) {
   const Comp = (as === "li" ? motion.li : motion.div) as typeof motion.div;
   return (
     <Comp
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: -Math.min(y, 14) }}
+      whileInView={{ y: 0 }}
       viewport={{ once, margin: "0px 0px -12% 0px" }}
       transition={{ duration: 1, ease: EASE, delay }}
       className={className}
@@ -33,35 +37,25 @@ export function Reveal({ children, delay = 0, y = 28, once = true, className, as
   );
 }
 
-/** Uncovers an image with a vertical clip-path wipe and a subtle scale. */
+/** A photograph that settles: a slight zoom-out as it enters, never hidden. */
 export function ImageReveal({
   children,
   className,
   delay = 0,
-  from = "bottom",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  from?: "bottom" | "top" | "left";
 }) {
   const reduce = useReducedMotion();
-  const hidden =
-    from === "top" ? "inset(0 0 100% 0)" : from === "left" ? "inset(0 100% 0 0)" : "inset(100% 0 0 0)";
   return (
-    <motion.div
-      className={cn("relative overflow-hidden", className)}
-      initial={reduce ? false : { clipPath: hidden }}
-      whileInView={{ clipPath: "inset(0 0 0 0)" }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 1.4, ease: EASE, delay }}
-    >
+    <motion.div className={cn("relative overflow-hidden", className)}>
       <motion.div
         className="absolute inset-0"
-        initial={reduce ? false : { scale: 1.12 }}
+        initial={reduce ? false : { scale: 1.06 }}
         whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.8, ease: EASE, delay }}
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        transition={{ duration: 1.4, ease: EASE, delay }}
       >
         {children}
       </motion.div>

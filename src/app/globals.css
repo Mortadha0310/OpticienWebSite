@@ -1,21 +1,36 @@
 @import "tailwindcss";
 
 /* -----------------------------------------------------------------------------
-   Design tokens — colours are CSS variables so they can be overridden at
-   runtime from the admin panel (site_settings.theme).
+   "L'Atelier" — the optician's workbench.
+   Colours are CSS variables so they can be overridden from the admin
+   (site_settings.theme): background → --paper, surface → --sand, text → --ink,
+   muted → --stone, accent → --accent, border → --line.
 ----------------------------------------------------------------------------- */
 :root {
-  --paper: #f8f7f4;
-  --sand: #efece6;
-  --ink: #171717;
-  --stone: #77736d;
-  --accent: #a78c69;
-  --line: #e7e3dc;
+  /* Reading surfaces: cool workshop white and the steel tray it sits in. */
+  --paper: #f1f2ee;
+  --sand: #e2e6e1;
+  --ink: #121513;
+  --stone: #56615b;
+  --line: #cfd6d1;
   --white: #ffffff;
-  --danger: #a4402f;
-  --success: #4d6b4f;
 
-  --header-h: 76px;
+  /* Brass: eyelets, pins and the primary action. */
+  --accent: #b98a3e;
+  --accent-ink: #7a5a22;
+
+  /* Bench green cutting mat. */
+  --bench: #1f3b34;
+  --bench-deep: #172e28;
+  --bench-line: color-mix(in oklab, #e9efe9 6%, transparent);
+  --bench-line-strong: color-mix(in oklab, #e9efe9 13%, transparent);
+  --on-bench: #eef2ee;
+  --on-bench-muted: #a9bbb1;
+
+  --danger: #a3392c;
+  --success: #2f6b4f;
+
+  --header-h: 72px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -26,8 +41,13 @@
   --color-ink: var(--ink);
   --color-stone: var(--stone);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-line: var(--line);
   --color-white: var(--white);
+  --color-bench: var(--bench);
+  --color-bench-deep: var(--bench-deep);
+  --color-on-bench: var(--on-bench);
+  --color-on-bench-muted: var(--on-bench-muted);
   --color-danger: var(--danger);
   --color-success: var(--success);
 
@@ -43,8 +63,9 @@
   --color-primary-foreground: var(--paper);
   --color-destructive: var(--danger);
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -57,95 +78,120 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-color: color-mix(in oklab, var(--stone) 55%, transparent) var(--paper);
   }
   body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-variation-settings: "wdth" 100;
+    caret-color: var(--accent);
   }
   ::selection {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    color: var(--ink);
   }
   :focus-visible {
-    outline: 1px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in oklab, var(--stone) 80%, transparent);
+  }
 }
 
 @layer components {
-  /* Lining numerals for prices and figures set in the display serif. */
-  .font-display,
-  [class*="display-"] {
-    font-variant-numeric: lining-nums;
-  }
   .container-x {
     width: 100%;
-    max-width: 1600px;
+    max-width: 1520px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  /* Editorial typography ---------------------------------------------------- */
-  .display-xl {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3.25rem, 9.5vw, 10rem);
-    line-height: 0.88;
-    letter-spacing: -0.025em;
-  }
-  .display-lg {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 6vw, 6rem);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-  }
-  .display-md {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2rem, 3.6vw, 3.5rem);
-    line-height: 1;
-    letter-spacing: -0.015em;
-  }
+  /* Type: Archivo narrowed for headlines, normal case, tight. ---------------- */
+  .display-xl,
+  .display-lg,
+  .display-md,
   .display-sm {
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 2.2vw, 2rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+    text-wrap: balance;
   }
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
+  .display-xl {
+    font-weight: 640;
+    font-variation-settings: "wdth" 72;
+    font-size: clamp(3rem, 8.2vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+  .display-lg {
+    font-weight: 620;
+    font-variation-settings: "wdth" 76;
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .display-md {
     font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    font-variation-settings: "wdth" 82;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .display-sm {
+    font-weight: 600;
+    font-variation-settings: "wdth" 88;
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  /* Small list headings (footer columns, filter groups). Never a kicker. */
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .label-xs {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+  /* Real figures only: measurements, references, prices. */
+  .figure {
+    font-family: var(--font-mono);
+    font-variation-settings: "wdth" 88;
+    font-size: 0.75rem;
+    font-weight: 450;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
   }
   .prose-editorial {
     font-size: 1.0625rem;
-    line-height: 1.75;
+    line-height: 1.65;
     color: var(--stone);
+    max-width: 68ch;
   }
   .prose-editorial p + p {
-    margin-top: 1.1em;
+    margin-top: 1em;
   }
   .prose-editorial h2 {
     font-family: var(--font-display);
-    font-size: 1.9rem;
+    font-variation-settings: "wdth" 82;
+    font-weight: 600;
+    font-size: 1.6rem;
     line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    margin: 2.2em 0 0.6em;
+    margin: 2.2em 0 0.5em;
   }
   .prose-editorial h3 {
     font-weight: 600;
@@ -163,22 +209,59 @@
   .prose-editorial a {
     color: var(--ink);
     text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
-  /* Animated underline link ------------------------------------------------- */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 100% 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-out-expo);
+    transition: background-size 0.45s var(--ease-out-expo);
     padding-bottom: 2px;
   }
   .link-underline:hover,
   .link-underline[aria-current="page"] {
     background-size: 100% 1px;
     background-position: 0% 100%;
+  }
+
+  /* The bench: a green self-healing cutting mat, printed like the real one —
+     fine 10 mm lines and stronger 50 mm lines (a measuring surface). ------- */
+  .bench {
+    background-color: var(--bench);
+    color: var(--on-bench);
+    background-image:
+      linear-gradient(var(--bench-line-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bench-line-strong) 1px, transparent 1px),
+      linear-gradient(var(--bench-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bench-line) 1px, transparent 1px);
+    background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
+    background-position: -1px -1px;
+  }
+  .bench ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  /* Millimetre ruler: ticks every 4 px, long tick every 40 px. ------------- */
+  .ruler {
+    height: 10px;
+    background-image:
+      linear-gradient(90deg, currentColor 1px, transparent 1px),
+      linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 40px 10px, 8px 4px;
+    background-repeat: repeat-x;
+    background-position: 0 0, 0 0;
+    opacity: 0.45;
+  }
+
+  /* Brass eyelet used on tags and pins. */
+  .eyelet {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #e7c98a 0 18%, var(--accent) 45%, var(--accent-ink) 100%);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent-ink) 60%, transparent), 0 1px 2px rgb(0 0 0 / 0.35);
   }
 
   .scrollbar-none {
@@ -189,17 +272,15 @@
   }
 }
 
-/* Header: transparent over the homepage hero, solid elsewhere / when scrolled */
+/* Header: always on the bench. On the home page it melts into the hero. */
 .site-header {
-  --hdr-fg: var(--ink);
-  --hdr-bg: color-mix(in oklab, var(--paper) 94%, transparent);
-  --hdr-border: var(--line);
+  --hdr-fg: var(--on-bench);
+  --hdr-bg: color-mix(in oklab, var(--bench-deep) 96%, transparent);
+  --hdr-border: var(--bench-line);
+  --logo-filter: brightness(0) invert(1);
 }
 body:has([data-hero]) .site-header[data-top="true"]:not([data-open="true"]) {
-  --hdr-fg: var(--white);
   --hdr-bg: transparent;
-  --hdr-border: color-mix(in oklab, var(--white) 18%, transparent);
-  --logo-filter: brightness(0) invert(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -226,4 +307,3 @@ body:has([data-hero]) .site-header[data-top="true"]:not([data-open="true"]) {
 @keyframes sheet-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes sheet-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes sheet-out-bottom { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes shimmer { 100% { transform: translateX(100%); } }

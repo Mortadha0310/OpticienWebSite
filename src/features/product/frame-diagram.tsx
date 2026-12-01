@@ -40,10 +40,10 @@ export function FrameDiagram({
         {rows.map((r) => (
           <div key={r.key} className="flex items-baseline gap-3">
             <dt className="flex items-baseline gap-2 text-stone">
-              <span className="font-display text-lg italic text-accent">{r.key}</span>
+              <span className="figure text-accent-ink">{r.key}</span>
               {r.label}
             </dt>
-            <dd className="ms-auto tabular-nums">{r.value} mm</dd>
+            <dd className="figure ms-auto text-[0.8125rem]">{r.value} mm</dd>
           </div>
         ))}
       </dl>

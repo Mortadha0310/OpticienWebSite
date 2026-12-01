@@ -23,8 +23,8 @@ export function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
                 aria-controls={id}
                 onClick={() => setOpen(isOpen ? null : i)}
               >
-                <span className="font-display text-[1.5rem] leading-tight md:text-[1.75rem]">{item.q}</span>
-                <Plus className={cn("mt-2 size-5 shrink-0 transition-transform duration-500", isOpen && "rotate-45")} strokeWidth={1.2} />
+                <span className="display-sm">{item.q}</span>
+                <Plus className={cn("mt-2 size-5 shrink-0 transition-transform duration-500", isOpen && "rotate-45")} strokeWidth={1.75} />
               </button>
             </h3>
             <AnimatePresence initial={false}>

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 import { Logo } from "./logo";
@@ -72,8 +72,8 @@ export function Header({ data }: { data: HeaderData }) {
         onMouseLeave={scheduleClose}
       >
         <div
-          className="border-b text-[var(--hdr-fg)] backdrop-blur-md transition-[background-color,color,border-color] duration-500"
-          style={{ backgroundColor: "var(--hdr-bg)", borderColor: "var(--hdr-border)" }}
+          className="relative text-[var(--hdr-fg)] backdrop-blur-md transition-[background-color,color] duration-500"
+          style={{ backgroundColor: "var(--hdr-bg)" }}
         >
           <div className="container-x flex h-[var(--header-h)] items-center gap-6">
             <button
@@ -83,17 +83,17 @@ export function Header({ data }: { data: HeaderData }) {
               aria-label={t.nav.menu}
               aria-expanded={mobileOpen}
             >
-              <Menu className="size-5" strokeWidth={1.4} />
+              <Menu className="size-5" strokeWidth={1.6} />
             </button>
 
             <Logo
               name={data.storeName}
               logoUrl={data.logoUrl}
-              className="[filter:var(--logo-filter,none)] max-lg:absolute max-lg:start-1/2 max-lg:-translate-x-1/2 rtl:max-lg:translate-x-1/2"
+              className="max-lg:absolute max-lg:start-1/2 max-lg:-translate-x-1/2 rtl:max-lg:translate-x-1/2"
             />
 
             <nav aria-label="Navigation principale" className="ms-auto hidden h-full lg:block">
-              <ul className="flex h-full items-center gap-7 xl:gap-9">
+              <ul className="flex h-full items-center gap-6 xl:gap-8">
                 {data.items
                   .filter((item) => item.href !== data.contactHref)
                   .map((item) => (
@@ -112,17 +112,17 @@ export function Header({ data }: { data: HeaderData }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="grid size-10 place-items-center transition-opacity hover:opacity-60"
+                className="grid size-10 place-items-center text-on-bench-muted transition-colors hover:text-on-bench"
                 aria-label={t.nav.search}
               >
-                <Search className="size-[18px]" strokeWidth={1.4} />
+                <Search className="size-[18px]" strokeWidth={1.75} />
               </button>
               {data.whatsappHref ? (
                 <a
                   href={data.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden size-10 place-items-center transition-opacity hover:opacity-60 sm:grid"
+                  className="hidden size-10 place-items-center text-on-bench-muted transition-colors hover:text-on-bench sm:grid"
                   aria-label="WhatsApp"
                 >
                   <WhatsAppIcon className="size-[19px]" />
@@ -130,13 +130,14 @@ export function Header({ data }: { data: HeaderData }) {
               ) : null}
               <Link
                 href={data.contactHref}
-                className="ms-2 hidden items-center gap-2 border border-current px-4 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] transition-colors hover:bg-[var(--hdr-fg)] hover:text-[var(--paper)] md:inline-flex"
+                className="ms-2 hidden h-10 items-center gap-2 bg-accent px-4 text-[0.875rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c] md:inline-flex"
               >
-                {t.nav.contact}
-                <ArrowUpRight className="size-3.5" strokeWidth={1.6} />
+                Réserver un essai
+                <ArrowUpRight className="size-4" strokeWidth={2} />
               </Link>
             </div>
           </div>
+          <div aria-hidden className="ruler absolute inset-x-0 bottom-0 text-on-bench-muted" />
         </div>
 
         <AnimatePresence>
@@ -147,7 +148,7 @@ export function Header({ data }: { data: HeaderData }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="absolute inset-x-0 top-full hidden border-b border-line bg-paper text-ink shadow-[0_30px_60px_-40px_rgba(0,0,0,0.25)] lg:block"
+              className="absolute inset-x-0 top-full hidden border-b border-line bg-paper text-ink shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)] lg:block"
               onMouseEnter={() => open(active.label)}
             >
               <MegaPanel item={active} onNavigate={() => setOpenMenu(null)} />
@@ -186,7 +187,7 @@ function DesktopItem({
     <li className="relative flex h-full items-center" onMouseEnter={onOpen}>
       <Link
         href={item.href}
-        className={cn("link-underline text-[0.75rem] font-medium tracking-[0.08em]", isOpen && "[background-size:100%_1px]")}
+        className={cn("link-underline text-[0.9375rem] font-medium", isOpen && "[background-size:100%_1px]")}
         onFocus={onOpen}
       >
         {item.label}
@@ -197,9 +198,9 @@ function DesktopItem({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-label={`Ouvrir le menu ${item.label}`}
-          className="sr-only focus:not-sr-only focus:ms-1 focus:text-xs"
+          className="sr-only focus:not-sr-only focus:ms-1"
         >
-          ▾
+          <ChevronDown className="size-4" strokeWidth={2} />
         </button>
       ) : null}
     </li>
@@ -210,20 +211,20 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
   return (
     <div className="container-x grid grid-cols-12 gap-10 py-12">
       <div className="col-span-3">
-        <p className="eyebrow text-stone">{item.label}</p>
+        <p className="display-md">{item.label}</p>
         <Link
           href={item.href}
           onClick={onNavigate}
-          className="mt-5 inline-flex items-center gap-2 font-display text-3xl leading-none hover:italic"
+          className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-ink"
         >
           {t.common.seeAll}
-          <ArrowUpRight className="size-5" strokeWidth={1.2} />
+          <ArrowUpRight className="size-4" strokeWidth={2} />
         </Link>
       </div>
       <div className={cn("grid gap-10", item.feature ? "col-span-5 grid-cols-2" : "col-span-9 grid-cols-3")}>
         {item.groups?.map((group) => (
           <div key={group.title}>
-            <p className="label-xs text-stone">{group.title}</p>
+            <p className="label-xs text-stone">{group.title.trim() || "\u00a0"}</p>
             <ul className="mt-5 space-y-3">
               {group.links.map((link) => (
                 <li key={link.href + link.label}>
@@ -248,7 +249,7 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
             />
           </div>
           <div className="mt-4 flex items-baseline justify-between">
-            <span className="font-display text-2xl">{item.feature.title}</span>
+            <span className="display-sm">{item.feature.title}</span>
             {item.feature.eyebrow ? <span className="label-xs text-stone">{item.feature.eyebrow}</span> : null}
           </div>
         </Link>

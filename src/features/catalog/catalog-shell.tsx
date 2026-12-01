@@ -87,7 +87,7 @@ export function CatalogShell({ basePath, filters, fixed, facets, categories, bra
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] lg:hidden"
+            className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold lg:hidden"
           >
             <SlidersHorizontal className="size-4" strokeWidth={1.5} />
             {t.catalog.filters}
@@ -105,7 +105,7 @@ export function CatalogShell({ basePath, filters, fixed, facets, categories, bra
         <aside className="hidden lg:col-span-3 lg:block xl:col-span-3" aria-label={t.catalog.filters}>
           <div className="sticky top-[calc(var(--header-h)+5rem)] max-h-[calc(100dvh-var(--header-h)-6rem)] overflow-y-auto pe-4 scrollbar-none">
             <div className="flex items-center justify-between pb-4">
-              <p className="eyebrow">{t.catalog.filters}</p>
+              <p className="display-sm">{t.catalog.filters}</p>
               {activeCount ? (
                 <button type="button" onClick={clearAll} className="link-underline text-xs text-stone">
                   {t.catalog.clear}
@@ -129,13 +129,13 @@ export function CatalogShell({ basePath, filters, fixed, facets, categories, bra
         <SheetContent title={t.catalog.filters} side="bottom" className="h-[88dvh]">
           <div className="flex-1 overflow-y-auto px-6 pb-6">{panel}</div>
           <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <button type="button" onClick={clearAll} className="h-12 border border-ink text-[0.75rem] font-semibold uppercase tracking-[0.16em]">
+            <button type="button" onClick={clearAll} className="h-12 border border-ink text-[0.9375rem] font-semibold">
               {t.catalog.clear}
             </button>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-12 items-center justify-center gap-2 bg-ink text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-paper"
+              className="inline-flex h-12 items-center justify-center gap-2 bg-accent text-[0.9375rem] font-semibold text-ink"
             >
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {t.catalog.showResults} ({total})
@@ -272,7 +272,7 @@ function FilterPanel({
                     onClick={() => apply({ colors: toggle(filters.colors, color) })}
                     className={cn(
                       "inline-flex items-center gap-2 border px-3 py-1.5 text-[0.8125rem] transition-colors",
-                      active ? "border-ink bg-ink text-paper" : "border-line hover:border-ink",
+                      active ? "border-ink bg-ink text-paper" : "border-line bg-white hover:border-ink",
                     )}
                   >
                     <span
@@ -307,7 +307,7 @@ function FilterSection({ title, defaultOpen = false, children }: { title: string
   return (
     <div className="py-5">
       <button type="button" className="flex w-full items-center justify-between text-start" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="label-xs">{title}</span>
+        <span className="text-[0.9375rem] font-semibold">{title}</span>
         {open ? <Minus className="size-3.5" strokeWidth={1.5} /> : <Plus className="size-3.5" strokeWidth={1.5} />}
       </button>
       <AnimatePresence initial={false}>
@@ -453,7 +453,7 @@ function ActiveChips({
           key={chip.key}
           type="button"
           onClick={chip.remove}
-          className="inline-flex items-center gap-2 border border-line bg-white px-3 py-1.5 text-[0.8125rem] transition-colors hover:border-ink"
+          className="inline-flex items-center gap-2 bg-ink px-3 py-1.5 text-[0.8125rem] text-paper transition-colors hover:bg-bench"
           aria-label={`Retirer le filtre ${chip.label}`}
         >
           {chip.label}

@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye, Gem, ScanFace, Wrench } from "lucide-react";
 import { SectionHeading } from "@/components/site/section-heading";
-import { ImageReveal, LineReveal, Reveal } from "@/components/site/motion";
+import { ImageReveal, Reveal } from "@/components/site/motion";
 import { SmartImage } from "@/components/ui/smart-image";
-import { Button } from "@/components/ui/button";
 import { InstagramIcon } from "@/components/icons/social";
 import { getHighlightedProducts } from "@/lib/data/products";
-import { pad } from "@/lib/utils";
 import type { Brand, SiteSettings } from "@/types/models";
 import type {
   BestsellersContent,
@@ -17,39 +15,21 @@ import type {
   SocialContent,
 } from "@/lib/validation/homepage";
 import { ProductCarousel } from "./product-carousel";
-import { ParallaxImage } from "./parallax-image";
 
-export async function Bestsellers({
-  content,
-  settings,
-  index,
-}: {
-  content: BestsellersContent;
-  settings: SiteSettings;
-  index: string;
-}) {
+export async function Bestsellers({ content, settings }: { content: BestsellersContent; settings: SiteSettings }) {
   const products = await getHighlightedProducts(content.mode, content.product_ids, 12);
   if (!products.length) return null;
   const link =
-    content.mode === "new"
-      ? "/boutique?nouveautes=1"
-      : content.mode === "bestsellers"
-        ? "/boutique?tri=popular"
-        : "/boutique";
+    content.mode === "new" ? "/boutique?nouveautes=1" : content.mode === "bestsellers" ? "/boutique?tri=popular" : "/boutique";
   return (
-    <section className="overflow-hidden border-t border-line bg-paper py-24 md:py-36" aria-label={content.title}>
+    <section className="overflow-hidden border-b border-line py-20 md:py-28" aria-label={content.title}>
       <div className="container-x">
-        <SectionHeading
-          index={index}
-          eyebrow={content.eyebrow}
-          title={content.title || "Meilleures ventes"}
-          link={{ href: link, label: "Voir la boutique" }}
-        />
-        <div className="mt-14 md:mt-20">
+        <SectionHeading title={content.title || "Sur l’établi"} link={{ href: link, label: "Toute la boutique" }} />
+        <div className="mt-12 md:mt-16">
           <ProductCarousel
             products={products}
             ctx={{ currency: settings.currency, whatsapp: settings.whatsapp }}
-            label={content.title || "Produits"}
+            label={content.title || "Montures"}
           />
         </div>
       </div>
@@ -57,38 +37,75 @@ export async function Bestsellers({
   );
 }
 
-export function Editorial({ content, index }: { content: EditorialContent; index: string }) {
+/** The four confirmed services, as the workshop's stations. */
+const STATION_ICONS = [Eye, Wrench, Gem, ScanFace];
+
+export function Services({ content }: { content: ServicesContent }) {
+  const items = content.items.filter((i) => i.title);
+  if (!items.length) return null;
+  return (
+    <section className="py-20 md:py-28" aria-label={content.title}>
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
+            <SectionHeading title={content.title || "L’atelier"} />
+            <Reveal delay={0.1}>
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex h-11 items-center gap-2 bg-ink px-5 text-[0.9375rem] font-semibold text-paper transition-colors hover:bg-bench"
+              >
+                Prendre rendez-vous <ArrowRight className="size-4" strokeWidth={2} />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+        <ul className="border-t-2 border-ink lg:col-span-8">
+          {items.map((item, i) => {
+            const Icon = STATION_ICONS[i % STATION_ICONS.length]!;
+            return (
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={i * 0.04}
+                y={12}
+                className="grid grid-cols-[2.75rem_1fr] gap-x-5 gap-y-2 border-b border-line py-7 md:grid-cols-[3rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-9"
+              >
+                <span className="grid size-11 place-items-center bg-bench text-on-bench md:size-12">
+                  <Icon className="size-5" strokeWidth={1.75} />
+                </span>
+                <h3 className="display-sm self-center">{item.title}</h3>
+                <p className="col-start-2 leading-relaxed text-stone md:col-start-3 md:self-center">{item.body}</p>
+              </Reveal>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Editorial({ content }: { content: EditorialContent }) {
   if (!content.title && !content.body) return null;
   return (
-    <section className="bg-sand py-24 md:py-36" aria-label={content.eyebrow || "Notre maison"}>
-      <div className="container-x grid gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-6 lg:col-span-5">
-          <ImageReveal className="aspect-[4/5] bg-line">
-            <SmartImage src={content.image_url} alt={content.eyebrow || "Notre boutique"} fill sizes="(min-width:768px) 45vw, 100vw" className="object-cover" />
-          </ImageReveal>
+    <section className="bench py-20 md:py-28" aria-label={content.title.replace(/\n/g, " ")}>
+      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6 lg:col-start-1">
+          <div className="bg-white p-2.5 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6)]">
+            <ImageReveal className="aspect-[5/4] bg-sand">
+              <SmartImage src={content.image_url} alt="" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            </ImageReveal>
+          </div>
         </div>
-        <div className="flex flex-col justify-center md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7">
-          <Reveal y={10}>
-            <p className="eyebrow flex items-center gap-3 text-stone">
-              <span className="text-ink">{index}</span>
-              <span className="h-px w-8 bg-stone/50" aria-hidden />
-              {content.eyebrow}
-            </p>
-          </Reveal>
-          <LineReveal text={content.title} className="display-lg mt-6 text-balance" italicLines={[1]} />
-          <Reveal delay={0.2}>
-            <div className="prose-editorial mt-10 max-w-xl whitespace-pre-line">{content.body}</div>
-            {content.cta_label && content.cta_href ? (
-              <Button asChild variant="outline" className="mt-10">
-                <Link href={content.cta_href}>{content.cta_label}</Link>
-              </Button>
-            ) : (
-              <Button asChild variant="link" className="mt-10">
-                <Link href="/a-propos">
-                  En savoir plus <ArrowUpRight />
-                </Link>
-              </Button>
-            )}
+        <div className="lg:col-span-5 lg:col-start-8">
+          <Reveal>
+            <h2 className="display-lg">{content.title.replace(/\n/g, " ")}</h2>
+            <div className="mt-7 max-w-[56ch] whitespace-pre-line text-[1.0625rem] leading-relaxed text-on-bench-muted">{content.body}</div>
+            <Link
+              href={content.cta_label && content.cta_href ? content.cta_href : "/a-propos"}
+              className="mt-9 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em] hover:decoration-on-bench"
+            >
+              {content.cta_label || "Découvrir la boutique"} <ArrowRight className="size-4" strokeWidth={2} />
+            </Link>
           </Reveal>
         </div>
       </div>
@@ -100,44 +117,41 @@ export function BrandsShowcase({
   content,
   brands,
   counts,
-  index,
 }: {
   content: BrandsSectionContent;
   brands: Brand[];
   counts: Record<string, number>;
-  index: string;
 }) {
   const featured = brands.filter((b) => b.is_featured);
   const list = (featured.length ? featured : brands).slice(0, 10);
   if (!list.length) return null;
   return (
-    <section className="container-x py-24 md:py-36" aria-label={content.title}>
-      <SectionHeading index={index} eyebrow={content.eyebrow} title={content.title || "Nos marques"} link={{ href: "/marques", label: "Toutes les marques" }} />
-      <ul className="mt-14 border-t border-line md:mt-20">
-        {list.map((brand, i) => (
-          <Reveal as="li" key={brand.id} delay={i * 0.04} y={16} className="border-b border-line">
-              <Link
-                href={`/marques/${brand.slug}`}
-                className="group grid grid-cols-12 items-center gap-4 py-6 transition-[padding] duration-700 ease-[var(--ease-out-expo)] md:py-8 md:hover:ps-6"
-              >
-                <span className="label-xs col-span-2 text-stone md:col-span-1">{pad(i + 1)}</span>
-                <span className="col-span-8 flex items-center gap-5 md:col-span-7">
+    <section className="py-20 md:py-28" aria-label={content.title}>
+      <div className="container-x">
+        <SectionHeading title={content.title || "Les marques"} link={{ href: "/marques", label: "Toutes les marques" }} />
+        <ul className="mt-12 grid border-s border-t border-line sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
+          {list.map((brand, i) => (
+            <Reveal as="li" key={brand.id} delay={(i % 4) * 0.04} y={10} className="border-b border-e border-line">
+              <Link href={`/marques/${brand.slug}`} className="group flex h-full min-h-48 flex-col justify-between bg-paper p-6 transition-colors duration-300 hover:bg-white">
+                <span className="flex items-start justify-between gap-3">
                   {brand.logo_url ? (
-                    <span className="relative hidden h-10 w-24 shrink-0 md:block">
-                      <SmartImage src={brand.logo_url} alt="" fill sizes="96px" className="object-contain object-left grayscale transition duration-500 group-hover:grayscale-0" />
+                    <span className="relative block h-10 w-28">
+                      <SmartImage src={brand.logo_url} alt={brand.name} fill sizes="112px" className="object-contain object-left" />
                     </span>
-                  ) : null}
-                  <span className="font-display text-[2rem] leading-none md:text-[3.25rem] md:group-hover:italic">{brand.name}</span>
+                  ) : (
+                    <span className="display-md">{brand.name}</span>
+                  )}
+                  <ArrowUpRight className="size-5 shrink-0 text-stone transition-colors group-hover:text-ink" strokeWidth={1.75} />
                 </span>
-                <span className="col-span-3 hidden text-sm text-stone md:block">{brand.description?.split(".")[0]}</span>
-                <span className="col-span-2 flex items-center justify-end gap-3 md:col-span-1">
-                  <span className="label-xs hidden text-stone sm:inline">{counts[brand.id] ?? 0}</span>
-                  <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.2} />
+                <span className="mt-8 flex items-end justify-between gap-3">
+                  <span className="line-clamp-2 max-w-[28ch] text-sm leading-snug text-stone">{brand.description?.split(".")[0]}</span>
+                  <span className="figure shrink-0 text-stone">{counts[brand.id] ?? 0} mod.</span>
                 </span>
               </Link>
-          </Reveal>
-        ))}
-      </ul>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -145,116 +159,73 @@ export function BrandsShowcase({
 export function PromoBanner({ content }: { content: PromoContent }) {
   if (!content.title) return null;
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white" aria-label={content.title}>
-      <ParallaxImage src={content.image_url} alt="" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.2)_60%,rgba(0,0,0,0.05)_100%)]" />
-      <div className="container-x flex min-h-[80svh] flex-col justify-end py-20 md:min-h-[88svh] md:py-28">
-        <Reveal y={10}>
-          <p className="eyebrow text-white/75">{content.eyebrow}</p>
-        </Reveal>
-        <LineReveal text={content.title} className="display-xl mt-6 max-w-[14ch] text-balance" />
-        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <Reveal delay={0.15}>
-            <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/85">{content.body}</p>
+    <section className="border-y border-line bg-sand" aria-label={content.title.replace(/\n/g, " ")}>
+      <div className="grid lg:grid-cols-12">
+        <div className="relative min-h-[22rem] lg:col-span-7 lg:min-h-[34rem]">
+          <SmartImage src={content.image_url} alt="" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
+        </div>
+        <div className="bench flex flex-col justify-center px-[var(--gutter)] py-14 lg:col-span-5 lg:px-14">
+          <Reveal>
+            <h2 className="display-lg max-w-[14ch]">{content.title.replace(/\n/g, " ")}</h2>
+            {content.body ? <p className="mt-6 max-w-[42ch] text-[1.0625rem] leading-relaxed text-on-bench-muted">{content.body}</p> : null}
+            {content.cta_label && content.cta_href ? (
+              <Link
+                href={content.cta_href}
+                className="mt-9 inline-flex h-12 items-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c]"
+              >
+                {content.cta_label} <ArrowRight className="size-4" strokeWidth={2} />
+              </Link>
+            ) : null}
           </Reveal>
-          {content.cta_label && content.cta_href ? (
-            <Reveal delay={0.25}>
-              <Button asChild variant="light" size="lg">
-                <Link href={content.cta_href}>
-                  {content.cta_label} <ArrowUpRight />
-                </Link>
-              </Button>
-            </Reveal>
-          ) : null}
         </div>
       </div>
     </section>
   );
 }
 
-export function Services({ content, index }: { content: ServicesContent; index: string }) {
-  const items = content.items.filter((i) => i.title);
-  if (!items.length) return null;
-  return (
-    <section className="container-x py-24 md:py-36" aria-label={content.title}>
-      <div className="grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <div className="md:sticky md:top-[calc(var(--header-h)+3rem)]">
-            <SectionHeading index={index} eyebrow={content.eyebrow} title={content.title || "Nos services"} />
-            <Reveal delay={0.2}>
-              <Button asChild variant="outline" className="mt-10">
-                <Link href="/contact">Prendre contact</Link>
-              </Button>
-            </Reveal>
-          </div>
-        </div>
-        <ol className="border-t border-line md:col-span-6 md:col-start-7">
-          {items.map((item, i) => (
-            <Reveal
-              as="li"
-              key={item.title}
-              delay={i * 0.05}
-              y={18}
-              className="group grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-8 md:grid-cols-[5rem_1fr] md:py-10"
-            >
-                <span className="font-display text-2xl italic text-accent">{pad(i + 1)}</span>
-                <div>
-                  <h3 className="font-display text-[1.75rem] leading-tight md:text-[2.1rem]">{item.title}</h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-stone">{item.body}</p>
-                </div>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-export function SocialGallery({ content, settings, index }: { content: SocialContent; settings: SiteSettings; index: string }) {
+export function SocialGallery({ content, settings }: { content: SocialContent; settings: SiteSettings }) {
   const images = content.images.filter((i) => i.url);
   if (!images.length) return null;
   const instagram = settings.socials.instagram;
-  const layout = [
-    "col-span-2 row-span-2 md:col-span-2 md:row-span-2",
-    "col-span-1",
-    "col-span-1 md:mt-12",
-    "col-span-1",
-    "col-span-1 md:-mt-12",
-    "col-span-2 md:col-span-2",
-  ];
   return (
-    <section className="border-t border-line py-24 md:py-36" aria-label={content.title}>
+    <section className="py-20 md:py-28" aria-label={content.title}>
       <div className="container-x">
         <SectionHeading
-          index={index}
-          eyebrow={content.eyebrow}
-          title={content.title || "Suivez-nous"}
+          title={content.title || "Suivez l’atelier"}
           link={instagram ? { href: instagram, label: content.handle || "Instagram" } : undefined}
         />
-        <div className="mt-14 grid auto-rows-[38vw] grid-cols-2 gap-3 md:mt-20 md:auto-rows-[17vw] md:grid-cols-6 md:gap-5 2xl:auto-rows-[270px]">
+        <ul className="mt-12 grid grid-cols-2 gap-2 md:mt-16 md:grid-cols-3 lg:grid-cols-6">
           {images.slice(0, 6).map((img, i) => {
-            const inner = (
-              <ImageReveal className="h-full w-full bg-sand" delay={(i % 3) * 0.08}>
-                <SmartImage src={img.url} alt={img.alt || ""} fill sizes="(min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
-                <span className="absolute inset-0 grid place-items-center bg-ink/0 text-white opacity-0 transition duration-500 group-hover:bg-ink/25 group-hover:opacity-100">
-                  <InstagramIcon className="size-7" />
-                </span>
-              </ImageReveal>
-            );
             const href = img.href || instagram;
-            return (
-              <div key={img.url + i} className={`group relative ${layout[i] ?? "col-span-1"}`}>
+            const inner = (
+              <span className="relative block aspect-square overflow-hidden bg-sand">
+                <SmartImage
+                  src={img.url}
+                  alt={img.alt || ""}
+                  fill
+                  sizes="(min-width:1024px) 16vw, (min-width:768px) 33vw, 50vw"
+                  className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                />
                 {href ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="block h-full" aria-label={img.alt || "Voir sur les réseaux sociaux"}>
+                  <span className="absolute end-2 top-2 grid size-8 place-items-center bg-paper/90 text-ink opacity-0 transition-opacity group-hover:opacity-100">
+                    <InstagramIcon className="size-4" />
+                  </span>
+                ) : null}
+              </span>
+            );
+            return (
+              <li key={img.url + i} className="group">
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={img.alt || "Voir la publication"}>
                     {inner}
                   </a>
                 ) : (
                   inner
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

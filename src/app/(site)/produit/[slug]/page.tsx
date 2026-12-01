@@ -86,7 +86,7 @@ async function Related({ productId, categoryId, brandSlug }: { productId: string
   return (
     <section className="border-t border-line py-20 md:py-28">
       <div className="container-x">
-        <SectionHeading eyebrow="Sélection" title={t.product.related} link={{ href: "/boutique", label: t.common.seeAll }} />
+        <SectionHeading title={t.product.related} link={{ href: "/boutique", label: t.common.seeAll }} />
         <div className="mt-12">
           <ProductGrid products={related.slice(0, 4)} ctx={{ currency: settings.currency, whatsapp: settings.whatsapp }} columns={4} />
         </div>

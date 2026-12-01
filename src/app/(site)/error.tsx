@@ -12,8 +12,7 @@ export default function SiteError({ error, unstable_retry }: { error: Error & { 
 
   return (
     <section className="container-x flex min-h-[70vh] flex-col justify-center py-24">
-      <p className="eyebrow text-stone">Oups</p>
-      <h1 className="display-lg mt-6 max-w-[16ch]">{t.common.error}</h1>
+      <h1 className="display-lg max-w-[16ch]">{t.common.error}</h1>
       <p className="mt-6 max-w-md text-stone">Le contenu n’a pas pu être chargé. Merci de réessayer dans un instant.</p>
       <div className="mt-10 flex flex-wrap gap-3">
         <Button size="lg" onClick={() => unstable_retry()}>

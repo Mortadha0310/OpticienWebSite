@@ -37,7 +37,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         crumbs={[{ label: t.nav.home, href: "/" }, { label: t.nav.contact }]}
       />
 
-      <section className="container-x grid gap-16 pb-24 md:grid-cols-12 md:pb-32">
+      <section className="container-x grid gap-16 py-14 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <div className="space-y-10">
             {wa || tel ? (
@@ -108,8 +108,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
 
         <div className="md:col-span-7">
           <Reveal>
-            <p className="eyebrow text-stone">{t.product.contactForm}</p>
-            <h2 className="display-md mt-4">Envoyez-nous un message</h2>
+            <h2 className="display-md">Envoyez-nous un message</h2>
             <div className="mt-10">
               <Suspense fallback={<ContactForm />}>
                 <FormWithProduct searchParams={props.searchParams} />
@@ -145,7 +144,7 @@ async function FormWithProduct({ searchParams }: { searchParams: PageProps<"/con
 function InfoRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[2rem_1fr] gap-3 py-6">
-      <span className="mt-0.5 text-accent">{icon}</span>
+      <span className="mt-0.5 text-accent-ink">{icon}</span>
       <div>
         <dt className="label-xs text-stone">{label}</dt>
         <dd className="mt-2 leading-relaxed">{children}</dd>

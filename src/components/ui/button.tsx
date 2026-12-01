@@ -4,24 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/btn relative inline-flex shrink-0 items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap font-sans text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,opacity] duration-500 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "group/btn relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-sans text-[0.9375rem] font-semibold tracking-[-0.005em] transition-[color,background-color,border-color,box-shadow,transform] duration-300 ease-[var(--ease-out-expo)] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1.05em] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-ink text-paper hover:bg-ink/85",
-        accent: "bg-accent text-white hover:bg-ink",
-        outline: "border border-ink/80 text-ink hover:bg-ink hover:text-paper",
-        light: "bg-white text-ink hover:bg-paper",
-        "outline-light": "border border-white/70 text-white hover:bg-white hover:text-ink",
+        primary: "bg-ink text-paper hover:bg-bench",
+        brass: "bg-accent text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] hover:bg-[#c99a4c]",
+        accent: "bg-accent text-ink hover:bg-[#c99a4c]",
+        outline: "border border-ink/70 text-ink hover:border-ink hover:bg-ink hover:text-paper",
+        light: "bg-on-bench text-bench hover:bg-white",
+        "outline-light": "border border-on-bench/40 text-on-bench hover:border-on-bench hover:bg-on-bench hover:text-bench",
         ghost: "text-ink hover:bg-sand",
-        link: "h-auto px-0 py-0 text-ink link-underline tracking-[0.18em]",
+        link: "h-auto px-0 py-0 text-ink underline decoration-1 underline-offset-[0.25em] hover:decoration-2",
         destructive: "bg-danger text-white hover:bg-danger/85",
         subtle: "bg-sand text-ink hover:bg-line",
       },
       size: {
-        sm: "h-9 px-4",
-        md: "h-11 px-6",
-        lg: "h-14 px-9",
+        sm: "h-9 px-3.5 text-[0.875rem]",
+        md: "h-11 px-5",
+        lg: "h-[3.25rem] px-7 text-base",
         icon: "size-10 p-0",
         "icon-sm": "size-8 p-0",
       },

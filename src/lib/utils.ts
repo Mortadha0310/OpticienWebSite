@@ -89,3 +89,9 @@ export function isSafeHref(href: string | null | undefined) {
   if (!href) return false;
   return href.startsWith("/") || /^https?:\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("tel:");
 }
+
+/** The optician's frame code printed inside a temple: lens □ bridge temple (mm). */
+export function frameCode(p: { lens_width: number | null; bridge_width: number | null; temple_length: number | null }) {
+  if (p.lens_width == null || p.bridge_width == null) return null;
+  return `${p.lens_width}□${p.bridge_width}${p.temple_length != null ? ` ${p.temple_length}` : ""}`;
+}

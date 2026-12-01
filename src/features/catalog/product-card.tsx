@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Eye } from "lucide-react";
-import { cn, whatsappHref, absoluteUrl } from "@/lib/utils";
+import { cn, frameCode, whatsappHref, absoluteUrl } from "@/lib/utils";
 import { t } from "@/i18n";
 import { SmartImage } from "@/components/ui/smart-image";
 import { WhatsAppIcon } from "@/components/icons/social";
@@ -14,6 +14,11 @@ import { PriceTag, ProductBadges, StockLabel, type CardContext } from "./product
 
 export type { CardContext };
 
+/**
+ * A frame in its tray compartment, with its workshop tag: name, brand and the
+ * real measurements (lens □ bridge temple). On hover the second photo comes up
+ * and the tag lifts.
+ */
 export function ProductCard({
   product,
   ctx,
@@ -31,9 +36,10 @@ export function ProductCard({
   const [main, secondary] = product.images;
   const href = `/produit/${product.slug}`;
   const wa = whatsappHref(ctx.whatsapp, t.product.whatsappMessage(product.name, product.reference, absoluteUrl(href)));
+  const code = frameCode(product);
 
   return (
-    <article className={cn("group/card relative", className)}>
+    <article className={cn("group/card relative flex h-full flex-col bg-white", className)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Link href={href} className="absolute inset-0 block" aria-label={product.name} tabIndex={-1}>
           <SmartImage
@@ -43,7 +49,7 @@ export function ProductCard({
             sizes={sizes}
             priority={priority}
             className={cn(
-              "object-cover transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover/card:scale-[1.04]",
+              "object-cover transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] group-hover/card:scale-[1.03]",
               secondary && "group-hover/card:opacity-0",
             )}
           />
@@ -54,20 +60,22 @@ export function ProductCard({
               aria-hidden
               fill
               sizes={sizes}
-              className="scale-[1.04] object-cover opacity-0 transition-[transform,opacity] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover/card:scale-100 group-hover/card:opacity-100"
+              className="scale-[1.03] object-cover opacity-0 transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] group-hover/card:scale-100 group-hover/card:opacity-100"
             />
           ) : null}
         </Link>
 
-        <ProductBadges product={product} className="pointer-events-none absolute start-3 top-3" />
+        <ProductBadges product={product} className="pointer-events-none absolute start-2.5 top-2.5" />
 
-        <div className="absolute inset-x-3 bottom-3 flex translate-y-2 gap-2 opacity-0 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 max-md:hidden">
+        <div className="absolute end-2.5 top-2.5 flex gap-1.5 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-focus-within/card:opacity-100 max-md:hidden">
           <button
             type="button"
             onClick={() => setQuickOpen(true)}
-            className="flex h-10 flex-1 items-center justify-center gap-2 bg-paper/95 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] backdrop-blur transition-colors hover:bg-ink hover:text-paper"
+            className="grid size-9 place-items-center bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
+            aria-label={`${t.common.quickView} — ${product.name}`}
+            title={t.common.quickView}
           >
-            <Eye className="size-3.5" strokeWidth={1.6} /> {t.common.quickView}
+            <Eye className="size-4" strokeWidth={1.75} />
           </button>
           {wa ? (
             <a
@@ -75,8 +83,9 @@ export function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { productId: product.id })}
-              className="grid size-10 place-items-center bg-paper/95 backdrop-blur transition-colors hover:bg-ink hover:text-paper"
+              className="grid size-9 place-items-center bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
               aria-label={`${t.common.whatsapp} — ${product.name}`}
+              title={t.common.whatsapp}
             >
               <WhatsAppIcon className="size-4" />
             </a>
@@ -84,31 +93,36 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          {product.brand ? <p className="label-xs truncate text-stone">{product.brand.name}</p> : null}
-          <h3 className="mt-1 font-display text-[1.35rem] leading-[1.1] md:text-[1.5rem]">
-            <Link href={href} className="after:absolute after:inset-0 md:after:content-none">
-              {product.name}
-            </Link>
-          </h3>
-          <StockLabel status={product.stock_status} className="mt-2" />
+      {/* The workshop tag */}
+      <div className="relative flex flex-1 flex-col border-t border-line p-4 transition-transform duration-500 ease-[var(--ease-out-expo)] md:group-hover/card:-translate-y-1.5">
+        <span aria-hidden className="eyelet absolute -top-[5px] end-5" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="truncate text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em]">
+              <Link href={href} className="after:absolute after:inset-0 md:after:content-none">
+                {product.name}
+              </Link>
+            </h3>
+            {product.brand ? <p className="mt-0.5 truncate text-sm text-stone">{product.brand.name}</p> : null}
+          </div>
+          <PriceTag product={product} currency={ctx.currency} className="shrink-0 text-[0.875rem]" />
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-2">
-          <PriceTag product={product} currency={ctx.currency} className="text-[0.9375rem]" />
-          {wa ? (
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { productId: product.id })}
-              className="relative z-10 grid size-8 place-items-center border border-line md:hidden"
-              aria-label={`${t.common.whatsapp} — ${product.name}`}
-            >
-              <WhatsAppIcon className="size-3.5" />
-            </a>
-          ) : null}
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+          <StockLabel status={product.stock_status} />
+          <span className="figure text-stone">{code ?? product.reference}</span>
         </div>
+        {wa ? (
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("whatsapp_click", { productId: product.id })}
+            className="relative z-10 mt-3 inline-flex h-9 items-center justify-center gap-2 border border-line text-[0.8125rem] font-semibold md:hidden"
+            aria-label={`${t.common.whatsapp} — ${product.name}`}
+          >
+            <WhatsAppIcon className="size-3.5" /> Demander
+          </a>
+        ) : null}
       </div>
 
       <QuickView open={quickOpen} onOpenChange={setQuickOpen} product={product} ctx={ctx} whatsappLink={wa} />

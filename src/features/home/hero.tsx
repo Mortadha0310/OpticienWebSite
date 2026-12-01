@@ -1,139 +1,135 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
-import { EASE, LineReveal } from "@/components/site/motion";
-import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/icons/social";
+import { EASE } from "@/components/site/motion";
+import { frameCode, formatPrice } from "@/lib/utils";
 import type { HeroContent } from "@/lib/validation/homepage";
+import type { ProductCard } from "@/types/models";
+import { BookingTicket } from "./booking-ticket";
 
-export function Hero({ content, storeName }: { content: HeroContent; storeName: string }) {
-  const ref = React.useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const insetY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
+/**
+ * The bench: headline, a working booking ticket, and one real frame laid on
+ * the mat with its measuring tag.
+ */
+export function Hero({
+  content,
+  storeName,
+  frame,
+  currency,
+  whatsappHref,
+}: {
+  content: HeroContent;
+  storeName: string;
+  frame: ProductCard | null;
+  currency: string;
+  whatsappHref: string | null;
+}) {
+  const reduce = useReducedMotion();
   const title = content.title || storeName;
+  const lines = title.split("\n").filter(Boolean);
+  const photo = frame?.images[0]?.url || content.image_url || null;
+  const code = frame ? frameCode(frame) : null;
+
+  // "Set down on the bench": a short drop and a settling shadow, once.
+  const setDown = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { y: -18 },
+          animate: { y: 0 },
+          transition: { duration: 0.9, ease: EASE, delay },
+        };
 
   return (
-    <section
-      ref={ref}
-      data-hero
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white"
-      aria-label="Présentation"
-    >
-      <motion.div className="absolute inset-0 -z-10" style={{ y: imageY }}>
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.15, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.2, ease: EASE }}
-        >
-          {content.image_url ? (
-            <SmartImage
-              src={content.image_url}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={85}
-              className="object-cover"
-              fallbackClassName="bg-ink text-white/10"
-            />
+    <section data-hero aria-label={storeName} className="bench relative isolate overflow-hidden">
+      <div className="container-x grid gap-12 pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 lg:min-h-[min(92svh,860px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+2rem)]">
+        <div className="lg:col-span-7">
+          <h1 className="display-xl max-w-[13ch] text-on-bench">
+            {lines.map((line, i) => (
+              <span key={i} className="block">
+                {line}
+              </span>
+            ))}
+          </h1>
+          {content.subtitle ? (
+            <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-on-bench-muted md:text-lg">{content.subtitle}</p>
           ) : null}
-        </motion.div>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.38)_0%,rgba(0,0,0,0.05)_30%,rgba(0,0,0,0.1)_55%,rgba(0,0,0,0.62)_100%)]" />
-      </motion.div>
 
-      {/* Vertical editorial label */}
-      <motion.p
-        className="eyebrow pointer-events-none absolute start-6 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-white/60 2xl:block"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
-      >
-        {storeName}
-      </motion.p>
+          <BookingTicket className="mt-10 max-w-2xl" />
 
-      {content.secondary_image_url ? (
-        <motion.div
-          className="absolute end-[var(--gutter)] top-[22%] hidden w-[17vw] max-w-[280px] lg:block"
-          style={{ y: insetY }}
-          initial={{ clipPath: "inset(100% 0 0 0)" }}
-          animate={{ clipPath: "inset(0% 0 0 0)" }}
-          transition={{ delay: 0.9, duration: 1.4, ease: EASE }}
-        >
-          <div className="relative aspect-[3/4] overflow-hidden">
-            <SmartImage src={content.secondary_image_url} alt="" fill sizes="280px" className="object-cover" />
-          </div>
-          <p className="label-xs mt-3 text-white/70">N° 01 — {content.eyebrow || "Sélection"}</p>
-        </motion.div>
-      ) : null}
-
-      <motion.div style={{ y: textY, opacity: fade }} className="container-x relative mt-auto pb-14 pt-40 md:pb-20">
-        <motion.p
-          className="eyebrow text-white/80"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1, ease: EASE }}
-        >
-          {content.eyebrow}
-        </motion.p>
-        <LineReveal
-          as="h1"
-          text={title}
-          animateOnMount
-          delay={0.55}
-          className="display-xl mt-6 max-w-[12ch] text-balance"
-          italicLines={[1]}
-        />
-        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
-          <motion.p
-            className="max-w-md text-[1.0625rem] leading-relaxed text-white/85 md:col-span-5"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.05, duration: 1, ease: EASE }}
-          >
-            {content.subtitle}
-          </motion.p>
-          <motion.div
-            className="flex flex-col gap-3 sm:flex-row md:col-span-7 md:justify-end"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 1, ease: EASE }}
-          >
-            {content.primary_cta_label && content.primary_cta_href ? (
-              <Button asChild variant="light" size="lg">
-                <Link href={content.primary_cta_href}>
-                  {content.primary_cta_label}
-                  <ArrowRight className="transition-transform duration-500 group-hover/btn:translate-x-1" />
-                </Link>
-              </Button>
-            ) : null}
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.9375rem] font-semibold">
             {content.secondary_cta_label && content.secondary_cta_href ? (
-              <Button asChild variant="outline-light" size="lg">
-                <Link href={content.secondary_cta_href}>{content.secondary_cta_label}</Link>
-              </Button>
+              <Link
+                href={content.secondary_cta_href}
+                className="inline-flex items-center gap-1.5 underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors hover:decoration-on-bench"
+              >
+                {content.secondary_cta_label}
+                <ArrowRight className="size-4" strokeWidth={2} />
+              </Link>
             ) : null}
-          </motion.div>
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-on-bench-muted transition-colors hover:text-on-bench"
+              >
+                <WhatsAppIcon className="size-[18px]" /> Écrire sur WhatsApp
+              </a>
+            ) : null}
+          </div>
         </div>
-      </motion.div>
 
-      <motion.div
-        className="pointer-events-none absolute bottom-6 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/60 md:flex"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 1 }}
-        aria-hidden
-      >
-        <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
-          <ArrowDown className="size-4" strokeWidth={1.2} />
-        </motion.span>
-      </motion.div>
+        <div className="relative lg:col-span-5">
+          <motion.figure {...setDown(0.15)} className="relative mx-auto max-w-md lg:max-w-none">
+            {/* The print laid on the mat */}
+            <div className="relative bg-white p-2.5 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6),0_2px_6px_rgb(0_0_0/0.25)]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <SmartImage
+                  src={photo}
+                  alt={frame ? `${frame.name}${frame.brand ? ` — ${frame.brand.name}` : ""}` : storeName}
+                  fill
+                  priority
+                  sizes="(min-width:1024px) 38vw, 90vw"
+                  quality={85}
+                  className="object-cover"
+                />
+              </div>
+              <span aria-hidden className="eyelet absolute start-1/2 top-0 -translate-x-1/2 -translate-y-1/2" />
+            </div>
+          </motion.figure>
+
+          {frame ? (
+            <motion.div
+              {...setDown(0.45)}
+              className="absolute -bottom-6 start-0 w-[min(17rem,78%)] -rotate-2 sm:start-[-1.5rem] lg:-bottom-8 lg:start-[-3rem]"
+            >
+              <Link
+                href={`/produit/${frame.slug}`}
+                className="group relative block bg-paper p-4 pt-6 text-ink shadow-[0_18px_30px_-18px_rgb(0_0_0/0.7)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1"
+              >
+                <span aria-hidden className="eyelet absolute start-4 top-2.5" />
+                <span className="block text-[1.125rem] font-semibold leading-tight tracking-[-0.01em]">{frame.name}</span>
+                {frame.brand ? <span className="mt-0.5 block text-sm text-stone">{frame.brand.name}</span> : null}
+                <span className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
+                  <span className="figure text-stone">
+                    {code ? <span className="block text-ink">{code}</span> : null}
+                    <span className="block">Réf. {frame.reference}</span>
+                  </span>
+                  <span className="figure text-[0.875rem] text-ink">{formatPrice(frame.effective_price, currency)}</span>
+                </span>
+                <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
+                  Voir la monture <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2.25} />
+                </span>
+              </Link>
+            </motion.div>
+          ) : null}
+        </div>
+      </div>
     </section>
   );
 }

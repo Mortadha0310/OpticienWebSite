@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { MotionProvider } from "@/components/site/motion";
 import { getSiteSettings } from "@/lib/data/site";
@@ -8,17 +8,17 @@ import { getSiteUrl } from "@/lib/utils";
 import type { ThemeColors } from "@/types/models";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const sans = Manrope({
-  variable: "--font-manrope",
+const martian = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F8F7F4",
+  themeColor: "#1F3B34",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,7 +76,7 @@ async function ThemeStyle() {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const locale = getLocaleConfig(defaultLocale);
   return (
-    <html lang={locale.code} dir={locale.dir} className={`${display.variable} ${sans.variable} antialiased`}>
+    <html lang={locale.code} dir={locale.dir} className={`${archivo.variable} ${martian.variable} antialiased`}>
       <head>
         <ThemeStyle />
       </head>
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           position="bottom-center"
           toastOptions={{
             classNames: {
-              toast: "!rounded-none !border-line !bg-paper !text-ink !font-sans !shadow-xl",
+              toast: "!rounded-none !border-line !bg-paper !text-ink !font-sans !shadow-[0_12px_30px_-12px_rgb(0_0_0/0.35)]",
               description: "!text-stone",
             },
           }}

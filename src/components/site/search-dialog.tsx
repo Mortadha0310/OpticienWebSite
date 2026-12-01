@@ -94,13 +94,13 @@ export function SearchDialog({
                 <DialogPrimitive.Title className="sr-only">{t.nav.search}</DialogPrimitive.Title>
                 <div className="container-x py-6 md:py-10">
                   <div className="flex items-center justify-between">
-                    <p className="eyebrow text-stone">{t.nav.search}</p>
+                    <p className="display-sm">{t.nav.search}</p>
                     <DialogPrimitive.Close className="-me-2 grid size-10 place-items-center" aria-label={t.nav.close}>
-                      <X className="size-5" strokeWidth={1.4} />
+                      <X className="size-5" strokeWidth={1.75} />
                     </DialogPrimitive.Close>
                   </div>
                   <form onSubmit={submit} role="search" className="mt-6 flex items-center gap-4 border-b border-ink pb-4">
-                    <Search className="size-6 shrink-0 text-stone" strokeWidth={1.2} />
+                    <Search className="size-6 shrink-0 text-stone" strokeWidth={1.75} />
                     <input
                       autoFocus
                       type="search"
@@ -109,10 +109,10 @@ export function SearchDialog({
                       placeholder={t.catalog.searchPlaceholder}
                       aria-label={t.nav.search}
                       maxLength={80}
-                      className="w-full bg-transparent font-display text-3xl outline-none placeholder:text-stone/50 md:text-5xl"
+                      className="display-md w-full bg-transparent outline-none placeholder:text-stone/50"
                     />
                     {loading ? <Loader2 className="size-5 shrink-0 animate-spin text-stone" /> : null}
-                    <button type="submit" className="grid size-11 shrink-0 place-items-center bg-ink text-paper" aria-label="Lancer la recherche">
+                    <button type="submit" className="grid size-11 shrink-0 place-items-center bg-accent text-ink" aria-label="Lancer la recherche">
                       <ArrowRight className="size-4" />
                     </button>
                   </form>
@@ -138,9 +138,9 @@ export function SearchDialog({
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                   />
                                 </div>
-                                {hit.brand ? <p className="label-xs mt-3 text-stone">{hit.brand}</p> : null}
-                                <p className="mt-1 font-display text-xl leading-tight">{hit.name}</p>
-                                <p className="mt-1 text-sm text-stone">{formatPrice(hit.price, hit.currency)}</p>
+                                <p className="mt-3 text-[0.9375rem] font-semibold leading-tight">{hit.name}</p>
+                                {hit.brand ? <p className="mt-0.5 text-sm text-stone">{hit.brand}</p> : null}
+                                <p className="figure mt-1.5">{formatPrice(hit.price, hit.currency)}</p>
                               </Link>
                             </motion.li>
                           ))}
@@ -148,7 +148,7 @@ export function SearchDialog({
                         <button
                           type="button"
                           onClick={submit}
-                          className="link-underline mt-8 text-[0.75rem] font-semibold uppercase tracking-[0.18em]"
+                          className="mt-8 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.3em]"
                         >
                           Voir les {total} résultats
                         </button>
@@ -162,7 +162,7 @@ export function SearchDialog({
                             key={s.href}
                             href={s.href}
                             onClick={() => onOpenChange(false)}
-                            className="border border-line px-4 py-2 text-sm transition-colors hover:border-ink"
+                            className="border border-line bg-white px-4 py-2 text-sm transition-colors hover:border-ink"
                           >
                             {s.label}
                           </Link>

@@ -54,10 +54,12 @@ export function QuickView({
             ) : null}
           </div>
           <div className="flex flex-col p-6 sm:p-10">
-            {product.brand ? <p className="eyebrow text-stone">{product.brand.name}</p> : null}
-            <DialogTitle className="display-md mt-3">{product.name}</DialogTitle>
+            <DialogTitle className="display-md">{product.name}</DialogTitle>
             <DialogDescription className="mt-2">
-              {t.common.reference} {product.reference}
+              {product.brand ? `${product.brand.name} · ` : ""}
+              <span className="figure">
+                {t.common.reference} {product.reference}
+              </span>
             </DialogDescription>
             <PriceTag product={product} currency={ctx.currency} className="mt-6 text-xl" />
             <StockLabel status={product.stock_status} className="mt-3" />

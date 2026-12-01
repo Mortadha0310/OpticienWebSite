@@ -32,17 +32,17 @@ export function MobileMenu({
           <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Content forceMount asChild aria-describedby={undefined}>
               <motion.div
-                className="fixed inset-0 z-50 flex flex-col bg-paper text-ink lg:hidden"
+                className="bench fixed inset-0 z-50 flex flex-col lg:hidden"
                 initial={{ clipPath: "inset(0 0 100% 0)" }}
                 animate={{ clipPath: "inset(0 0 0% 0)" }}
                 exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: 0.45, ease: EASE } }}
                 transition={{ duration: 0.75, ease: EASE }}
               >
                 <DialogPrimitive.Title className="sr-only">{t.nav.menu}</DialogPrimitive.Title>
-                <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line">
-                  <span className="font-display text-2xl">{data.storeName}</span>
+                <div className="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-[var(--bench-line)]">
+                  <span className="flex items-center gap-2.5 text-[1.25rem] font-[680] tracking-[-0.03em] [font-variation-settings:'wdth'_78]"><span aria-hidden className="eyelet" />{data.storeName}</span>
                   <DialogPrimitive.Close className="-me-2 grid size-10 place-items-center" aria-label={t.nav.close}>
-                    <X className="size-5" strokeWidth={1.4} />
+                    <X className="size-5" strokeWidth={1.75} />
                   </DialogPrimitive.Close>
                 </div>
 
@@ -56,10 +56,10 @@ export function MobileMenu({
                           initial={{ opacity: 0, y: 24 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.15 + i * 0.05, duration: 0.8, ease: EASE }}
-                          className="border-b border-line"
+                          className="border-b border-[var(--bench-line)]"
                         >
                           <div className="flex items-center justify-between">
-                            <Link href={item.href} onClick={close} className="flex-1 py-4 font-display text-[2rem] leading-none">
+                            <Link href={item.href} onClick={close} className="display-md flex-1 py-4">
                               {item.label}
                             </Link>
                             {item.groups?.length ? (
@@ -72,7 +72,7 @@ export function MobileMenu({
                               >
                                 <Plus
                                   className={cn("size-5 transition-transform duration-500", isExpanded && "rotate-45")}
-                                  strokeWidth={1.3}
+                                  strokeWidth={1.75}
                                 />
                               </button>
                             ) : null}
@@ -89,7 +89,7 @@ export function MobileMenu({
                                 <div className="grid grid-cols-2 gap-6 pb-6 pt-1">
                                   {item.groups?.map((group) => (
                                     <div key={group.title}>
-                                      <p className="label-xs text-stone">{group.title}</p>
+                                      <p className="label-xs text-on-bench-muted">{group.title.trim() || "\u00a0"}</p>
                                       <ul className="mt-3 space-y-2.5">
                                         {group.links.map((link) => (
                                           <li key={link.href + link.label}>
@@ -115,12 +115,12 @@ export function MobileMenu({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.6 }}
-                  className="container-x grid shrink-0 grid-cols-2 gap-3 border-t border-line py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+                  className="container-x grid shrink-0 grid-cols-2 gap-3 border-t border-[var(--bench-line)] py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
                 >
                   <button
                     type="button"
                     onClick={onSearch}
-                    className="flex h-12 items-center justify-center gap-2 border border-ink text-[0.75rem] font-semibold uppercase tracking-[0.16em]"
+                    className="flex h-12 items-center justify-center gap-2 border border-on-bench/40 text-[0.9375rem] font-semibold"
                   >
                     <Search className="size-4" strokeWidth={1.5} /> {t.nav.search}
                   </button>
@@ -129,7 +129,7 @@ export function MobileMenu({
                       href={data.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-12 items-center justify-center gap-2 bg-ink text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-paper"
+                      className="flex h-12 items-center justify-center gap-2 bg-accent text-[0.9375rem] font-semibold text-ink"
                     >
                       <WhatsAppIcon className="size-4" /> WhatsApp
                     </a>
@@ -137,7 +137,7 @@ export function MobileMenu({
                     <Link
                       href={data.contactHref}
                       onClick={close}
-                      className="flex h-12 items-center justify-center bg-ink text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-paper"
+                      className="flex h-12 items-center justify-center bg-accent text-[0.9375rem] font-semibold text-ink"
                     >
                       {t.nav.contact}
                     </Link>

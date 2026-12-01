@@ -19,7 +19,7 @@ export default async function TermsPage() {
         title={"Conditions\ngénérales"}
         crumbs={[{ label: t.nav.home, href: "/" }, { label: t.footer.terms }]}
       />
-      <article className="container-x pb-28">
+      <article className="container-x py-14 md:py-20">
         <div className="prose-editorial max-w-3xl">
           <h2>Objet</h2>
           <p>

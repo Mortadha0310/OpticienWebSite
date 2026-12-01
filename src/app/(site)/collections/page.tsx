@@ -6,7 +6,7 @@ import { ImageReveal, Reveal } from "@/components/site/motion";
 import { SmartImage } from "@/components/ui/smart-image";
 import { getCollections } from "@/lib/data/site";
 import { getProductCounts } from "@/lib/data/products";
-import { cn, pad } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = {
@@ -25,11 +25,11 @@ export default async function CollectionsPage() {
         description="Des sélections composées en boutique, au fil des saisons et des envies."
         crumbs={[{ label: t.nav.home, href: "/" }, { label: t.nav.collections }]}
       />
-      <section className="container-x pb-28">
+      <section className="container-x py-20 md:py-28">
         {collections.length === 0 ? (
           <p className="border border-line px-8 py-16 text-center text-stone">Les collections seront bientôt disponibles.</p>
         ) : (
-          <ul className="space-y-24 md:space-y-36">
+          <ul className="space-y-20 md:space-y-28">
             {collections.map((c, i) => {
               const reverse = i % 2 === 1;
               return (
@@ -45,16 +45,13 @@ export default async function CollectionsPage() {
                       />
                     </ImageReveal>
                     <Reveal className={cn("md:col-span-4", reverse ? "md:order-1 md:col-start-1" : "md:col-start-9")}>
-                      <p className="label-xs text-stone">
-                        {pad(i + 1)} {c.eyebrow ? `— ${c.eyebrow}` : ""}
-                      </p>
-                      <h2 className="display-lg mt-4 group-hover:italic">{c.name}</h2>
+                      <h2 className="display-lg">{c.name}</h2>
                       {c.description ? <p className="mt-5 max-w-sm leading-relaxed text-stone">{c.description}</p> : null}
-                      <p className="mt-8 inline-flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em]">
-                        <span className="link-underline">
-                          {t.common.discover} · {counts.byCollection[c.id] ?? 0} modèles
+                      <p className="mt-8 flex items-center gap-4">
+                        <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em]">
+                          {t.common.discover} <ArrowUpRight className="size-4" strokeWidth={2} />
                         </span>
-                        <ArrowUpRight className="size-4" />
+                        <span className="figure text-stone">{counts.byCollection[c.id] ?? 0} montures</span>
                       </p>
                     </Reveal>
                   </Link>

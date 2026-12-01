@@ -79,11 +79,11 @@ export default function FaqPage() {
         description="Tout ce qu’il faut savoir avant de venir nous voir."
         crumbs={[{ label: t.nav.home, href: "/" }, { label: "FAQ" }]}
       />
-      <section className="container-x grid gap-16 pb-28 md:grid-cols-12">
+      <section className="container-x grid gap-16 py-14 md:grid-cols-12 md:py-20">
         <div className="space-y-16 md:col-span-8">
           {FAQ.map((group) => (
             <Reveal key={group.group}>
-              <h2 className="label-xs text-stone">{group.group}</h2>
+              <h2 className="display-sm">{group.group}</h2>
               <FaqAccordion items={group.items} />
             </Reveal>
           ))}

@@ -20,11 +20,12 @@ export function Logo({
   return (
     <Link href="/" onClick={onClick} className={cn("inline-flex items-center", className)} aria-label={`${name} — accueil`}>
       {logoUrl ? (
-        <span className="relative block h-9 w-36">
+        <span className="relative block h-9 w-36 [filter:var(--logo-filter,none)]">
           <SmartImage src={logoUrl} alt={name} fill sizes="144px" className="object-contain object-left" priority />
         </span>
       ) : (
-        <span className="font-display text-[1.65rem] leading-none tracking-[-0.01em] whitespace-nowrap">
+        <span className="flex items-center gap-2.5 whitespace-nowrap font-display text-[1.375rem] font-[680] leading-none tracking-[-0.03em] [font-variation-settings:'wdth'_78]">
+          <span aria-hidden className="eyelet" />
           {name}
         </span>
       )}

@@ -11,8 +11,8 @@ export function StockLabel({ status, className }: { status: ProductCardType["sto
   const tone =
     status === "in_stock" ? "bg-success" : status === "low_stock" ? "bg-accent" : status === "on_order" ? "bg-stone" : "bg-danger";
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[0.75rem] text-stone", className)}>
-      <span className={cn("size-1.5 rounded-full", tone)} aria-hidden />
+    <span className={cn("inline-flex items-center gap-1.5 text-[0.8125rem] text-stone", className)}>
+      <span className={cn("size-2 rounded-full", tone)} aria-hidden />
       {t.stock[status]}
     </span>
   );
@@ -27,7 +27,7 @@ export function ProductBadges({ product, className }: { product: ProductCardType
   return (
     <div className={cn("flex flex-wrap gap-1.5", className)}>
       {badges.map((b) => (
-        <span key={b} className="bg-paper/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-ink">
+        <span key={b} className="bg-ink px-2 py-1 text-[0.75rem] font-semibold leading-none text-paper">
           {b}
         </span>
       ))}
@@ -37,7 +37,7 @@ export function ProductBadges({ product, className }: { product: ProductCardType
 
 export function PriceTag({ product, currency, className }: { product: ProductCardType; currency: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-baseline gap-2 tabular-nums", className)}>
+    <span className={cn("inline-flex items-baseline gap-2 font-mono font-medium tabular-nums [font-variation-settings:'wdth'_88]", className)}>
       {product.discount_price != null ? (
         <>
           <span>{formatPrice(product.discount_price, currency)}</span>

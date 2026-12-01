@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LineReveal, Reveal } from "./motion";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {
@@ -7,19 +6,19 @@ export interface Crumb {
   href?: string;
 }
 
-export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
+export function Breadcrumbs({ items, className, tone = "paper" }: { items: Crumb[]; className?: string; tone?: "paper" | "bench" }) {
   return (
-    <nav aria-label="Fil d’Ariane" className={cn("text-[0.75rem] text-stone", className)}>
+    <nav aria-label="Fil d’Ariane" className={cn("text-[0.8125rem]", tone === "bench" ? "text-on-bench-muted" : "text-stone", className)}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, i) => (
           <li key={item.label + i} className="flex items-center gap-2">
             {i > 0 ? <span aria-hidden>/</span> : null}
             {item.href ? (
-              <Link href={item.href} className="transition-colors hover:text-ink">
+              <Link href={item.href} className={cn("transition-colors", tone === "bench" ? "hover:text-on-bench" : "hover:text-ink")}>
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-ink">
+              <span aria-current="page" className={tone === "bench" ? "text-on-bench" : "text-ink"}>
                 {item.label}
               </span>
             )}
@@ -30,8 +29,8 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
   );
 }
 
+/** Page header on the bench: breadcrumbs, title, one line of context. */
 export function PageIntro({
-  eyebrow,
   title,
   description,
   crumbs,
@@ -46,24 +45,20 @@ export function PageIntro({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className={cn("container-x pb-10 pt-10 md:pb-16 md:pt-16", className)}>
-      {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-      <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-8">
-          {eyebrow ? (
-            <Reveal y={8}>
-              <p className="eyebrow text-stone">{eyebrow}</p>
-            </Reveal>
+    <section className={cn("bench relative", className)}>
+      <div className="container-x pb-12 pt-8 md:pb-16 md:pt-10">
+        {crumbs ? <Breadcrumbs items={crumbs} tone="bench" /> : null}
+        <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-12 md:items-end">
+          <h1 className="display-xl md:col-span-8">{title.replace(/\n/g, " ")}</h1>
+          {description || aside ? (
+            <div className="md:col-span-4">
+              {description ? <p className="max-w-[44ch] text-[1.0625rem] leading-relaxed text-on-bench-muted">{description}</p> : null}
+              {aside}
+            </div>
           ) : null}
-          <LineReveal as="h1" text={title} animateOnMount className="display-xl mt-5 text-balance" />
         </div>
-        {description || aside ? (
-          <Reveal delay={0.25} className="md:col-span-4">
-            {description ? <p className="max-w-md leading-relaxed text-stone">{description}</p> : null}
-            {aside}
-          </Reveal>
-        ) : null}
       </div>
+      <div aria-hidden className="ruler absolute inset-x-0 bottom-0 text-on-bench-muted" />
     </section>
   );
 }
