@@ -1,165 +1,53 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:00:19.968850+00:00",
+  "generatedAt": "2026-12-02T12:12:22.491509+00:00",
   "title": "Design System: Votre opticien",
   "extensions": {
     "colorMeta": {
-      "bench": {
-        "role": "primary",
-        "displayName": "Bench Green",
-        "canonical": "#1f3b34",
-        "tonalRamp": [
-          "#1f2e2a",
-          "#33514a",
-          "#45786b",
-          "#55a08d",
-          "#7db5a7",
-          "#a7c8c0",
-          "#cededa",
-          "#f0f4f3"
-        ],
-        "cssVariable": "--bench"
-      },
-      "bench-deep": {
-        "role": "primary",
-        "displayName": "Deep Bench",
-        "canonical": "#172e28",
-        "tonalRamp": [
-          "#1e2e2a",
-          "#32534a",
-          "#43796b",
-          "#52a28d",
-          "#7bb7a7",
-          "#a6cac0",
-          "#cedfda",
-          "#f0f4f3"
-        ],
-        "cssVariable": "--bench-deep"
-      },
-      "on-bench": {
-        "role": "primary",
-        "displayName": "Mat Print",
-        "canonical": "#eef2ee",
-        "tonalRamp": [
-          "#232923",
-          "#3c493c",
-          "#546954",
-          "#6a8a6a",
-          "#8da58d",
-          "#b0bfb0",
-          "#d3dad3",
-          "#f1f3f1"
-        ],
-        "cssVariable": "--on-bench"
-      },
-      "on-bench-muted": {
-        "role": "primary",
-        "displayName": "Faded Mat Print",
-        "canonical": "#a9bbb1",
-        "tonalRamp": [
-          "#242926",
-          "#3d4842",
-          "#55685d",
-          "#6c8879",
-          "#8ea498",
-          "#b1beb7",
-          "#d3d9d6",
-          "#f1f3f2"
-        ],
-        "cssVariable": "--on-bench-muted"
-      },
-      "brass": {
-        "role": "secondary",
-        "displayName": "Brass",
-        "canonical": "#b98a3e",
-        "tonalRamp": [
-          "#32291b",
-          "#5b482a",
-          "#876836",
-          "#b6883f",
-          "#c6a46c",
-          "#d3be9d",
-          "#e3d9c9",
-          "#f5f3ef"
-        ],
-        "cssVariable": "--accent"
-      },
-      "brass-lit": {
-        "role": "secondary",
-        "displayName": "Lit Brass",
-        "canonical": "#c99a4c",
-        "tonalRamp": [
-          "#33291a",
-          "#5c4928",
-          "#8a6933",
-          "#bb8a3a",
-          "#caa568",
-          "#d5bf9b",
-          "#e4dac8",
-          "#f6f3ef"
-        ],
-        "note": "Hard-coded hover value (#c99a4c) in brass buttons; no CSS variable yet."
-      },
-      "brass-ink": {
-        "role": "secondary",
-        "displayName": "Brass Ink",
-        "canonical": "#7a5a22",
-        "tonalRamp": [
-          "#342a19",
-          "#5e4a27",
-          "#8c6b31",
-          "#be8d37",
-          "#cca766",
-          "#d6c099",
-          "#e5dac8",
-          "#f6f3ef"
-        ],
-        "cssVariable": "--accent-ink"
-      },
-      "workshop-white": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Workshop White",
-        "canonical": "#f1f2ee",
+        "displayName": "Silvered Paper",
+        "canonical": "#eef0f2",
         "tonalRamp": [
-          "#282923",
-          "#46493c",
-          "#646954",
-          "#828a6a",
-          "#9fa58d",
-          "#bbbfb0",
-          "#d8dad3",
-          "#f3f3f1"
+          "#232629",
+          "#3e454c",
+          "#58636f",
+          "#728293",
+          "#96a1ab",
+          "#b9bfc5",
+          "#d8dbde",
+          "#f1f2f3"
         ],
         "cssVariable": "--paper"
       },
-      "steel-tray": {
+      "sand": {
         "role": "neutral",
-        "displayName": "Steel Tray",
-        "canonical": "#e2e6e1",
+        "displayName": "Deep Silver",
+        "canonical": "#e2e6ea",
         "tonalRamp": [
-          "#252824",
-          "#40473e",
-          "#5a6657",
-          "#748570",
-          "#94a191",
-          "#b5bdb3",
-          "#d5d9d4",
-          "#f2f3f2"
+          "#22262a",
+          "#3d454d",
+          "#556371",
+          "#6e8296",
+          "#94a1ae",
+          "#b8bfc7",
+          "#d8dbdf",
+          "#f1f2f3"
         ],
         "cssVariable": "--sand"
       },
-      "tag-white": {
+      "white": {
         "role": "neutral",
-        "displayName": "Tag White",
+        "displayName": "Panel White",
         "canonical": "#ffffff",
         "tonalRamp": [
           "#262626",
-          "#424242",
-          "#5e5e5e",
-          "#7a7a7a",
-          "#999999",
-          "#b8b8b8",
-          "#d6d6d6",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
           "#f2f2f2"
         ],
         "cssVariable": "--white"
@@ -167,80 +55,192 @@
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#121513",
+        "canonical": "#0f1216",
         "tonalRamp": [
-          "#242826",
-          "#3f4641",
-          "#58655c",
-          "#718477",
-          "#92a097",
-          "#b3bcb6",
-          "#d4d8d6",
-          "#f2f3f2"
+          "#22262b",
+          "#3b434f",
+          "#536174",
+          "#6b7f99",
+          "#919eb0",
+          "#b7bec8",
+          "#d7dbdf",
+          "#f1f2f3"
         ],
         "cssVariable": "--ink"
       },
       "stone": {
         "role": "neutral",
         "displayName": "Stone",
-        "canonical": "#56615b",
+        "canonical": "#58606b",
         "tonalRamp": [
-          "#252826",
-          "#3f4542",
-          "#59635e",
-          "#73827a",
-          "#949e99",
-          "#b4bbb7",
-          "#d5d8d6",
-          "#f2f3f2"
+          "#242629",
+          "#40444a",
+          "#5b626c",
+          "#76808e",
+          "#999fa9",
+          "#bbbfc4",
+          "#d9dbdd",
+          "#f2f2f3"
         ],
         "cssVariable": "--stone"
       },
-      "steel-rule": {
+      "line": {
         "role": "neutral",
-        "displayName": "Steel Rule",
-        "canonical": "#cfd6d1",
+        "displayName": "Hairline",
+        "canonical": "#d5dae0",
         "tonalRamp": [
-          "#242825",
-          "#3e4641",
-          "#58655c",
-          "#718476",
-          "#92a096",
-          "#b3bcb6",
-          "#d4d8d5",
-          "#f2f3f2"
+          "#23262a",
+          "#3d444d",
+          "#566271",
+          "#6f8095",
+          "#94a0ad",
+          "#b8bfc6",
+          "#d8dbdf",
+          "#f1f2f3"
         ],
         "cssVariable": "--line"
       },
-      "danger": {
-        "role": "neutral",
-        "displayName": "Danger",
-        "canonical": "#a3392c",
+      "accent": {
+        "role": "primary",
+        "displayName": "Bleu Verre",
+        "canonical": "#2b44e8",
         "tonalRamp": [
-          "#341c19",
-          "#5e2c26",
-          "#8d3a30",
-          "#bf4536",
-          "#cd7065",
-          "#d79f98",
-          "#e5cbc8",
-          "#f6efef"
+          "#131839",
+          "#1b266e",
+          "#1d30aa",
+          "#1f39e5",
+          "#6071e2",
+          "#9aa4e4",
+          "#cacfed",
+          "#edeef7"
+        ],
+        "cssVariable": "--accent"
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Bleu Verre",
+        "canonical": "#1f33b8",
+        "tonalRamp": [
+          "#161a37",
+          "#202a69",
+          "#2536a2",
+          "#2a41da",
+          "#6776da",
+          "#9ea7e0",
+          "#ccd0eb",
+          "#eeeff7"
+        ],
+        "cssVariable": "--accent-ink"
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Lens Tint",
+        "canonical": "#e3e8ff",
+        "tonalRamp": [
+          "#0f173e",
+          "#112478",
+          "#0c2bbb",
+          "#0633fe",
+          "#506df2",
+          "#91a2ed",
+          "#c6cdf1",
+          "#eceef9"
+        ],
+        "cssVariable": "--tint"
+      },
+      "tain": {
+        "role": "neutral",
+        "displayName": "Tain",
+        "canonical": "#0f1216",
+        "tonalRamp": [
+          "#22262b",
+          "#3b434f",
+          "#536174",
+          "#6b7f99",
+          "#919eb0",
+          "#b7bec8",
+          "#d7dbdf",
+          "#f1f2f3"
+        ],
+        "cssVariable": "--tain"
+      },
+      "tain-raised": {
+        "role": "neutral",
+        "displayName": "Raised Tain",
+        "canonical": "#1a1f26",
+        "tonalRamp": [
+          "#22262b",
+          "#3b434e",
+          "#536174",
+          "#6b7e99",
+          "#919eb0",
+          "#b7bec8",
+          "#d7dbdf",
+          "#f1f2f3"
+        ],
+        "cssVariable": "--tain-raised"
+      },
+      "on-tain": {
+        "role": "neutral",
+        "displayName": "On-Tain",
+        "canonical": "#f3f5f8",
+        "tonalRamp": [
+          "#20252c",
+          "#374252",
+          "#4c5f7a",
+          "#627ca3",
+          "#8b9cb6",
+          "#b3bdcb",
+          "#d6dae1",
+          "#f1f2f4"
+        ],
+        "cssVariable": "--on-tain"
+      },
+      "on-tain-muted": {
+        "role": "neutral",
+        "displayName": "Muted On-Tain",
+        "canonical": "#a7afba",
+        "tonalRamp": [
+          "#232629",
+          "#3f444b",
+          "#59626e",
+          "#738091",
+          "#979faa",
+          "#babec5",
+          "#d9dbde",
+          "#f1f2f3"
+        ],
+        "cssVariable": "--on-tain-muted"
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "#c2362b",
+        "tonalRamp": [
+          "#351917",
+          "#662924",
+          "#9b342c",
+          "#d13f33",
+          "#d4756d",
+          "#dda6a2",
+          "#e9d0ce",
+          "#f6efee"
         ],
         "cssVariable": "--danger"
       },
       "success": {
-        "role": "neutral",
+        "role": "tertiary",
         "displayName": "Success",
-        "canonical": "#2f6b4f",
+        "canonical": "#1f7a4d",
         "tonalRamp": [
-          "#1d2f27",
-          "#2f5544",
-          "#3f7e60",
-          "#4ca97e",
-          "#76bc9b",
-          "#a3cdb9",
-          "#cce0d7",
-          "#f0f5f2"
+          "#183426",
+          "#266345",
+          "#2f9764",
+          "#39cc83",
+          "#71d1a1",
+          "#a4dbc0",
+          "#cee8db",
+          "#eef6f2"
         ],
         "cssVariable": "--success"
       }
@@ -248,99 +248,129 @@
     "typographyMeta": {
       "display-xl": {
         "displayName": "Display XL",
-        "purpose": "Hero and page-intro titles on the bench."
+        "purpose": "Hero headline and every page title."
       },
       "display-lg": {
         "displayName": "Display LG",
-        "purpose": "Section titles, product name, footer closing line."
+        "purpose": "Section headings, product name, footer statement."
       },
       "display-md": {
         "displayName": "Display MD",
-        "purpose": "Brand names, mega-menu titles, prose h2."
+        "purpose": "Secondary headings inside sections."
       },
       "display-sm": {
         "displayName": "Display SM",
-        "purpose": "Service and feature titles."
+        "purpose": "Panel headings and service row titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros, page descriptions, long-form prose (68ch)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Frame name under the mirror, prominent item names."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Intros and prose in stone, 42-68ch."
+        "purpose": "Running text; card names at 600."
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Buttons, nav and text links."
+        "purpose": "Buttons, inputs, nav links, product meta."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Chips, small buttons, card prices, captions."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Column heads, filter groups, field labels; normal case."
+        "purpose": "Form labels, footer column labels, hints, errors."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Real figures only: measurements, references, prices, counts."
+        "purpose": "Frame codes, references, prices, counts in tabular numerals."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Try-on chip meta, demo notice."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Pill badges such as Conseillée."
       }
     },
     "shadows": [
       {
-        "name": "print-on-mat",
-        "value": "0 28px 40px -24px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
-        "purpose": "White-bordered prints pinned on bench sections."
+        "name": "mirror-lift",
+        "value": "0 40px 70px -40px rgb(15 18 22 / 0.55), 0 2px 4px rgb(15 18 22 / 0.08)",
+        "purpose": "The mirror's white rim."
       },
       {
-        "name": "print-on-paper",
-        "value": "0 22px 34px -24px rgb(0 0 0 / 0.45)",
-        "purpose": "Prints on workshop white."
+        "name": "card-hover",
+        "value": "0 24px 44px -30px rgb(15 18 22 / 0.4)",
+        "purpose": "Product, collection and brand cards on hover only."
       },
       {
-        "name": "tag-drop",
-        "value": "drop-shadow(0 10px 14px rgb(0 0 0 / 0.18)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12))",
-        "purpose": "Workshop tags (filter, follows the die-cut)."
+        "name": "accent-glow",
+        "value": "0 8px 18px -10px rgb(43 68 232 / 0.9)",
+        "purpose": "Under accent pill buttons (hero CTA: 0 14px 30px -14px rgb(43 68 232 / 0.8))."
       },
       {
-        "name": "brass-edge",
-        "value": "inset 0 -2px 0 rgb(0 0 0 / 0.18)",
-        "purpose": "Pressed lower lip of brass buttons."
+        "name": "selection-ring",
+        "value": "0 0 0 3px var(--tint)",
+        "purpose": "With an accent border on the active frame chip."
       },
       {
-        "name": "panel",
-        "value": "0 24px 48px -32px rgb(0 0 0 / 0.35)",
-        "purpose": "Mega-menu panel."
-      },
-      {
-        "name": "toast",
-        "value": "0 12px 30px -12px rgb(0 0 0 / 0.35)",
-        "purpose": "Toasts."
+        "name": "frame-on-face",
+        "value": "drop-shadow(0 5px 5px rgb(0 0 0 / 0.22))",
+        "purpose": "Filter on the drawn frame sitting on the face."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one easing for state transitions and set-down motion."
+        "purpose": "The single easing for transitions, reveals and frame swaps."
       },
       {
-        "name": "set-down",
-        "value": "translateY(-12..-18px) -> 0, 0.9-1s ease-out-expo",
-        "purpose": "Objects and sections settle into place; never start hidden."
+        "name": "mirror-rise",
+        "value": "translateY(16px → 0) 1s ease-out-expo",
+        "purpose": "The mirror settles when it appears."
       },
       {
-        "name": "image-settle",
-        "value": "scale(1.06) -> 1, 1.4s",
+        "name": "mirror-sweep",
+        "value": "1.8s ease-out-expo 0.4s, 1 iteration",
+        "purpose": "One reflection band crosses the glass once."
+      },
+      {
+        "name": "frame-drop",
+        "value": "y -24/-28px → 0, opacity 0 → 1, 0.6s; exit fade 0.15s",
+        "purpose": "A newly chosen frame drops onto the face."
+      },
+      {
+        "name": "reveal",
+        "value": "y -12/-14px → 0, 1s, content visible at first paint",
+        "purpose": "Scroll reveals settle content; they never hide it."
+      },
+      {
+        "name": "image-reveal",
+        "value": "scale 1.06 → 1, 1.4s",
         "purpose": "Photographs settle as they enter."
       },
       {
-        "name": "state",
-        "value": "300ms",
-        "purpose": "Button and link colour transitions."
+        "name": "link-underline",
+        "value": "background-size 0% → 100% 1px, 0.45s",
+        "purpose": "Nav and footer link underline draws in."
       },
       {
-        "name": "card-hover",
-        "value": "700ms photo crossfade + 1.03 zoom; 500ms tag lift 6px",
-        "purpose": "Product card hover."
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Button active state."
       },
       {
-        "name": "underline-draw",
-        "value": "background-size 0 -> 100% 1px, 450ms",
-        "purpose": "Nav link underline."
+        "name": "reduced-motion",
+        "value": "animation/transition 0.01ms",
+        "purpose": "prefers-reduced-motion collapses all motion."
       }
     ],
     "breakpoints": [
@@ -364,128 +394,133 @@
   },
   "components": [
     {
-      "name": "Brass Booking Button",
+      "name": "Accent Button",
       "kind": "button",
-      "refersTo": "button-brass",
-      "description": "The one booking action (Réserver un essai): brass, ink text, pressed lower lip.",
-      "html": "<button class=\"ds-btn-brass\">Réserver un essai <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
-      "css": ".ds-btn-brass{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border:0;border-radius:0;background:var(--accent,#b98a3e);color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;letter-spacing:-.005em;box-shadow:inset 0 -2px 0 rgb(0 0 0/.18);cursor:pointer;transition:background-color .3s cubic-bezier(.16,1,.3,1)}.ds-btn-brass:hover{background:#c99a4c}.ds-btn-brass:active{transform:translateY(1px)}.ds-btn-brass:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+      "refersTo": "button-accent",
+      "description": "Bleu verre pill for the one action that starts a try-on or contacts the store.",
+      "html": "<button class=\"ds-btn-accent\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01\"/></svg>Essayer sur mon visage</button>",
+      "css": ".ds-btn-accent{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border:0;border-radius:9999px;background:var(--accent,#2b44e8);color:#fff;font-size:1rem;font-weight:600;letter-spacing:-0.01em;box-shadow:0 14px 30px -14px rgb(43 68 232/0.8);transition:background-color .3s cubic-bezier(0.16,1,0.3,1),transform .3s;cursor:pointer}.ds-btn-accent:hover{background:var(--accent-ink,#1f33b8)}.ds-btn-accent:active{transform:scale(0.98)}.ds-btn-accent:focus-visible{outline:2px solid var(--accent,#2b44e8);outline-offset:3px}"
     },
     {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Default action on light surfaces (product request); ink that hovers to bench green.",
-      "html": "<button class=\"ds-btn-primary\">Demander cette monture</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:0;background:var(--ink,#121513);color:var(--paper,#f1f2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .3s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:var(--bench,#1f3b34)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+      "description": "Ink pill for secondary-weight actions such as Voir la fiche.",
+      "html": "<button class=\"ds-btn-primary\">Voir la fiche</button>",
+      "css": ".ds-btn-primary{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:inline-flex;align-items:center;height:44px;padding:0 20px;border:0;border-radius:9999px;background:var(--ink,#0f1216);color:#fff;font-size:0.9375rem;font-weight:600;letter-spacing:-0.01em;transition:background-color .3s,transform .3s;cursor:pointer}.ds-btn-primary:hover{background:#262c34}.ds-btn-primary:active{transform:scale(0.98)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#2b44e8);outline-offset:3px}"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action on light surfaces; fills with ink on hover.",
-      "html": "<button class=\"ds-btn-outline\">Appeler</button>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:1px solid rgb(18 21 19/.7);border-radius:0;background:transparent;color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1)}.ds-btn-outline:hover{background:var(--ink,#121513);border-color:var(--ink,#121513);color:var(--paper,#f1f2ee)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
-    },
-    {
-      "name": "Brass Text Link",
-      "kind": "custom",
-      "refersTo": "ui",
-      "description": "Section 'see all' and secondary links: 2px brass underline that turns ink on hover.",
-      "html": "<a href=\"#\" class=\"ds-link\">Toute la boutique →</a>",
-      "css": ".ds-link{font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;font-weight:600;color:var(--ink,#121513);text-decoration:underline;text-decoration-color:var(--accent,#b98a3e);text-decoration-thickness:2px;text-underline-offset:.35em;transition:text-decoration-color .3s}.ds-link:hover{text-decoration-color:var(--ink,#121513)}.ds-link:focus-visible{outline:2px solid var(--accent,#b98a3e);outline-offset:3px}"
+      "description": "White pill with a soft ink border; the secondary action beside an accent pill.",
+      "html": "<button class=\"ds-btn-outline\">Voir les montures <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-outline{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid rgb(15 18 22/0.2);border-radius:9999px;background:#fff;color:var(--ink,#0f1216);font-size:0.9375rem;font-weight:600;letter-spacing:-0.01em;transition:border-color .3s;cursor:pointer}.ds-btn-outline:hover{border-color:rgb(15 18 22/0.4)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent,#2b44e8);outline-offset:3px}"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Square tag-white field with a steel rule; ink stroke on focus.",
-      "html": "<input class=\"ds-input\" placeholder=\"Votre nom\" />",
-      "css": ".ds-input{height:44px;width:100%;max-width:320px;padding:0 14px;border:1px solid var(--line,#cfd6d1);border-radius:0;background:#fff;color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.9375rem;outline:none;transition:border-color .2s}.ds-input::placeholder{color:rgb(86 97 91/.8)}.ds-input:hover{border-color:var(--stone,#56615b)}.ds-input:focus-visible{border-color:var(--ink,#121513)}"
+      "description": "44px white field, hairline stroke, 10px corners; focus turns the border accent.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Votre nom</span><input class=\"ds-input\" placeholder=\"Prénom Nom\"></label>",
+      "css": ".ds-field{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:flex;flex-direction:column;gap:8px;max-width:320px}.ds-field-label{font-size:0.8125rem;font-weight:500;color:rgb(15 18 22/0.8)}.ds-input{height:44px;padding:0 14px;border:1px solid var(--line,#d5dae0);border-radius:10px;background:#fff;color:var(--ink,#0f1216);font:inherit;font-size:0.9375rem;outline:none;transition:border-color .2s}.ds-input::placeholder{color:rgb(88 96 107/0.8)}.ds-input:focus-visible{border-color:var(--accent,#2b44e8)}"
     },
     {
-      "name": "Product Badge",
+      "name": "Face-shape Chips",
       "kind": "chip",
-      "refersTo": "badge",
-      "description": "Ink block badge over product photos.",
-      "html": "<span class=\"ds-badge\">Nouveau</span> <span class=\"ds-badge\">Best-seller</span>",
-      "css": ".ds-badge{display:inline-block;padding:4px 8px;background:var(--ink,#121513);color:var(--paper,#f1f2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);font-size:.75rem;font-weight:600;line-height:1}"
+      "refersTo": "chip-choice",
+      "description": "Pill choice chips; the selected one takes accent border, tint fill and accent-ink text.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M5 12l5 5 9-10\"/></svg>Ovale</button><button class=\"ds-chip\" aria-pressed=\"false\">Rond</button><button class=\"ds-chip\" aria-pressed=\"false\">Carré</button></div>",
+      "css": ".ds-chips{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1px solid var(--line,#d5dae0);border-radius:9999px;background:#fff;color:var(--ink,#0f1216);font:inherit;font-size:0.875rem;font-weight:600;cursor:pointer;transition:border-color .2s,background-color .2s}.ds-chip:hover{border-color:rgb(15 18 22/0.4)}.ds-chip[aria-pressed=true]{border-color:var(--accent,#2b44e8);background:var(--tint,#e3e8ff);color:var(--accent-ink,#1f33b8)}.ds-chip:focus-visible{outline:2px solid var(--accent,#2b44e8);outline-offset:3px}"
     },
     {
-      "name": "Workshop Tag",
+      "name": "Product Card",
       "kind": "card",
-      "refersTo": "workshop-tag",
-      "description": "Signature die-cut tag with brass eyelet carrying name, brand, measurements and price.",
-      "html": "<div class=\"ds-tag-wrap\"><div class=\"ds-tag\"><span class=\"ds-eyelet\"></span><span class=\"ds-perf\"></span><div class=\"ds-tag-body\"><div class=\"ds-tag-row\"><div><div class=\"ds-tag-name\">Orsay</div><div class=\"ds-tag-brand\">Atelier Nord</div></div><span class=\"ds-fig ds-price\">189 €</span></div><div class=\"ds-tag-row ds-tag-foot\"><span class=\"ds-stock\"><i></i>Disponible</span><span class=\"ds-fig\">52□18 145</span></div></div></div></div>",
-      "css": ".ds-tag-wrap{width:280px;filter:drop-shadow(0 10px 14px rgb(0 0 0/.18)) drop-shadow(0 1px 1px rgb(0 0 0/.12));transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-tag-wrap:hover{transform:translateY(-6px)}.ds-tag{position:relative;background:#fff;padding-inline-start:40px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);color:var(--ink,#121513);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);}.ds-eyelet{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:9999px;background:var(--paper,#f1f2ee);border:3px solid var(--accent,#b98a3e);box-sizing:border-box}.ds-perf{position:absolute;top:12px;bottom:12px;left:32px;border-left:1px dashed var(--line,#cfd6d1)}.ds-tag-body{padding:14px 16px 14px 0}.ds-tag-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ds-tag-foot{align-items:center;margin-top:12px}.ds-tag-name{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}.ds-tag-brand{font-size:.875rem;color:var(--stone,#56615b);margin-top:2px}.ds-fig{font-family:var(--font-mono,'Martian Mono',ui-monospace,monospace);font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--stone,#56615b)}.ds-price{font-size:.875rem;font-weight:500;color:var(--ink,#121513)}.ds-stock{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--stone,#56615b)}.ds-stock i{width:8px;height:8px;border-radius:9999px;background:var(--success,#2f6b4f)}"
+      "refersTo": "product-card",
+      "description": "White 16px card, 12px sand photo well, Essayer pill, name, price and frame code in figures.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"><svg viewBox=\"0 0 320 120\" width=\"70%\"><rect x=\"43\" y=\"28\" width=\"104\" height=\"58\" rx=\"14\" fill=\"none\" stroke=\"#3a2a20\" stroke-width=\"8\"/><rect x=\"173\" y=\"28\" width=\"104\" height=\"58\" rx=\"14\" fill=\"none\" stroke=\"#3a2a20\" stroke-width=\"8\"/><path d=\"M147 50q13-10 26 0\" fill=\"none\" stroke=\"#3a2a20\" stroke-width=\"7\"/></svg><span class=\"ds-card-try\">Essayer</span></div><div class=\"ds-card-body\"><div class=\"ds-card-row\"><div><h3>Orsay</h3><p>Atelier Nord</p></div><span class=\"ds-fig\">189 €</span></div><div class=\"ds-card-row ds-card-foot\"><span>Disponible</span><span class=\"ds-fig ds-muted\">53□18 145</span></div></div></article>",
+      "css": ".ds-card{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);width:260px;padding:8px;border-radius:16px;background:#fff;color:var(--ink,#0f1216);transition:box-shadow .5s}.ds-card:hover{box-shadow:0 24px 44px -30px rgb(15 18 22/0.4)}.ds-card-media{position:relative;aspect-ratio:4/5;border-radius:12px;background:var(--sand,#e2e6ea);display:grid;place-items:center}.ds-card-try{position:absolute;left:10px;bottom:10px;height:36px;padding:0 14px;display:inline-flex;align-items:center;border-radius:9999px;background:rgb(255 255 255/0.95);font-size:0.8125rem;font-weight:600;transition:background-color .3s,color .3s}.ds-card:hover .ds-card-try{background:var(--accent,#2b44e8);color:#fff}.ds-card-body{padding:14px 8px 8px}.ds-card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ds-card-body h3{margin:0;font-size:1rem;font-weight:600;letter-spacing:-0.01em}.ds-card-body p{margin:2px 0 0;font-size:0.875rem;color:var(--stone,#58606b)}.ds-card-foot{margin-top:12px;font-size:0.8125rem;color:var(--stone,#58606b);align-items:center}.ds-fig{font-variant-numeric:tabular-nums;font-feature-settings:'tnum','ss01';font-size:0.875rem;font-weight:560;letter-spacing:0.01em}.ds-muted{font-size:0.8125rem;color:var(--stone,#58606b)}"
     },
     {
-      "name": "Bench Header",
+      "name": "Site Header",
       "kind": "nav",
-      "refersTo": "bench",
-      "description": "Header on the bench with draw-in underlines, brass booking button and ruler ticks along its lower edge.",
-      "html": "<header class=\"ds-nav\"><strong class=\"ds-logo\">Votre opticien</strong><nav><a href=\"#\" class=\"ds-nav-link\">Lunettes de vue</a><a href=\"#\" class=\"ds-nav-link\">Collections</a><a href=\"#\" class=\"ds-nav-link\">Marques</a></nav><a href=\"#\" class=\"ds-nav-cta\">Réserver un essai</a><span class=\"ds-ruler\"></span></header>",
-      "css": ".ds-nav{position:relative;display:flex;align-items:center;gap:32px;height:72px;padding:0 24px;background:var(--bench-deep,#172e28);color:var(--on-bench,#eef2ee);font-family: var(--font-sans, Archivo, ui-sans-serif, system-ui, sans-serif);}.ds-logo{font-weight:640;letter-spacing:-.02em}.ds-nav nav{display:flex;gap:28px;margin-inline-start:auto}.ds-nav-link{color:inherit;text-decoration:none;font-size:.9375rem;font-weight:500;padding-bottom:2px;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}.ds-nav-link:hover,.ds-nav-link:focus-visible{background-size:100% 1px;background-position:0 100%;outline:none}.ds-nav-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--accent,#b98a3e);color:var(--ink,#121513);font-size:.875rem;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 0 rgb(0 0 0/.18)}.ds-nav-cta:hover{background:#c99a4c}.ds-ruler{position:absolute;left:0;right:0;bottom:0;height:10px;color:var(--on-bench-muted,#a9bbb1);opacity:.45;background-image:linear-gradient(90deg,currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:40px 10px,8px 4px;background-repeat:repeat-x}"
+      "refersTo": "",
+      "description": "Fixed 68px frosted-silver header with UI-weight links and a persistent accent try-on pill.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">Votre opticien</strong><nav><a href=\"#\">Lunettes de vue</a><a href=\"#\">Collections</a><a href=\"#\" aria-current=\"page\">Marques</a></nav><a class=\"ds-nav-cta\" href=\"#\">Essayer sur mon visage</a></header>",
+      "css": ".ds-nav{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);display:flex;align-items:center;gap:24px;height:68px;padding:0 24px;background:color-mix(in oklab,var(--paper,#eef0f2) 86%,transparent);backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--line,#d5dae0);color:var(--ink,#0f1216)}.ds-nav-logo{font-size:1.25rem;font-weight:740;letter-spacing:-0.03em}.ds-nav nav{display:flex;gap:24px;margin-left:auto}.ds-nav nav a{color:inherit;text-decoration:none;font-size:0.9375rem;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:100% 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size .45s cubic-bezier(0.16,1,0.3,1)}.ds-nav nav a:hover,.ds-nav nav a[aria-current=page]{background-size:100% 1px;background-position:0 100%}.ds-nav-cta{height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:9999px;background:var(--accent,#2b44e8);color:#fff;font-size:0.9375rem;font-weight:600;text-decoration:none}.ds-nav-cta:hover{background:var(--accent-ink,#1f33b8)}"
+    },
+    {
+      "name": "Fitting Mirror",
+      "kind": "custom",
+      "refersTo": "mirror-frame",
+      "description": "Signature oval mirror on a stand: white rim, silvered glass, one reflection sweep, drawn frame on the face.",
+      "html": "<figure class=\"ds-mirror\"><div class=\"ds-mirror-rim\"><div class=\"ds-mirror-glass\"><svg viewBox=\"0 0 200 260\" class=\"ds-mirror-face\"><ellipse cx=\"100\" cy=\"130\" rx=\"52\" ry=\"66\" fill=\"#fff\" stroke=\"#0f1216\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"122\" r=\"3\" fill=\"#0f1216\"/><circle cx=\"120\" cy=\"122\" r=\"3\" fill=\"#0f1216\"/><path d=\"M85 160q15 10 30 0\" fill=\"none\" stroke=\"#0f1216\" stroke-width=\"2\"/><g class=\"ds-mirror-frame\" fill=\"none\" stroke=\"#0f1216\" stroke-width=\"5\"><rect x=\"60\" y=\"110\" width=\"36\" height=\"24\" rx=\"6\"/><rect x=\"104\" y=\"110\" width=\"36\" height=\"24\" rx=\"6\"/><path d=\"M96 118q4-4 8 0\"/></g></svg><span class=\"ds-mirror-sweep\"></span></div></div><span class=\"ds-mirror-stem\"></span><span class=\"ds-mirror-foot\"></span><figcaption><span>Orsay</span><span class=\"ds-fig\">53□18 145 · 189 €</span></figcaption></figure>",
+      "css": ".ds-mirror{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);margin:0;width:220px;color:var(--ink,#0f1216)}.ds-mirror-rim{border-radius:50%;background:#fff;padding:12px;box-shadow:0 40px 70px -40px rgb(15 18 22/0.55),0 2px 4px rgb(15 18 22/0.08)}.ds-mirror-glass{position:relative;overflow:hidden;border-radius:50%;aspect-ratio:200/260;background:radial-gradient(120% 70% at 30% 0%,rgb(255 255 255/0.9),transparent 60%),linear-gradient(180deg,#f6f7f9 0%,#e3e7ec 100%)}.ds-mirror-face{position:absolute;inset:0;width:100%;height:100%}.ds-mirror-frame{animation:ds-drop .6s cubic-bezier(0.16,1,0.3,1) both}.ds-mirror-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/0.55) 48%,transparent 60%);transform:translateX(-120%);animation:ds-sweep 1.8s cubic-bezier(0.16,1,0.3,1) .4s 1 forwards}.ds-mirror-stem{display:block;margin:0 auto;width:12px;height:28px;background:linear-gradient(#c9cfd6,#aeb6bf)}.ds-mirror-foot{display:block;margin:0 auto;width:144px;height:10px;border-radius:9999px;background:#aeb6bf}.ds-mirror figcaption{margin-top:20px;padding-top:14px;border-top:1px solid var(--line,#d5dae0);display:flex;justify-content:space-between;font-size:1.0625rem;font-weight:600}.ds-mirror .ds-fig{font-variant-numeric:tabular-nums;font-size:0.8125rem;font-weight:560}@keyframes ds-sweep{to{transform:translateX(120%)}}@keyframes ds-drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.ds-mirror-sweep,.ds-mirror-frame{animation:none}}"
+    },
+    {
+      "name": "Tain Band Rows",
+      "kind": "custom",
+      "refersTo": "tain-band",
+      "description": "Dark tain section with hairline-separated rows: drawing, display-sm title, muted description.",
+      "html": "<section class=\"ds-tain\"><ul><li><span class=\"ds-tain-ico\"></span><h3>Examen de vue sur place</h3><p>Un opticien contrôle votre vue en boutique.</p></li><li><span class=\"ds-tain-ico\"></span><h3>Montage et ajustement</h3><p>La monture est ajustée à votre visage.</p></li></ul></section>",
+      "css": ".ds-tain{font-family: var(--font-sans, 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif);background:var(--tain,#0f1216);color:var(--on-tain,#f3f5f8);padding:32px}.ds-tain ul{list-style:none;margin:0;padding:0;border-top:1px solid rgb(243 245 248/0.4)}.ds-tain li{display:grid;grid-template-columns:3rem 1fr 1.2fr;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid color-mix(in oklab,#fff 12%,transparent)}.ds-tain-ico{width:40px;height:40px;border:1.5px solid #8fa0ff;border-radius:50%}.ds-tain h3{margin:0;font-size:1.375rem;font-weight:680;letter-spacing:-0.02em;line-height:1.15}.ds-tain p{margin:0;color:var(--on-tain-muted,#a7afba);line-height:1.6;font-size:1rem}"
     }
   ],
   "narrative": {
-    "northStar": "The Optician's Workbench",
-    "overview": "The site is the bench an optician works at. The chrome of the site (header, hero, page intros, service band, closing band, footer) is a bench-green cutting mat with its printed grid, numbered edge rules and 45/60 degree angle guides. Reading surfaces are a cool workshop white with a steel-tray grey for photo wells and alternating bands. On that ground, things are set down: photographs as white-bordered prints pinned with a brass pin, frames tagged with a die-cut workshop tag carrying a brass eyelet and the frame's real measurements in mono figures.\n\nDensity is calm and confident: generous section padding, a 12-column grid inside a wide container, and narrowed Archivo headlines set tight in normal case. Expertise is shown through precise data (lens, bridge, temple in millimetres; references; prices), never through decoration. Brass is the only warm note and it is spent on eyelets, pins, the booking action and link underlines.\n\nThe world deliberately rejects the category default it replaced: a cream luxury-editorial page with italic serif headlines over a row of equal cards. Corners are square everywhere except the round hardware (eyelets, pins, status dots, colour swatches).",
+    "northStar": "Le Miroir",
+    "overview": "The site is the boutique's fitting mirror. Frames are tried on a face before they are shown in a grid: the first viewport and the try-on page both stand an oval mirror on its stand, a drawn mannequin (or the visitor's own face) inside it, and a real catalogue frame drawn from its data sitting on the eyes. Everything else is the shop around that mirror: silvered pale ground, white panels set on it like display trays, and the dark tain (the mirror's backing) used for full-width bands and the footer.\n\nThe register is clean, bright and precise. One accent only, \"bleu verre\", the blue of an anti-reflective coating, carries every action, focus and selection. Type is a single grotesk set tight and bold for display and plain for reading; numbers that are measurements, references or prices use the same face in tabular figures, never a monospace costume. Density is moderate: generous section rhythm, compact information inside panels.\n\nMotion is quiet and never hides content. The mirror rises a few pixels and a single reflection sweeps across its glass when it appears; a newly chosen frame drops onto the face; scroll reveals settle content that is already visible from the first paint. Reduced motion collapses all of it.",
     "keyCharacteristics": [
-      "Bench-green cutting mat owns the frame of every page; workshop white owns reading.",
-      "Square corners and 1px steel rules; millimetre ruler ticks as edge dividers.",
-      "Narrowed variable Archivo for headlines, Martian Mono only for real figures.",
-      "Workshop tag with brass eyelet as the signature product label.",
-      "Motion is \"set down on the bench\": a short drop and settle, never hiding content."
+      "The oval mirror on a stand is the signature container (home hero, /essayage stage).",
+      "Silvered ground (paper), white panels, dark tain bands with hairline rows.",
+      "One accent (bleu verre) for actions, focus, selection; tint for selected fills.",
+      "Schibsted Grotesk only; tabular figures for the frame code, prices and counts.",
+      "Pill actions, 12px media corners, 16–32px rounded panels.",
+      "Every product carries its frame code: lens □ bridge temple."
     ],
     "rules": [
       {
-        "name": "The Bench Frames, Paper Reads Rule",
-        "body": "Bench green is for the page's frame and its persuasion bands; long reading, catalogue grids and forms sit on workshop white. A bench section of any size carries the drawn mat.",
+        "name": "The One Blue Rule",
+        "body": "Bleu verre is the only chromatic colour in the interface. It marks what can be pressed or what is selected; it is never a decorative fill, a background band or a heading colour. Colour on the page otherwise comes from the frames themselves.",
         "section": "colors"
       },
       {
-        "name": "The Brass Is Hardware Rule",
-        "body": "Brass appears as physical hardware (eyelet, pin, underline) or as the one booking action. It is never a background band, a large fill, or body text on light surfaces (use brass-ink there).",
+        "name": "The Admin-Overridable Rule",
+        "body": "paper, sand, ink, stone, accent and line are CSS variables the store owner can override from the admin theme. Build with the variables, never with their literal hex, so an override reaches every surface.",
         "section": "colors"
       },
       {
-        "name": "The Admin Palette Rule",
-        "body": "Six roles (background, surface, text, muted, accent, border) are overridable from the admin and map to workshop-white, steel-tray, ink, stone, brass and steel-rule. New UI must read colours through those variables, never hard-code them; the bench greens are not admin-overridable.",
-        "section": "colors"
-      },
-      {
-        "name": "The Real Figures Rule",
-        "body": "Martian Mono is used only for real data: measurements, references, prices, counts, mat numerals. Never for headings, labels or decoration.",
+        "name": "The Frame Code Rule",
+        "body": "Every frame shows its measurements as `lens□bridge temple` (for example `53□18 145`) in tabular figures, on product cards, the product page, the hero caption and the try-on panel. It is the product's fingerprint, not decoration; when the measurements are missing, the reference takes its place.",
         "section": "typography"
       },
       {
-        "name": "The Normal Case Rule",
-        "body": "Headlines and labels are normal case with zero or negative tracking. No uppercase tracked labels and no kicker line above a heading on storefront surfaces; a section is a title plus at most one line of intro.",
+        "name": "The No Costume Rule",
+        "body": "Figures are the body face in tabular numerals. No monospace, no letterspaced uppercase labels; labels are normal-case at 0.8125rem.",
         "section": "typography"
       },
       {
-        "name": "The Set-Down Rule",
-        "body": "Only objects that could lie on a bench (print, tag, pin) cast shadows. Cards, sections and buttons do not lift on hover.",
+        "name": "The Silvered Glass Rule",
+        "body": "The mirror's glass is a soft top light over a pale silver gradient (radial white at 30% 0%, then #f6f7f9 to #e3e7ec). That glass is reserved for the mirror; other surfaces stay flat white or sand.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do put the frame of each page on bench green with the drawn mat, and the reading on workshop white.",
-      "Do show every frame's real measurements, reference and price in Martian Mono on a workshop tag.",
-      "Do keep corners square; reserve round shapes for eyelets, pins, dots and swatches.",
-      "Do spend brass on hardware and the one booking action; use brass-ink when brass must be read on a light surface.",
-      "Do divide with 1px steel rules, and mark bench edges with the millimetre ruler.",
-      "Do animate by setting down: a 12–18px drop and settle on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)), visible from first paint, respecting reduced motion."
+      "Do use the oval mirror as the container wherever a frame is shown on a face.",
+      "Do show the frame code (lens □ bridge temple) in tabular figures on every product surface.",
+      "Do keep bleu verre for actions, focus and selection only; use tint plus accent-ink for selected fills.",
+      "Do make every action a pill, every product photo a 12px well on a white card.",
+      "Do separate rows with 1px hairlines (line on paper, 12% white on tain).",
+      "Do keep content visible from the first paint: reveals settle content a few pixels; they never fade it in from nothing.",
+      "Do respect prefers-reduced-motion: animations and transitions collapse to 0.01ms.",
+      "Do reference colours through their CSS variables so admin theme overrides apply."
     ],
     "donts": [
-      "Don't return to the cream luxury-editorial look: no italic serif headlines, no row of equal floating cards as the hero.",
-      "Don't put an uppercase tracked kicker or eyebrow above headings on storefront surfaces.",
-      "Don't use Martian Mono for anything that is not a real figure.",
-      "Don't round buttons, inputs, tags, images or panels.",
-      "Don't lift cards or sections with hover shadows; only prints and tags cast shadows.",
-      "Don't invent figures, testimonials or stock data to fill a tag or a band.",
-      "Don't hard-code the six admin-overridable colours; read them through their variables."
+      "Don't add a second accent colour or use the blue as a background band.",
+      "Don't use monospace or letterspaced uppercase labels for figures or metadata.",
+      "Don't put a small label line (kicker) above headings; sections open on the heading itself.",
+      "Don't use hard, offset or dark heavy shadows; depth is soft and ink-tinted.",
+      "Don't play the reflection sweep more than once, or animate the frame continuously.",
+      "Don't reuse the earlier looks: cream editorial serif or the green workbench (bench green, brass, cutting mat, workshop tags)."
     ]
   }
 }

@@ -36,7 +36,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
             <Link
               href="/essayage"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#3d55f0]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-accent-ink"
             >
               Essayer sur mon visage
               <ArrowUpRight className="size-4" strokeWidth={2} />

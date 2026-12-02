@@ -255,7 +255,6 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
           </div>
           <div className="mt-4 flex items-baseline justify-between">
             <span className="display-sm">{item.feature.title}</span>
-            {item.feature.eyebrow ? <span className="label-xs text-stone">{item.feature.eyebrow}</span> : null}
           </div>
         </Link>
       ) : null}
