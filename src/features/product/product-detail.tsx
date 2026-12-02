@@ -33,6 +33,16 @@ export function ProductDetail({
   const [imageIndex, setImageIndex] = React.useState(0);
   const [variantId, setVariantId] = React.useState<string | null>(product.variants[0]?.id ?? null);
   const [formOpen, setFormOpen] = React.useState(false);
+  // Mobile: the sticky action bar appears only once the inline actions are out of view.
+  const actionsRef = React.useRef<HTMLDivElement>(null);
+  const [actionsVisible, setActionsVisible] = React.useState(true);
+  React.useEffect(() => {
+    const el = actionsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setActionsVisible(!!entry?.isIntersecting || (entry?.boundingClientRect.top ?? 0) > 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const variant = product.variants.find((v) => v.id === variantId) ?? null;
 
   const message = t.product.whatsappMessage(
@@ -73,8 +83,7 @@ export function ProductDetail({
       <div className="md:col-span-5">
         <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
           <motion.div initial={{ y: -10 }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }} className="flex flex-col">
-            <ProductBadges product={product} />
-            <h1 className="display-lg mt-3 md:mt-4">{product.name}</h1>
+            <h1 className="display-lg">{product.name}</h1>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-stone">
               {product.brand ? (
                 <Link href={`/marques/${product.brand.slug}`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-ink">
@@ -97,6 +106,7 @@ export function ProductDetail({
                 />
                 <StockLabel status={variant?.stock_status ?? product.stock_status} />
               </div>
+              <ProductBadges product={product} className="mt-3" />
               {code ? (
                 <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
                   <span className="text-sm text-stone">Verre □ pont · branche (mm)</span>
@@ -136,7 +146,7 @@ export function ProductDetail({
               </div>
             ) : null}
 
-            <div className="mt-5 grid gap-3 md:mt-10">
+            <div ref={actionsRef} className="mt-5 grid gap-3 md:mt-10">
               <Button asChild variant="accent" size="lg" className="w-full">
                 <Link href={`/essayage?produit=${product.slug}`}>
                   <ScanFace /> Essayer sur mon visage
@@ -209,7 +219,14 @@ export function ProductDetail({
       </div>
 
       {/* Mobile: the action stays at hand while the visitor scrolls the photos. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-14px_rgb(0_0_0/0.35)] md:hidden">
+      <div
+        aria-hidden={actionsVisible}
+        inert={actionsVisible}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-14px_rgb(0_0_0/0.35)] transition-transform duration-500 ease-[var(--ease-out-expo)] md:hidden",
+          actionsVisible && "translate-y-full",
+        )}
+      >
         <Link
           href={`/essayage?produit=${product.slug}`}
           aria-label="Essayer sur mon visage"

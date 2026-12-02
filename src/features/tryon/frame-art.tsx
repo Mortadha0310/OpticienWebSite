@@ -52,6 +52,12 @@ function shade(hex: string, amount: number) {
   return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 }
 
+function luminance(hex: string) {
+  const n = Number.parseInt(hex.replace("#", ""), 16);
+  if (Number.isNaN(n)) return 0;
+  return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+}
+
 export function FrameArt({
   spec,
   className,
@@ -68,13 +74,22 @@ export function FrameArt({
   const stroke = spec.finish === "metal" ? 3.4 : 8;
   const rim = spec.color;
   const rimLight = shade(rim, spec.finish === "metal" ? 70 : 38);
+  // Pale rims (silver, crystal) get a fine dark edge so they read on light grounds.
+  const pale = luminance(rim) > 0.62;
   const lensFill = spec.sun ? `url(#${id}-sun)` : `url(#${id}-clear)`;
   const lens = lensPath(spec.shape);
   const mirrored = `translate(${rightX} ${eyeY}) scale(-1 1)`;
   const left = `translate(${leftX} ${eyeY})`;
 
   return (
-    <svg viewBox="0 0 320 120" className={className} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+    <svg
+      viewBox="0 0 320 120"
+      className={className}
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      style={pale ? { filter: `drop-shadow(0 0 0.6px ${shade(rim, -110)}) drop-shadow(0 0 0.4px ${shade(rim, -110)})` } : undefined}
+    >
       <defs>
         <linearGradient id={`${id}-clear`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.32" />

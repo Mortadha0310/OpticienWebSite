@@ -19,7 +19,7 @@ import { ProductCarousel } from "./product-carousel";
 import { BookingTicket } from "./booking-ticket";
 
 /** Titles written for the previous design, shown with this one's wording. */
-const LEGACY_TITLES: Record<string, string> = { "Sur l’établi": "Les plus essayées" };
+const LEGACY_TITLES: Record<string, string> = { "Sur l’établi": "Sélection de la boutique" };
 const title = (value: string | undefined, fallback: string) => (value ? (LEGACY_TITLES[value] ?? value) : fallback);
 
 export async function Bestsellers({ content, settings }: { content: BestsellersContent; settings: SiteSettings }) {
@@ -28,9 +28,9 @@ export async function Bestsellers({ content, settings }: { content: BestsellersC
   const link =
     content.mode === "new" ? "/boutique?nouveautes=1" : content.mode === "bestsellers" ? "/boutique?tri=popular" : "/boutique";
   return (
-    <section className="overflow-hidden py-20 md:py-28" aria-label={title(content.title, "Les plus essayées")}>
+    <section className="overflow-hidden py-20 md:py-28" aria-label={title(content.title, "Sélection de la boutique")}>
       <div className="container-x">
-        <SectionHeading title={title(content.title, "Les plus essayées")} link={{ href: link, label: "Toute la boutique" }} />
+        <SectionHeading title={title(content.title, "Sélection de la boutique")} link={{ href: link, label: "Toute la boutique" }} />
         <div className="mt-12 md:mt-16">
           <ProductCarousel
             products={products}
@@ -58,14 +58,19 @@ export function Services({ content }: { content: ServicesContent }) {
             </Reveal>
           </div>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+        <ul className="border-t border-on-tain/40 lg:col-span-7">
           {items.map((item, i) => {
             const Drawing = STATION_DRAWINGS[i % STATION_DRAWINGS.length]!;
             return (
-              <Reveal as="li" key={item.title} delay={i * 0.04} className="flex flex-col rounded-3xl bg-tain-raised p-6 md:p-7">
-                <Drawing className="size-14 text-[#8fa0ff]" />
-                <h3 className="display-sm mt-8">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-on-tain-muted">{item.body}</p>
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={i * 0.04}
+                className="grid grid-cols-[3rem_1fr] gap-x-5 gap-y-2 border-b border-[var(--tain-line)] py-7 md:grid-cols-[3.5rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-8"
+              >
+                <Drawing className="size-12 text-[#8fa0ff] md:size-14" />
+                <h3 className="display-sm self-center">{item.title}</h3>
+                <p className="col-start-2 leading-relaxed text-on-tain-muted md:col-start-3 md:self-center">{item.body}</p>
               </Reveal>
             );
           })}

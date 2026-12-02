@@ -51,7 +51,7 @@ export function Hero({
 
   return (
     <section data-hero aria-label={storeName} className="relative isolate overflow-hidden">
-      <div className="container-x grid gap-12 pb-16 pt-[calc(var(--header-h)+2.5rem)] md:pb-24 lg:min-h-[min(94svh,900px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+1.5rem)]">
+      <div className="container-x grid gap-8 pb-16 pt-[calc(var(--header-h)+1.75rem)] sm:gap-12 sm:pt-[calc(var(--header-h)+2.5rem)] md:pb-24 lg:min-h-[min(94svh,900px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+1.5rem)]">
         <div className="lg:col-span-6 xl:col-span-7">
           <h1 className="display-xl max-w-[13ch]">
             {lines.map((line, i) => (
@@ -60,25 +60,25 @@ export function Hero({
               </span>
             ))}
           </h1>
-          {content.subtitle ? <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-stone md:text-lg">{content.subtitle}</p> : null}
+          {content.subtitle ? <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-stone max-sm:hidden md:text-lg">{content.subtitle}</p> : null}
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-2 sm:mt-10 sm:gap-3">
             <Link
               href={frame && ctaHref === "/essayage" ? `/essayage?produit=${frame.slug}` : ctaHref}
-              className="inline-flex h-14 items-center gap-2.5 rounded-full bg-accent px-7 text-[1rem] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(43_68_232/0.8)] transition-colors hover:bg-accent-ink"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-accent px-6 sm:h-14 sm:px-7 text-[1rem] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(43_68_232/0.8)] transition-colors hover:bg-accent-ink"
             >
               <ScanFace className="size-5" strokeWidth={1.75} />
               {ctaLabel}
             </Link>
             <Link
               href={content.secondary_cta_href || "/boutique"}
-              className="inline-flex h-14 items-center gap-2 rounded-full border border-line bg-white px-7 text-[1rem] font-semibold text-ink transition-colors hover:border-ink/40"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-white px-6 sm:h-14 sm:px-7 text-[1rem] font-semibold text-ink transition-colors hover:border-ink/40"
             >
               {content.secondary_cta_label || "Voir les montures"}
               <ArrowRight className="size-4" strokeWidth={2} />
             </Link>
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.875rem] text-stone">
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.875rem] text-stone max-sm:hidden">
             <span>Caméra ou photo, analysée sur votre appareil</span>
             {whatsappHref ? (
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-accent-ink">
@@ -89,7 +89,7 @@ export function Hero({
         </div>
 
         <div className="lg:col-span-6 xl:col-span-5">
-          <figure className="mx-auto w-full max-w-[19rem] sm:max-w-[26rem]">
+          <figure className="mx-auto w-full max-w-[15rem] sm:max-w-[26rem]">
             {/* The mirror on its stand */}
             <motion.div
               initial={reduce ? false : { y: 16 }}
@@ -181,6 +181,7 @@ export function Hero({
               </div>
             ) : null}
           </figure>
+          {content.subtitle ? <p className="mt-8 text-[1rem] leading-relaxed text-stone sm:hidden">{content.subtitle}</p> : null}
         </div>
       </div>
     </section>

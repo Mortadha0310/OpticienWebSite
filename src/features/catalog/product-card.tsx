@@ -98,7 +98,7 @@ export function ProductCard({
 
         <Link
           href={`/essayage?produit=${product.slug}`}
-          className="absolute inset-x-2.5 bottom-2.5 z-10 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white/95 text-[0.8125rem] font-semibold text-ink shadow-sm transition-[opacity,transform,background-color,color] duration-300 hover:bg-accent hover:text-white md:translate-y-2 md:opacity-0 md:group-hover/card:translate-y-0 md:group-hover/card:opacity-100 md:group-focus-within/card:translate-y-0 md:group-focus-within/card:opacity-100"
+          className="absolute bottom-2.5 start-2.5 z-10 inline-flex h-9 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[0.8125rem] font-semibold text-ink shadow-sm transition-colors duration-300 hover:bg-accent hover:text-white group-hover/card:bg-accent group-hover/card:text-white"
           aria-label={`Essayer ${product.name} sur mon visage`}
         >
           <ScanFace className="size-4" strokeWidth={1.75} /> Essayer

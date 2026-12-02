@@ -19,16 +19,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function TryOnPage(props: PageProps<"/essayage">) {
   return (
     <>
-      <section className="container-x pb-6 pt-8 md:pt-10">
+      <section className="container-x pb-4 pt-6">
         <Breadcrumbs items={[{ label: t.nav.home, href: "/" }, { label: "Essayage virtuel" }]} />
-        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-12 md:items-end">
-          <h1 className="display-lg md:col-span-7">Essayez les montures sur votre visage</h1>
-          <p className="max-w-[46ch] text-[1.0625rem] leading-relaxed text-stone md:col-span-5">
+        <div className="mt-5 grid gap-3 md:grid-cols-12 md:items-end">
+          <h1 className="display-md md:col-span-7">Essayez les montures sur votre visage</h1>
+          <p className="max-w-[52ch] text-[0.9375rem] leading-relaxed text-stone max-sm:hidden md:col-span-5">
             Avec la caméra ou une photo de face. La monture se pose sur vos yeux ; ajustez-la, comparez, puis venez la faire régler en boutique.
           </p>
         </div>
       </section>
-      <section className="container-x pb-20 pt-4 md:pb-28">
+      <section className="container-x pb-20 pt-2 md:pb-28">
         <Suspense
           fallback={
             <div className="grid min-h-[50vh] place-items-center rounded-[32px] bg-white text-stone">

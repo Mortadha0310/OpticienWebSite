@@ -229,6 +229,25 @@ export function TryOnStudio({
   const displayX = mirrored ? media.w - cx : cx;
   const angle = (mirrored ? -baseAngle : baseAngle) + adjust.rot;
 
+  // The oval mirror has the mannequin's proportions; photo and camera are
+  // cropped into it, zoomed so the eyes sit like the mannequin's, and centred
+  // on the face. Stage units: SW × SH.
+  const SW = MANNEQUIN.width;
+  const SH = MANNEQUIN.height;
+  const cover = Math.max(SW / media.w, SH / media.h);
+  const k = mode === "mannequin" ? cover : clamp((0.21 * SW) / ipd, cover, cover * 4);
+  const midX = mirrored ? media.w - mid.x : mid.x;
+  const ox = clamp(SW / 2 - midX * k, SW - media.w * k, 0);
+  const oy = clamp(SH * (MANNEQUIN_EYES.left.y / SH) - mid.y * k, SH - media.h * k, 0);
+  const ease = mode === "camera" ? "none" : "left 0.5s var(--ease-out-expo), top 0.5s var(--ease-out-expo), width 0.5s var(--ease-out-expo), height 0.5s var(--ease-out-expo)";
+  const mediaBox: React.CSSProperties = {
+    left: `${(ox / SW) * 100}%`,
+    top: `${(oy / SH) * 100}%`,
+    width: `${((media.w * k) / SW) * 100}%`,
+    height: `${((media.h * k) / SH) * 100}%`,
+    transition: ease,
+  };
+
   const drag = React.useRef<{ x: number; y: number; dx: number; dy: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -236,7 +255,7 @@ export function TryOnStudio({
   };
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current || !stageRef.current) return;
-    const ratio = media.w / stageRef.current.clientWidth;
+    const ratio = SW / (k * stageRef.current.clientWidth);
     const mx = ((e.clientX - drag.current.x) * ratio) / ipd;
     const my = ((e.clientY - drag.current.y) * ratio) / ipd;
     setAdjust((a) => ({ ...a, dx: drag.current!.dx + (mirrored ? -mx : mx), dy: drag.current!.dy + my }));
@@ -312,92 +331,102 @@ export function TryOnStudio({
       {/* The mirror */}
       <div className="lg:col-span-7">
         <div className="flex flex-col lg:sticky lg:top-[calc(var(--header-h)+1rem)]">
-          <div className="rounded-[32px] bg-white p-3 shadow-[0_30px_60px_-36px_rgb(15_18_22/0.45)] sm:p-4">
-            <div
-              ref={stageRef}
-              className="mirror-glass relative mx-auto max-h-[var(--stage-h)] w-full touch-none select-none overflow-hidden rounded-[24px] [--stage-h:56svh] lg:[--stage-h:72vh]"
-              style={{ aspectRatio: `${media.w} / ${media.h}`, maxWidth: `calc(var(--stage-h) * ${media.w / media.h})` }}
-              onWheel={onWheel}
-            >
-              {mode === "mannequin" ? (
-                <div data-mannequin className="absolute inset-0">
-                  <Mannequin className="h-full w-full" />
-                </div>
-              ) : null}
-              <video
-                ref={videoRef}
-                playsInline
-                muted
-                className={cn("absolute inset-0 h-full w-full -scale-x-100 object-cover", mode === "camera" ? "block" : "hidden")}
-              />
-              {mode === "photo" && photoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- local object URL, never uploaded
-                <img ref={imgRef} src={photoUrl} alt="Votre photo" onLoad={onPhotoLoaded} className="absolute inset-0 h-full w-full object-cover" />
-              ) : null}
-
-              {selected ? (
-                <div
-                  ref={overlayRef}
-                  role="img"
-                  aria-label={`Monture ${selected.name} placée sur le visage`}
-                  onPointerDown={onPointerDown}
-                  onPointerMove={onPointerMove}
-                  onPointerUp={onPointerUp}
-                  onPointerCancel={onPointerUp}
-                  className="absolute cursor-grab active:cursor-grabbing"
-                  style={{
-                    left: `${(displayX / media.w) * 100}%`,
-                    top: `${(cy / media.h) * 100}%`,
-                    width: `${(frameW / media.w) * 100}%`,
-                    aspectRatio: `${FRAME_VIEWBOX.width} / ${FRAME_VIEWBOX.height}`,
-                    transform: `translate(-50%, -${(FRAME_VIEWBOX.eyeY / FRAME_VIEWBOX.height) * 100}%) rotate(${angle}deg)`,
-                    transition: mode === "camera" ? "none" : "left 0.5s var(--ease-out-expo), top 0.5s var(--ease-out-expo), width 0.5s var(--ease-out-expo)",
-                    filter: "drop-shadow(0 6px 6px rgb(0 0 0 / 0.25))",
-                  }}
-                >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={selected.id}
-                      className="h-full w-full"
-                      initial={{ y: -24, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                      transition={{ duration: 0.55, ease: EASE }}
-                    >
-                      {selected.tryonImage ? (
-                        // eslint-disable-next-line @next/next/no-img-element -- transparent overlay asset
-                        <img src={selected.tryonImage} alt="" crossOrigin="anonymous" className="h-full w-full object-contain" draggable={false} />
-                      ) : (
-                        <FrameArt spec={selected.spec} id={`stage-${selected.id}`} className="h-full w-full" />
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              ) : null}
-
-              {busy ? (
-                <div className="absolute end-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[0.8125rem] font-medium text-ink shadow">
-                  <Loader2 className="size-4 animate-spin" /> Analyse sur l’appareil…
-                </div>
-              ) : null}
-              {mode === "camera" ? (
-                <button
-                  type="button"
-                  onClick={freezeCamera}
-                  className="absolute bottom-4 start-1/2 inline-flex h-12 -translate-x-1/2 items-center gap-2 rounded-full bg-white px-5 text-[0.9375rem] font-semibold text-ink shadow-lg"
-                >
-                  <Camera className="size-4" /> Figer la photo
-                </button>
-              ) : null}
-              <span aria-hidden className="mirror-sweep" />
-            </div>
-          </div>
-
           {/* Source */}
-          <div className="mb-3 grid grid-cols-3 gap-2 max-lg:order-first lg:mb-0 lg:mt-4" role="group" aria-label="Source de l’image">
+          <div className="grid grid-cols-3 gap-2" role="group" aria-label="Source de l’image">
             <SourceButton active={mode === "camera"} onClick={startCamera} icon={<Camera className="size-4" />} label="Caméra" disabled={busy && mode !== "camera"} />
             <SourceButton active={mode === "photo"} onClick={() => fileRef.current?.click()} icon={<ImageUp className="size-4" />} label="Photo" />
             <SourceButton active={mode === "mannequin"} onClick={useMannequin} icon={<UserRound className="size-4" />} label="Mannequin" />
+          </div>
+          <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-snug text-stone">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />
+            Votre image est analysée uniquement dans votre navigateur : elle n’est ni envoyée, ni enregistrée.
+          </p>
+
+          {/* The mirror on its stand */}
+          <div className="mx-auto mt-5 w-[min(100%,calc((100svh-var(--header-h)-19rem)*0.8333))] min-w-[15rem]">
+            <div className="rounded-[50%] bg-white p-2.5 shadow-[0_40px_70px_-40px_rgb(15_18_22/0.55),0_2px_4px_rgb(15_18_22/0.08)] sm:p-3">
+              <div
+                ref={stageRef}
+                className="mirror-glass relative w-full touch-none select-none overflow-hidden rounded-[50%]"
+                style={{ aspectRatio: `${SW} / ${SH}` }}
+                onWheel={onWheel}
+              >
+                {mode === "mannequin" ? (
+                  <div data-mannequin className="absolute inset-0">
+                    <Mannequin className="h-full w-full" />
+                  </div>
+                ) : null}
+                <video
+                  ref={videoRef}
+                  playsInline
+                  muted
+                  className={cn("absolute max-w-none -scale-x-100", mode === "camera" ? "block" : "hidden")}
+                  style={mediaBox}
+                />
+                {mode === "photo" && photoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- local object URL, never uploaded
+                  <img ref={imgRef} src={photoUrl} alt="Votre photo" onLoad={onPhotoLoaded} className="absolute max-w-none" style={mediaBox} draggable={false} />
+                ) : null}
+
+                {selected ? (
+                  <div
+                    ref={overlayRef}
+                    role="img"
+                    aria-label={`Monture ${selected.name} placée sur le visage`}
+                    onPointerDown={onPointerDown}
+                    onPointerMove={onPointerMove}
+                    onPointerUp={onPointerUp}
+                    onPointerCancel={onPointerUp}
+                    className="absolute cursor-grab active:cursor-grabbing"
+                    style={{
+                      left: `${((displayX * k + ox) / SW) * 100}%`,
+                      top: `${((cy * k + oy) / SH) * 100}%`,
+                      width: `${((frameW * k) / SW) * 100}%`,
+                      aspectRatio: `${FRAME_VIEWBOX.width} / ${FRAME_VIEWBOX.height}`,
+                      transform: `translate(-50%, -${(FRAME_VIEWBOX.eyeY / FRAME_VIEWBOX.height) * 100}%) rotate(${angle}deg)`,
+                      transition: ease,
+                      filter: "drop-shadow(0 6px 6px rgb(0 0 0 / 0.25))",
+                    }}
+                  >
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.div
+                        key={selected.id}
+                        className="h-full w-full"
+                        initial={{ y: -24, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                        transition={{ duration: 0.55, ease: EASE }}
+                      >
+                        {selected.tryonImage ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- transparent overlay asset
+                          <img src={selected.tryonImage} alt="" crossOrigin="anonymous" className="h-full w-full object-contain" draggable={false} />
+                        ) : (
+                          <FrameArt spec={selected.spec} id={`stage-${selected.id}`} className="h-full w-full" />
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                ) : null}
+
+                {busy ? (
+                  <div className="absolute start-1/2 top-[9%] inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-[0.8125rem] font-medium text-ink shadow">
+                    <Loader2 className="size-4 animate-spin" /> Analyse sur l’appareil…
+                  </div>
+                ) : null}
+                {mode === "camera" ? (
+                  <button
+                    type="button"
+                    onClick={freezeCamera}
+                    className="absolute bottom-[8%] start-1/2 inline-flex h-12 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-[0.9375rem] font-semibold text-ink shadow-lg"
+                  >
+                    <Camera className="size-4" /> Figer la photo
+                  </button>
+                ) : null}
+                <span aria-hidden className="mirror-sweep" />
+              </div>
+            </div>
+            <span aria-hidden className="mx-auto block h-6 w-3 bg-gradient-to-b from-[#c9cfd6] to-[#aeb6bf]" />
+            <span aria-hidden className="mx-auto block h-2.5 w-32 rounded-full bg-[#aeb6bf]" />
           </div>
           <input ref={fileRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
 
@@ -418,10 +447,6 @@ export function TryOnStudio({
               </motion.p>
             ) : null}
           </AnimatePresence>
-          <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-snug text-stone">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />
-            Votre image est analysée uniquement dans votre navigateur : elle n’est ni envoyée, ni enregistrée.
-          </p>
         </div>
       </div>
 
@@ -577,12 +602,12 @@ function SourceButton({ active, onClick, icon, label, disabled }: { active: bool
       disabled={disabled}
       aria-pressed={active}
       className={cn(
-        "inline-flex h-12 items-center justify-center gap-2 rounded-full border px-3 text-[0.875rem] font-semibold transition-colors disabled:opacity-50",
+        "inline-flex h-12 items-center justify-center gap-2 rounded-full border px-3 text-[0.875rem] font-semibold transition-colors disabled:opacity-50 max-sm:h-14 max-sm:flex-col max-sm:gap-0.5 max-sm:rounded-2xl max-sm:text-[0.8125rem]",
         active ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink/40",
       )}
     >
       {icon}
-      <span className="truncate">{label}</span>
+      <span>{label}</span>
     </button>
   );
 }
