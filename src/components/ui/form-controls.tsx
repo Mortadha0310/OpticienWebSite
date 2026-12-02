@@ -9,7 +9,7 @@ export function Input({ className, type, ...props }: React.ComponentProps<"input
       type={type}
       data-slot="input"
       className={cn(
-        "flex h-11 w-full min-w-0 border border-line bg-white px-3.5 text-[0.9375rem] text-ink transition-colors outline-none placeholder:text-stone/70 focus-visible:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger file:border-0 file:bg-transparent file:text-sm file:font-medium",
+        "flex h-11 w-full min-w-0 rounded-[10px] border border-line bg-white px-3.5 text-[0.9375rem] text-ink transition-colors outline-none placeholder:text-stone/70 focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger file:border-0 file:bg-transparent file:text-sm file:font-medium",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function Textarea({ className, ...props }: React.ComponentProps<"textarea
     <textarea
       data-slot="textarea"
       className={cn(
-        "flex min-h-28 w-full border border-line bg-white px-3.5 py-3 text-[0.9375rem] text-ink transition-colors outline-none placeholder:text-stone/70 focus-visible:border-ink disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger",
+        "flex min-h-28 w-full rounded-[10px] border border-line bg-white px-3.5 py-3 text-[0.9375rem] text-ink transition-colors outline-none placeholder:text-stone/70 focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger",
         className,
       )}
       {...props}
@@ -36,7 +36,7 @@ export function NativeSelect({ className, children, ...props }: React.ComponentP
       <select
         data-slot="select"
         className={cn(
-          "h-11 w-full appearance-none border border-line bg-white pe-10 ps-3.5 text-[0.9375rem] text-ink outline-none focus-visible:border-ink disabled:opacity-50 aria-invalid:border-danger",
+          "h-11 w-full appearance-none rounded-[10px] border border-line bg-white pe-10 ps-3.5 text-[0.9375rem] text-ink outline-none focus-visible:border-accent disabled:opacity-50 aria-invalid:border-danger",
           className,
         )}
         {...props}
@@ -69,7 +69,7 @@ export function Checkbox({ className, ...props }: React.ComponentProps<typeof Ch
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer grid size-[18px] shrink-0 place-items-center border border-ink/40 bg-white transition-colors data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-paper focus-visible:outline-1 focus-visible:outline-offset-2 disabled:opacity-50",
+        "peer grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-ink/30 bg-white transition-colors data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-white focus-visible:outline-1 focus-visible:outline-offset-2 disabled:opacity-50",
         className,
       )}
       {...props}
@@ -86,7 +86,7 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        "peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent bg-line transition-colors data-[state=checked]:bg-ink disabled:opacity-50",
+        "peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent bg-line transition-colors data-[state=checked]:bg-accent disabled:opacity-50",
         className,
       )}
       {...props}

@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 /* -----------------------------------------------------------------------------
-   "L'Atelier" — the optician's workbench.
+   "Le Miroir" — the boutique's fitting mirror.
    Colours are CSS variables so they can be overridden from the admin
    (site_settings.theme): background → --paper, surface → --sand, text → --ink,
    muted → --stone, accent → --accent, border → --line.
 ----------------------------------------------------------------------------- */
 :root {
-  /* Reading surfaces: cool workshop white and the steel tray it sits in. */
-  --paper: #f1f2ee;
-  --sand: #e2e6e1;
-  --ink: #121513;
-  --stone: #56615b;
-  --line: #cfd6d1;
+  /* "Le Miroir": the boutique's fitting mirror. */
+  --paper: #eef0f2; /* silvered ground */
+  --sand: #e2e6ea; /* deeper silver: photo wells, alternating bands */
+  --ink: #0f1216;
+  --stone: #58606b;
+  --line: #d5dae0;
   --white: #ffffff;
 
-  /* Brass: eyelets, pins and the primary action. */
-  --accent: #b98a3e;
-  --accent-ink: #7a5a22;
+  /* One accent: "bleu verre", the blue of an anti-reflective coating. */
+  --accent: #2b44e8;
+  --accent-ink: #1f33b8;
+  --tint: #e3e8ff;
 
-  /* Bench green cutting mat. */
-  --bench: #1f3b34;
-  --bench-deep: #172e28;
-  --bench-line: color-mix(in oklab, #e9efe9 6%, transparent);
-  --bench-line-strong: color-mix(in oklab, #e9efe9 13%, transparent);
-  --on-bench: #eef2ee;
-  --on-bench-muted: #a9bbb1;
+  /* Tain: the dark backing of the mirror (dark bands, footer). */
+  --tain: #0f1216;
+  --tain-raised: #1a1f26;
+  --tain-line: color-mix(in oklab, #ffffff 12%, transparent);
+  --on-tain: #f3f5f8;
+  --on-tain-muted: #a7afba;
 
-  --danger: #a3392c;
-  --success: #2f6b4f;
+  --danger: #c2362b;
+  --success: #1f7a4d;
 
-  --header-h: 72px;
+  --header-h: 68px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -42,12 +42,13 @@
   --color-stone: var(--stone);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-tint: var(--tint);
   --color-line: var(--line);
   --color-white: var(--white);
-  --color-bench: var(--bench);
-  --color-bench-deep: var(--bench-deep);
-  --color-on-bench: var(--on-bench);
-  --color-on-bench-muted: var(--on-bench-muted);
+  --color-tain: var(--tain);
+  --color-tain-raised: var(--tain-raised);
+  --color-on-tain: var(--on-tain);
+  --color-on-tain-muted: var(--on-tain-muted);
   --color-danger: var(--danger);
   --color-success: var(--success);
 
@@ -60,12 +61,11 @@
   --color-input: var(--line);
   --color-ring: var(--accent);
   --color-primary: var(--ink);
-  --color-primary-foreground: var(--paper);
+  --color-primary-foreground: var(--white);
   --color-destructive: var(--danger);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -73,6 +73,11 @@
 @layer base {
   * {
     border-color: var(--line);
+  }
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
   }
   html {
     -webkit-text-size-adjust: 100%;
@@ -84,11 +89,11 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-variation-settings: "wdth" 100;
+    font-feature-settings: "ss01";
     caret-color: var(--accent);
   }
   ::selection {
-    background: var(--accent);
+    background: var(--tint);
     color: var(--ink);
   }
   :focus-visible {
@@ -117,7 +122,7 @@
     padding-inline: var(--gutter);
   }
 
-  /* Type: Archivo narrowed for headlines, normal case, tight. ---------------- */
+  /* Type: Schibsted Grotesk, tight bold display, normal case. ------------- */
   .display-xl,
   .display-lg,
   .display-md,
@@ -127,37 +132,32 @@
     text-wrap: balance;
   }
   .display-xl {
-    font-weight: 640;
-    font-variation-settings: "wdth" 72;
-    font-size: clamp(3rem, 8.2vw, 6rem);
-    line-height: 0.9;
-    letter-spacing: -0.035em;
+    font-weight: 760;
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
   }
   .display-lg {
-    font-weight: 620;
-    font-variation-settings: "wdth" 76;
-    font-size: clamp(2.25rem, 5vw, 4.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+    font-weight: 740;
+    font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
   .display-md {
-    font-weight: 600;
-    font-variation-settings: "wdth" 82;
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
   .display-sm {
-    font-weight: 600;
-    font-variation-settings: "wdth" 88;
-    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-weight: 680;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
-  /* Small list headings (footer columns, filter groups). Never a kicker. */
   .eyebrow {
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: 0;
   }
   .label-xs {
@@ -165,14 +165,13 @@
     font-weight: 500;
     letter-spacing: 0;
   }
-  /* Real figures only: measurements, references, prices. */
+  /* Real figures: measurements, references, prices. Same face, tabular. */
   .figure {
-    font-family: var(--font-mono);
-    font-variation-settings: "wdth" 88;
-    font-size: 0.75rem;
-    font-weight: 450;
-    letter-spacing: 0;
     font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "ss01";
+    font-size: 0.8125rem;
+    font-weight: 560;
+    letter-spacing: 0.01em;
   }
   .prose-editorial {
     font-size: 1.0625rem;
@@ -185,11 +184,10 @@
   }
   .prose-editorial h2 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 82;
-    font-weight: 600;
-    font-size: 1.6rem;
+    font-weight: 700;
+    font-size: 1.55rem;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     color: var(--ink);
     margin: 2.2em 0 0.5em;
   }
@@ -225,38 +223,30 @@
     background-position: 0% 100%;
   }
 
-  /* The bench: flat bench green. Large bench surfaces add <BenchMat />, the
-     drawn cutting mat (grid, numbered edge rules, angle guides). ---------- */
-  .bench {
-    background-color: var(--bench);
-    color: var(--on-bench);
+  /* Tain: the mirror's dark backing, for dark bands and the footer. */
+  .tain {
+    background-color: var(--tain);
+    color: var(--on-tain);
   }
-  .bench ::selection {
+  .tain ::selection {
     background: var(--accent);
-    color: var(--ink);
+    color: var(--white);
   }
 
-  /* Millimetre ruler: ticks every 4 px, long tick every 40 px. ------------- */
-  .ruler {
-    height: 10px;
-    background-image:
-      linear-gradient(90deg, currentColor 1px, transparent 1px),
-      linear-gradient(90deg, currentColor 1px, transparent 1px);
-    background-size: 40px 10px, 8px 4px;
-    background-repeat: repeat-x;
-    background-position: 0 0, 0 0;
-    opacity: 0.45;
+  /* The mirror: silvered glass with a soft top light, used as a container. */
+  .mirror-glass {
+    background:
+      radial-gradient(120% 70% at 30% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+      linear-gradient(180deg, #f6f7f9 0%, #e3e7ec 100%);
   }
-
-  /* Brass eyelet: a flat ring seated in a punched hole. The hole shows what
-     is behind the tag (--hole), as a real one would. */
-  .eyelet {
-    width: 12px;
-    height: 12px;
-    border-radius: 9999px;
-    background: var(--hole, var(--sand));
-    border: 3px solid var(--accent);
-    flex-shrink: 0;
+  /* One reflection sweep across the glass when it appears. */
+  .mirror-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 48%, transparent 60%);
+    transform: translateX(-120%);
+    animation: mirror-sweep 1.8s var(--ease-out-expo) 0.4s 1 forwards;
   }
 
   .scrollbar-none {
@@ -267,15 +257,11 @@
   }
 }
 
-/* Header: always on the bench. On the home page it melts into the hero. */
+/* Header: frosted silver over the page. */
 .site-header {
-  --hdr-fg: var(--on-bench);
-  --hdr-bg: color-mix(in oklab, var(--bench-deep) 96%, transparent);
-  --hdr-border: var(--bench-line);
-  --logo-filter: brightness(0) invert(1);
-}
-body:has([data-hero]) .site-header[data-top="true"]:not([data-open="true"]) {
-  --hdr-bg: transparent;
+  --hdr-fg: var(--ink);
+  --hdr-bg: color-mix(in oklab, var(--paper) 86%, transparent);
+  --hdr-border: var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -291,6 +277,7 @@ body:has([data-hero]) .site-header[data-top="true"]:not([data-open="true"]) {
 
 /* Keyframes used by dialogs, sheets and toasts ---------------------------- */
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mirror-sweep { to { transform: translateX(120%); } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes dialog-in {
   from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)) scale(0.985); }

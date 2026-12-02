@@ -34,12 +34,12 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
     // Only colours that differ from the design's palette are stored, so the
     // defaults keep following the design system.
     const DESIGN_DEFAULTS: Record<string, string> = {
-      background: "#F1F2EE",
-      surface: "#E2E6E1",
-      text: "#121513",
-      muted: "#56615B",
-      accent: "#B98A3E",
-      border: "#CFD6D1",
+      background: "#EEF0F2",
+      surface: "#E2E6EA",
+      text: "#0F1216",
+      muted: "#58606B",
+      accent: "#2B44E8",
+      border: "#D5DAE0",
     };
     const theme = Object.fromEntries(
       Object.entries(data.theme).filter(([k, v]) => !!v && String(v).toUpperCase() !== DESIGN_DEFAULTS[k]),

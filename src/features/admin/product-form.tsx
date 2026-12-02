@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ImageField } from "@/components/admin/image-field";
 import { Checkbox, Field, Input, NativeSelect, Textarea } from "@/components/ui/form-controls";
 import { AdminCard, ConfirmButton, Toggle } from "@/components/admin/ui";
 import { productSchema, type ProductFormInput, type ProductFormValues } from "@/lib/validation/admin";
@@ -64,6 +65,7 @@ export function ProductForm({
       lens_width: "",
       bridge_width: "",
       temple_length: "",
+      tryon_image_url: "",
       stock_status: "in_stock",
       is_published: false,
       is_featured: false,
@@ -198,6 +200,21 @@ export function ProductForm({
               <Input id="temple_length" inputMode="numeric" {...register("temple_length")} />
             </Field>
           </div>
+        </AdminCard>
+
+        <AdminCard
+          title="Essayage virtuel"
+          description="Optionnel : une photo de face de la monture seule, détourée sur fond transparent (PNG), branches repliées, verres centrés. Sans image, l’essayage dessine la monture d’après sa forme et sa couleur."
+        >
+          <Controller
+            control={control}
+            name="tryon_image_url"
+            render={({ field }) => (
+              <div className="max-w-md">
+                <ImageField value={field.value as string} onChange={(v) => field.onChange(v ?? "")} folder="products" aspect="aspect-[8/3]" contain label="Monture détourée (PNG transparent)" />
+              </div>
+            )}
+          />
         </AdminCard>
 
         <AdminCard

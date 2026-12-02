@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import { MotionProvider } from "@/components/site/motion";
 import { getSiteSettings } from "@/lib/data/site";
@@ -8,17 +8,9 @@ import { getSiteUrl } from "@/lib/utils";
 import type { ThemeColors } from "@/types/models";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const martian = Martian_Mono({
-  variable: "--font-martian",
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
   display: "swap",
 });
 
@@ -47,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1F3B34",
+  themeColor: "#EEF0F2",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,7 +55,11 @@ const THEME_VARS: Record<keyof ThemeColors, string> = {
 };
 
 /** Values of the first (cream) palette: stored by older admin saves, never re-applied. */
-const LEGACY_DEFAULTS = new Set(["#F8F7F4", "#EFECE6", "#171717", "#77736D", "#A78C69", "#E7E3DC"]);
+// Values of earlier palettes (cream, then workshop green) stored by older admin saves.
+const LEGACY_DEFAULTS = new Set([
+  "#F8F7F4", "#EFECE6", "#171717", "#77736D", "#A78C69", "#E7E3DC",
+  "#F1F2EE", "#E2E6E1", "#121513", "#56615B", "#B98A3E", "#CFD6D1",
+]);
 
 /** Injects the colour palette configured in the admin (validated hex values only). */
 async function ThemeStyle() {
@@ -80,7 +76,7 @@ async function ThemeStyle() {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const locale = getLocaleConfig(defaultLocale);
   return (
-    <html lang={locale.code} dir={locale.dir} className={`${archivo.variable} ${martian.variable} antialiased`}>
+    <html lang={locale.code} dir={locale.dir} className={`${schibsted.variable} antialiased`}>
       <head>
         <ThemeStyle />
       </head>

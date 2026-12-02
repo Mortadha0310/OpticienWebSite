@@ -26,19 +26,19 @@ export default async function BrandsPage() {
       />
       <section className="container-x py-14 md:py-20">
         {brands.length === 0 ? (
-          <p className="border border-line px-8 py-16 text-center text-stone">Les marques seront bientôt présentées.</p>
+          <p className="rounded-3xl bg-white px-8 py-16 text-center text-stone">Les marques seront bientôt présentées.</p>
         ) : (
-          <ul className="grid border-s border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {brands.map((brand, i) => (
-              <Reveal as="li" key={brand.id} delay={(i % 3) * 0.06} y={16} className="border-b border-e border-line">
-                  <Link href={`/marques/${brand.slug}`} className="group flex h-full min-h-64 flex-col justify-between bg-paper p-7 transition-colors duration-300 hover:bg-white md:p-8">
+              <Reveal as="li" key={brand.id} delay={(i % 3) * 0.06} y={16}>
+                  <Link href={`/marques/${brand.slug}`} className="group flex h-full min-h-64 flex-col justify-between rounded-3xl bg-white p-7 transition-shadow duration-500 hover:shadow-[0_24px_44px_-30px_rgb(15_18_22/0.4)] md:p-8">
                     <div className="flex items-start justify-between gap-4">
                       {brand.logo_url ? (
                         <span className="relative block h-14 w-40">
                           <SmartImage src={brand.logo_url} alt={brand.name} fill sizes="160px" className="object-contain object-left" />
                         </span>
                       ) : (
-                        <span aria-hidden className="eyelet" />
+                        <span aria-hidden />
                       )}
                       <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.75} />
                     </div>

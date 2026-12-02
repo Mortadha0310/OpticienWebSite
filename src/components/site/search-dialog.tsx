@@ -112,7 +112,7 @@ export function SearchDialog({
                       className="display-md w-full bg-transparent outline-none placeholder:text-stone/50"
                     />
                     {loading ? <Loader2 className="size-5 shrink-0 animate-spin text-stone" /> : null}
-                    <button type="submit" className="grid size-11 shrink-0 place-items-center bg-accent text-ink" aria-label="Lancer la recherche">
+                    <button type="submit" className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white" aria-label="Lancer la recherche">
                       <ArrowRight className="size-4" />
                     </button>
                   </form>
@@ -129,7 +129,7 @@ export function SearchDialog({
                               transition={{ delay: i * 0.04, duration: 0.6, ease: EASE }}
                             >
                               <Link href={`/produit/${hit.slug}`} onClick={() => onOpenChange(false)} className="group block">
-                                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-sand">
                                   <SmartImage
                                     src={hit.image}
                                     alt={hit.name}
@@ -148,7 +148,7 @@ export function SearchDialog({
                         <button
                           type="button"
                           onClick={submit}
-                          className="mt-8 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.3em]"
+                          className="mt-8 text-[0.9375rem] font-semibold text-accent-ink hover:underline"
                         >
                           Voir les {total} résultats
                         </button>
@@ -162,7 +162,7 @@ export function SearchDialog({
                             key={s.href}
                             href={s.href}
                             onClick={() => onOpenChange(false)}
-                            className="border border-line bg-white px-4 py-2 text-sm transition-colors hover:border-ink"
+                            className="rounded-full border border-line bg-white px-4 py-2 text-sm transition-colors hover:border-ink/40"
                           >
                             {s.label}
                           </Link>

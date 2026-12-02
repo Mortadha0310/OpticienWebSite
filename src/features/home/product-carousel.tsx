@@ -70,7 +70,7 @@ export function ProductCarousel({ products, ctx, label }: { products: ProductCar
       </div>
       <div className="mt-10 flex items-center gap-8">
         <div className="relative h-px flex-1 overflow-hidden bg-line" aria-hidden>
-          <motion.span className="absolute inset-y-0 start-0 block bg-ink" style={{ width: `${thumb * 100}%`, x: barX }} />
+          <motion.span className="absolute inset-y-0 start-0 block rounded-full bg-accent" style={{ width: `${thumb * 100}%`, x: barX }} />
         </div>
         <div className="flex gap-2">
           <CarouselButton onClick={() => scrollBy(-1)} disabled={!canPrev} label="Précédent">
@@ -103,7 +103,7 @@ function CarouselButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "grid size-12 place-items-center border border-ink/80 transition-colors duration-500 hover:bg-ink hover:text-paper",
+        "grid size-12 place-items-center rounded-full border border-ink/80 transition-colors duration-500 hover:bg-ink hover:text-white",
         "disabled:cursor-default disabled:border-line disabled:text-stone/50 disabled:hover:bg-transparent",
       )}
     >

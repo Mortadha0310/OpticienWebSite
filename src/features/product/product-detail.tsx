@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, Minus, Phone, Plus } from "lucide-react";
+import { Mail, Minus, Phone, Plus, ScanFace } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { WhatsAppIcon } from "@/components/icons/social";
@@ -16,7 +16,6 @@ import { t } from "@/i18n";
 import type { ProductDetail as Product } from "@/types/models";
 import { ProductGallery } from "./gallery";
 import { FrameDiagram } from "./frame-diagram";
-import { WorkshopTag } from "@/components/site/workshop-tag";
 
 export function ProductDetail({
   product,
@@ -82,14 +81,14 @@ export function ProductDetail({
                   {product.brand.name}
                 </Link>
               ) : null}
-              <span className="figure">
-                {t.common.reference} {product.reference}
+              <span>
+                {t.common.reference} <span className="figure">{product.reference}</span>
               </span>
             </p>
 
-            {/* The workshop tag: price, availability and the frame code. */}
-            <WorkshopTag hole="var(--paper)" className="mt-5 md:mt-8">
-              <div className="py-4 pe-5">
+            {/* The spec panel: price, availability and the frame code. */}
+            <div className="mt-5 rounded-2xl bg-white md:mt-8">
+              <div className="px-5 py-4">
               <div className="flex items-end justify-between gap-6">
                 <PriceTag
                   product={variant?.price_override != null ? { ...product, discount_price: null, price: variant.price_override } : product}
@@ -105,7 +104,7 @@ export function ProductDetail({
                 </div>
               ) : null}
               </div>
-            </WorkshopTag>
+            </div>
 
             {product.variants.length > 0 ? (
               <div className="mt-8 max-md:order-1">
@@ -138,6 +137,11 @@ export function ProductDetail({
             ) : null}
 
             <div className="mt-5 grid gap-3 md:mt-10">
+              <Button asChild variant="accent" size="lg" className="w-full">
+                <Link href={`/essayage?produit=${product.slug}`}>
+                  <ScanFace /> Essayer sur mon visage
+                </Link>
+              </Button>
               {wa ? (
                 <Button asChild size="lg" className="w-full">
                   <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { productId: product.id })}>
@@ -205,7 +209,14 @@ export function ProductDetail({
       </div>
 
       {/* Mobile: the action stays at hand while the visitor scrolls the photos. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-14px_rgb(0_0_0/0.35)] md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-14px_rgb(0_0_0/0.35)] md:hidden">
+        <Link
+          href={`/essayage?produit=${product.slug}`}
+          aria-label="Essayer sur mon visage"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white"
+        >
+          <ScanFace className="size-5" strokeWidth={1.75} />
+        </Link>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">
             {product.name}
@@ -223,7 +234,7 @@ export function ProductDetail({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { productId: product.id })}
-            className="inline-flex h-11 shrink-0 items-center gap-2 bg-ink px-4 text-[0.9375rem] font-semibold text-paper"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-[0.9375rem] font-semibold text-white"
           >
             <WhatsAppIcon className="size-4" /> Demander
           </a>
@@ -231,7 +242,7 @@ export function ProductDetail({
           <button
             type="button"
             onClick={() => setFormOpen(true)}
-            className="inline-flex h-11 shrink-0 items-center gap-2 bg-ink px-4 text-[0.9375rem] font-semibold text-paper"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-[0.9375rem] font-semibold text-white"
           >
             <Mail className="size-4" /> Demander
           </button>

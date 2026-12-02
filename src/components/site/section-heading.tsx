@@ -16,7 +16,7 @@ export function SectionHeading({
   intro?: string | null;
   link?: { href: string; label: string };
   className?: string;
-  tone?: "paper" | "bench";
+  tone?: "paper" | "tain";
   as?: "h1" | "h2";
 }) {
   return (
@@ -24,7 +24,7 @@ export function SectionHeading({
       <div className="max-w-3xl">
         <Tag className="display-lg">{title.replace(/\n/g, " ")}</Tag>
         {intro ? (
-          <p className={cn("mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed", tone === "bench" ? "text-on-bench-muted" : "text-stone")}>{intro}</p>
+          <p className={cn("mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed", tone === "tain" ? "text-on-tain-muted" : "text-stone")}>{intro}</p>
         ) : null}
       </div>
       {link ? (
@@ -32,7 +32,7 @@ export function SectionHeading({
           href={link.href}
           className={cn(
             "group inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors",
-            tone === "bench" ? "hover:decoration-on-bench" : "hover:decoration-ink",
+            tone === "tain" ? "hover:decoration-on-tain" : "hover:decoration-ink",
           )}
         >
           {link.label}

@@ -27,7 +27,7 @@ export default async function CollectionsPage() {
       />
       <section className="container-x py-20 md:py-28">
         {collections.length === 0 ? (
-          <p className="border border-line px-8 py-16 text-center text-stone">Les collections seront bientôt disponibles.</p>
+          <p className="rounded-3xl bg-white px-8 py-16 text-center text-stone">Les collections seront bientôt disponibles.</p>
         ) : (
           <ul className="space-y-20 md:space-y-28">
             {collections.map((c, i) => {
@@ -35,7 +35,7 @@ export default async function CollectionsPage() {
               return (
                 <li key={c.id}>
                   <Link href={`/collections/${c.slug}`} className="group grid items-end gap-8 md:grid-cols-12 md:gap-10">
-                    <ImageReveal className={cn("aspect-[4/3] bg-sand md:col-span-7", reverse && "md:order-2 md:col-start-6")}>
+                    <ImageReveal className={cn("aspect-[4/3] overflow-hidden rounded-[28px] bg-sand md:col-span-7", reverse && "md:order-2 md:col-start-6")}>
                       <SmartImage
                         src={c.image_url}
                         alt={c.name}

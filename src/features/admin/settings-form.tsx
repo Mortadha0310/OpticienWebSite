@@ -15,7 +15,7 @@ import { locales } from "@/i18n/config";
 import type { SiteSettings } from "@/types/models";
 import { saveSettings } from "./actions/site";
 
-const DEFAULT_THEME = { background: "#F1F2EE", surface: "#E2E6E1", text: "#121513", muted: "#56615B", accent: "#B98A3E", border: "#CFD6D1" };
+const DEFAULT_THEME = { background: "#EEF0F2", surface: "#E2E6EA", text: "#0F1216", muted: "#58606B", accent: "#2B44E8", border: "#D5DAE0" };
 const THEME_LABELS: Record<keyof typeof DEFAULT_THEME, string> = {
   background: "Fond principal",
   surface: "Fond secondaire",

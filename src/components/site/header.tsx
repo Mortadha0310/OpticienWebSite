@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, Search } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, ScanFace, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 import { Logo } from "./logo";
@@ -72,16 +72,16 @@ export function Header({ data }: { data: HeaderData }) {
         onMouseLeave={scheduleClose}
       >
         <div
-          className="relative text-[var(--hdr-fg)] backdrop-blur-md transition-[background-color,color] duration-500"
+          className="relative border-b border-[var(--hdr-border)] text-[var(--hdr-fg)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,color] duration-500"
           style={{ backgroundColor: "var(--hdr-bg)" }}
         >
           {data.demoNotice ? (
-            <p className="flex h-7 items-center justify-center bg-accent px-4 text-center text-[0.75rem] font-semibold leading-none text-ink">
+            <p className="flex h-7 items-center justify-center bg-tint px-4 text-center text-[0.75rem] font-semibold leading-none text-accent-ink">
               <span className="sm:hidden">Catalogue de démonstration (contenus fictifs)</span>
               <span className="hidden sm:inline">Catalogue de démonstration : produits, marques et photos fictifs, à remplacer.</span>
             </p>
           ) : null}
-          <div className="container-x flex h-[72px] items-center gap-6">
+          <div className="container-x flex h-[68px] items-center gap-6">
             <button
               type="button"
               className="-ms-2 grid size-10 place-items-center lg:hidden"
@@ -101,7 +101,7 @@ export function Header({ data }: { data: HeaderData }) {
             <nav aria-label="Navigation principale" className="ms-auto hidden h-full lg:block">
               <ul className="flex h-full items-center gap-6 xl:gap-8">
                 {data.items
-                  .filter((item) => item.href !== data.contactHref)
+                  .filter((item) => item.href !== "/essayage")
                   .map((item) => (
                   <DesktopItem
                     key={item.label}
@@ -118,7 +118,7 @@ export function Header({ data }: { data: HeaderData }) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="grid size-10 place-items-center text-on-bench-muted transition-colors hover:text-on-bench"
+                className="grid size-10 place-items-center rounded-full text-ink/70 transition-colors hover:bg-white hover:text-ink"
                 aria-label={t.nav.search}
               >
                 <Search className="size-[18px]" strokeWidth={1.75} />
@@ -128,22 +128,21 @@ export function Header({ data }: { data: HeaderData }) {
                   href={data.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden size-10 place-items-center text-on-bench-muted transition-colors hover:text-on-bench sm:grid"
+                  className="hidden size-10 place-items-center rounded-full text-ink/70 transition-colors hover:bg-white hover:text-ink sm:grid"
                   aria-label="WhatsApp"
                 >
                   <WhatsAppIcon className="size-[19px]" />
                 </a>
               ) : null}
               <Link
-                href={data.contactHref}
-                className="ms-2 hidden h-10 items-center gap-2 bg-accent px-4 text-[0.875rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c] md:inline-flex"
+                href="/essayage"
+                className="ms-2 hidden h-10 items-center gap-2 rounded-full bg-accent px-4 text-[0.875rem] font-semibold text-white shadow-[0_8px_18px_-10px_rgb(43_68_232/0.9)] transition-colors hover:bg-accent-ink md:inline-flex"
               >
-                Réserver un essai
-                <ArrowUpRight className="size-4" strokeWidth={2} />
+                <ScanFace className="size-4" strokeWidth={2} />
+                Essayer sur mon visage
               </Link>
             </div>
           </div>
-          <div aria-hidden className="ruler absolute inset-x-0 bottom-0 text-on-bench-muted" />
         </div>
 
         <AnimatePresence>
@@ -154,7 +153,7 @@ export function Header({ data }: { data: HeaderData }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="absolute inset-x-0 top-full hidden border-b border-line bg-paper text-ink shadow-[0_24px_48px_-32px_rgb(0_0_0/0.35)] lg:block"
+              className="absolute inset-x-0 top-full hidden border-b border-line bg-white text-ink shadow-[0_24px_48px_-32px_rgb(15_18_22/0.35)] lg:block"
               onMouseEnter={() => open(active.label)}
             >
               <MegaPanel item={active} onNavigate={() => setOpenMenu(null)} />
@@ -221,7 +220,7 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
         <Link
           href={item.href}
           onClick={onNavigate}
-          className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold underline decoration-accent decoration-2 underline-offset-[0.3em] hover:decoration-ink"
+          className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-accent-ink hover:underline"
         >
           {t.common.seeAll}
           <ArrowUpRight className="size-4" strokeWidth={2} />
@@ -245,7 +244,7 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
       </div>
       {item.feature ? (
         <Link href={item.feature.href} onClick={onNavigate} className="group col-span-4 block">
-          <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-sand">
             <SmartImage
               src={item.feature.image}
               alt={item.feature.title}

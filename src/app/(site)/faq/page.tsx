@@ -89,7 +89,7 @@ export default function FaqPage() {
           ))}
         </div>
         <aside className="md:col-span-3 md:col-start-10">
-          <div className="border border-line bg-white p-8 md:sticky md:top-[calc(var(--header-h)+2rem)]">
+          <div className="rounded-3xl bg-white p-8 md:sticky md:top-[calc(var(--header-h)+2rem)]">
             <p className="display-sm">Une autre question ?</p>
             <p className="mt-3 text-sm leading-relaxed text-stone">Notre équipe vous répond avec plaisir.</p>
             <Button asChild className="mt-6 w-full">

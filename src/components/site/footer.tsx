@@ -27,27 +27,29 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
   ];
 
   return (
-    <footer className="bench mt-auto">
-      <div aria-hidden className="ruler text-on-bench-muted" />
+    <footer className="tain mt-auto">
       <div className="container-x pt-16 md:pt-24">
-        <div className="grid gap-10 border-b border-[var(--bench-line)] pb-14 md:grid-cols-12 md:items-end">
+        <div className="grid gap-10 border-b border-[var(--tain-line)] pb-14 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="display-lg max-w-[16ch]">Passez à l’atelier essayer vos prochaines lunettes.</p>
+            <p className="display-lg max-w-[16ch]">Essayez en ligne, puis venez les ajuster en boutique.</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
             <Link
-              href="/contact"
-              className="inline-flex h-12 items-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c]"
+              href="/essayage"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#3d55f0]"
             >
-              Réserver un essai
+              Essayer sur mon visage
               <ArrowUpRight className="size-4" strokeWidth={2} />
+            </Link>
+            <Link href="/contact" className="inline-flex h-12 items-center rounded-full border border-on-tain/25 px-6 text-[0.9375rem] font-semibold transition-colors hover:border-on-tain">
+              Réserver en boutique
             </Link>
             {wa ? (
               <a
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-on-bench-muted transition-colors hover:text-on-bench"
+                className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-on-tain-muted transition-colors hover:text-on-tain"
               >
                 <WhatsAppIcon className="size-4" /> {t.common.whatsapp}
               </a>
@@ -57,16 +59,16 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12">
           <div className="col-span-2 md:col-span-3">
-            <Logo name={settings.store_name} logoUrl={settings.logo_url} className="[filter:brightness(0)_invert(1)]" />
-            {settings.tagline ? <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-bench-muted">{settings.tagline}</p> : null}
+            <Logo name={settings.store_name} logoUrl={settings.logo_url} className="text-on-tain" />
+            {settings.tagline ? <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-tain-muted">{settings.tagline}</p> : null}
           </div>
 
           <div className="md:col-span-2">
-            <p className="label-xs text-on-bench-muted">{t.footer.navigation}</p>
+            <p className="label-xs text-on-tain-muted">{t.footer.navigation}</p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-on-bench/85 transition-colors hover:text-on-bench">
+                  <Link href={l.href} className="text-on-tain/85 transition-colors hover:text-on-tain">
                     {l.label}
                   </Link>
                 </li>
@@ -75,8 +77,8 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           </div>
 
           <div className="md:col-span-2">
-            <p className="label-xs text-on-bench-muted">{t.footer.visit}</p>
-            <div className="mt-5 space-y-3 text-sm text-on-bench/85">
+            <p className="label-xs text-on-tain-muted">{t.footer.visit}</p>
+            <div className="mt-5 space-y-3 text-sm text-on-tain/85">
               {addressLines.length ? (
                 <address className="not-italic leading-relaxed">
                   {addressLines.map((l) => (
@@ -92,12 +94,12 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
                 </a>
               ) : null}
               {tel ? (
-                <a href={tel} className="block hover:text-on-bench">
+                <a href={tel} className="block hover:text-on-tain">
                   {settings.phone}
                 </a>
               ) : null}
               {settings.email ? (
-                <a href={`mailto:${settings.email}`} className="block break-all hover:text-on-bench">
+                <a href={`mailto:${settings.email}`} className="block break-all hover:text-on-tain">
                   {settings.email}
                 </a>
               ) : null}
@@ -105,18 +107,18 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           </div>
 
           <div className="col-span-2 md:col-span-3">
-            <p className="label-xs text-on-bench-muted">{t.footer.hours}</p>
+            <p className="label-xs text-on-tain-muted">{t.footer.hours}</p>
             {hours.length ? (
               <dl className="mt-5 space-y-1.5 text-sm">
                 {hours.map((h) => (
                   <div key={h.day} className="flex justify-between gap-4">
-                    <dt className="text-on-bench-muted">{h.day}</dt>
-                    <dd className="text-end text-on-bench">{h.hours}</dd>
+                    <dt className="text-on-tain-muted">{h.day}</dt>
+                    <dd className="text-end text-on-tain">{h.hours}</dd>
                   </div>
                 ))}
               </dl>
             ) : (
-              <p className="mt-5 text-sm text-on-bench-muted">
+              <p className="mt-5 text-sm text-on-tain-muted">
                 <Link href="/contact" className="link-underline">
                   Nous contacter
                 </Link>
@@ -125,7 +127,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           </div>
 
           <div className="md:col-span-2">
-            <p className="label-xs text-on-bench-muted">{t.footer.follow}</p>
+            <p className="label-xs text-on-tain-muted">{t.footer.follow}</p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {socials.map((key) => {
                 const Icon = socialIcons[key];
@@ -135,7 +137,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
                       href={settings.socials[key]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 text-on-bench/85 hover:text-on-bench"
+                      className="inline-flex items-center gap-2.5 text-on-tain/85 hover:text-on-tain"
                     >
                       <Icon className="size-4" /> {socialLabels[key]}
                     </a>
@@ -144,7 +146,7 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
               })}
               {wa ? (
                 <li>
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-on-bench/85 hover:text-on-bench">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-on-tain/85 hover:text-on-tain">
                     <WhatsAppIcon className="size-4" /> WhatsApp
                   </a>
                 </li>
@@ -153,23 +155,23 @@ export function Footer({ settings, categories }: { settings: SiteSettings; categ
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-[var(--bench-line)] py-8 text-xs text-on-bench-muted md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-[var(--tain-line)] py-8 text-xs text-on-tain-muted md:flex-row md:items-center md:justify-between">
           <p>
             © <FooterYear /> {settings.store_name}. {t.footer.rights}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="/faq" className="hover:text-on-bench">
+              <Link href="/faq" className="hover:text-on-tain">
                 {t.footer.faq}
               </Link>
             </li>
             <li>
-              <Link href="/confidentialite" className="hover:text-on-bench">
+              <Link href="/confidentialite" className="hover:text-on-tain">
                 {t.footer.privacy}
               </Link>
             </li>
             <li>
-              <Link href="/conditions" className="hover:text-on-bench">
+              <Link href="/conditions" className="hover:text-on-tain">
                 {t.footer.terms}
               </Link>
             </li>

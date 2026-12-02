@@ -3,7 +3,9 @@ import { Hero } from "@/features/home/hero";
 import { FeaturedCollections } from "@/features/home/featured-collections";
 import { Bestsellers, BrandsShowcase, Editorial, PromoBanner, Services, SocialGallery } from "@/features/home/sections";
 import { getBrands, getCollections, getHomepageSections, getSiteSettings } from "@/lib/data/site";
-import { getHighlightedProducts, getProductCounts } from "@/lib/data/products";
+import { getProductCounts } from "@/lib/data/products";
+import { getTryOnCatalog } from "@/lib/data/tryon";
+import type { TryOnFrame } from "@/features/tryon/frame-spec";
 import { parseHomepageContent, type HomepageSection } from "@/lib/validation/homepage";
 import { getSiteUrl, whatsappHref } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
@@ -17,14 +19,31 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Four frames of different shapes for the hero mirror, optical first. */
+function heroFrames(catalog: TryOnFrame[]) {
+  const picked: TryOnFrame[] = [];
+  const shapes = new Set<string>();
+  for (const f of [...catalog.filter((f) => !f.spec.sun), ...catalog.filter((f) => f.spec.sun)]) {
+    if (picked.length === 4) break;
+    if (shapes.has(f.spec.shape)) continue;
+    shapes.add(f.spec.shape);
+    picked.push(f);
+  }
+  if (picked.length > 2 && !picked.some((f) => f.spec.sun)) {
+    const sun = catalog.find((f) => f.spec.sun);
+    if (sun) picked[picked.length - 1] = sun;
+  }
+  return picked;
+}
+
 export default async function HomePage() {
-  const [sections, settings, collections, brands, counts, featured] = await Promise.all([
+  const [sections, settings, collections, brands, counts, catalog] = await Promise.all([
     getHomepageSections(),
     getSiteSettings(),
     getCollections(),
     getBrands(),
     getProductCounts(),
-    getHighlightedProducts("featured", [], 1),
+    getTryOnCatalog(),
   ]);
 
   // The hero is always rendered (with defaults) so the page never starts empty.
@@ -38,7 +57,7 @@ export default async function HomePage() {
       <Hero
         content={hero}
         storeName={settings.store_name}
-        frame={featured[0] ?? null}
+        frames={heroFrames(catalog)}
         currency={settings.currency}
         whatsappHref={whatsappHref(settings.whatsapp, `Bonjour ${settings.store_name}, `)}
         demo={settings.demo_notice}

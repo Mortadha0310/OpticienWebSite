@@ -35,6 +35,7 @@ export default async function EditProductPage(props: PageProps<"/admin/produits/
     lens_width: str("lens_width"),
     bridge_width: str("bridge_width"),
     temple_length: str("temple_length"),
+    tryon_image_url: str("tryon_image_url"),
     stock_status: (str("stock_status") || "in_stock") as ProductFormInitial["stock_status"],
     is_published: p.is_published === true,
     is_featured: p.is_featured === true,

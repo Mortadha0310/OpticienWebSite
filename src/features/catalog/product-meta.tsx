@@ -27,7 +27,7 @@ export function ProductBadges({ product, className }: { product: ProductCardType
   return (
     <div className={cn("flex flex-wrap gap-1.5", className)}>
       {badges.map((b) => (
-        <span key={b} className="bg-ink px-2 py-1 text-[0.75rem] font-semibold leading-none text-paper">
+        <span key={b} className="rounded-full bg-ink px-2.5 py-1 text-[0.75rem] font-semibold leading-none text-white">
           {b}
         </span>
       ))}
@@ -37,7 +37,7 @@ export function ProductBadges({ product, className }: { product: ProductCardType
 
 export function PriceTag({ product, currency, className }: { product: ProductCardType; currency: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-baseline gap-2 font-mono font-medium tabular-nums [font-variation-settings:'wdth'_88]", className)}>
+    <span className={cn("inline-flex items-baseline gap-2 figure font-semibold", className)}>
       {product.discount_price != null ? (
         <>
           <span>{formatPrice(product.discount_price, currency)}</span>

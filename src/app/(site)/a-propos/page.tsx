@@ -48,15 +48,14 @@ export default async function AboutPage() {
       </section>
 
       {values.length || services.length ? (
-        <section className="border-t border-line bg-sand py-20 md:py-28">
+        <section className="tain py-20 md:py-28">
           <div className="container-x">
             <h2 className="display-lg">Ce que nous faisons pour vous</h2>
-            <ul className="mt-12 grid gap-px bg-line md:grid-cols-2">
+            <ul className="mt-12 grid gap-3 md:grid-cols-2">
               {(values.length ? values : services).map((item, i) => (
-                <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className="bg-paper p-8 md:p-10">
-                  <span aria-hidden className="eyelet" />
-                  <h3 className="display-sm mt-6">{item.title}</h3>
-                  <p className="mt-4 leading-relaxed text-stone">{item.body}</p>
+                <Reveal as="li" key={item.title} delay={(i % 2) * 0.06} className="rounded-3xl bg-tain-raised p-8 md:p-10">
+                  <h3 className="display-sm">{item.title}</h3>
+                  <p className="mt-4 leading-relaxed text-on-tain-muted">{item.body}</p>
                 </Reveal>
               ))}
             </ul>
@@ -67,6 +66,9 @@ export default async function AboutPage() {
       <section className="container-x flex flex-col items-start gap-8 py-24 md:flex-row md:items-end md:justify-between md:py-32">
         <h2 className="display-lg max-w-[14ch]">Venez essayer en boutique</h2>
         <div className="flex flex-wrap gap-3">
+          <Button asChild variant="accent" size="lg">
+            <Link href="/essayage">Essayer en ligne</Link>
+          </Button>
           <Button asChild size="lg">
             <Link href="/contact">{t.common.contactUs}</Link>
           </Button>

@@ -37,7 +37,7 @@ export function ProductGallery({
 
   if (!count) {
     return (
-      <div className="relative aspect-[4/5] bg-sand">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
         <ImagePlaceholder label={name} />
       </div>
     );
@@ -73,7 +73,7 @@ export function ProductGallery({
         {count > 1 ? (
           <div className="mt-4 flex justify-center gap-2" aria-hidden>
             {images.map((img, i) => (
-              <span key={img.id} className={cn("h-px w-6 transition-colors duration-500", i === index ? "bg-ink" : "bg-line")} />
+              <span key={img.id} className={cn("h-1 w-6 rounded-full transition-colors duration-500", i === index ? "bg-accent" : "bg-line")} />
             ))}
           </div>
         ) : null}
@@ -90,8 +90,8 @@ export function ProductGallery({
                 aria-label={`Afficher l’image ${i + 1}`}
                 aria-current={i === index}
                 className={cn(
-                  "relative block aspect-[4/5] w-full overflow-hidden bg-sand transition-opacity duration-500",
-                  i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-ink" : "opacity-55 hover:opacity-100",
+                  "relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand transition-opacity duration-500",
+                  i === index ? "opacity-100 outline outline-2 outline-offset-2 outline-accent" : "opacity-55 hover:opacity-100",
                 )}
               >
                 <SmartImage src={img.url} alt="" fill sizes="88px" className="object-cover" />
@@ -128,7 +128,7 @@ function ZoomStage({
   const [origin, setOrigin] = React.useState("50% 50%");
 
   return (
-    <div className="group relative aspect-[4/5] overflow-hidden bg-sand">
+    <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={image.id}

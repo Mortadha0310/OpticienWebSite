@@ -17,7 +17,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number; once?: boolean; as?: "div" | "li" };
 
 /**
- * "Set down on the bench": content settles a few pixels into place as it
+ * "Set in place": content settles a few pixels into place as it
  * scrolls into view. It is visible from the first paint — motion never hides
  * content (crawlers, slow connections and captures all see it).
  */

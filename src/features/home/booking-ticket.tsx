@@ -45,8 +45,8 @@ export function BookingTicket({ className }: { className?: string }) {
 
   if (state === "sent") {
     return (
-      <div role="status" className={cn("flex items-start gap-4 bg-paper p-5 text-ink", className)}>
-        <span className="grid size-9 shrink-0 place-items-center bg-success text-white">
+      <div role="status" className={cn("flex items-start gap-4 rounded-3xl bg-white p-5 text-ink", className)}>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-success text-white">
           <Check className="size-5" strokeWidth={2.25} />
         </span>
         <p className="text-[0.9375rem] leading-snug">
@@ -57,14 +57,14 @@ export function BookingTicket({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Réserver un essai en boutique" className={cn("relative bg-paper p-1.5 text-ink", className)}>
-      <div className="grid gap-1.5 sm:grid-cols-[1fr_1fr_auto]">
+    <form onSubmit={onSubmit} noValidate aria-label="Réserver un essai en boutique" className={cn("relative rounded-[28px] bg-white p-1.5 text-ink", className)}>
+      <div className="grid gap-1.5 sm:grid-cols-2">
         <TicketField name="fullName" label="Votre nom" autoComplete="name" error={errors.fullName} />
         <TicketField name="phone" label="Téléphone" type="tel" inputMode="tel" autoComplete="tel" error={errors.phone} />
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex h-14 items-center justify-center gap-2 bg-accent px-6 text-[0.9375rem] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] transition-colors hover:bg-[#c99a4c] disabled:opacity-60"
+          className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white sm:col-span-2 transition-colors hover:bg-accent-ink disabled:opacity-60"
         >
           {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : null}
           Réserver un essai
@@ -90,7 +90,7 @@ function TicketField({
     <div className="relative">
       <label
         htmlFor={id}
-        className="pointer-events-none absolute start-3.5 top-2 text-[0.75rem] font-medium text-stone"
+        className="pointer-events-none absolute start-5 top-2 text-[0.75rem] font-medium text-stone"
       >
         {label}
       </label>
@@ -99,7 +99,7 @@ function TicketField({
         name={name}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="h-14 w-full border border-line bg-white px-3.5 pb-1.5 pt-6 text-[0.9375rem] text-ink outline-none transition-colors focus:border-ink aria-invalid:border-danger"
+        className="h-14 w-full rounded-[22px] border border-line bg-paper px-5 pb-1.5 pt-6 text-[0.9375rem] text-ink outline-none transition-colors focus:border-accent aria-invalid:border-danger"
         {...props}
       />
       {error ? (

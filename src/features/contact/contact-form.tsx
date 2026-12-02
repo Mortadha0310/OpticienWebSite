@@ -77,7 +77,7 @@ export function ContactForm({
         className="flex flex-col items-start gap-5 border border-line bg-white p-8"
         role="status"
       >
-        <span className="grid size-12 place-items-center bg-ink text-paper">
+        <span className="grid size-12 place-items-center rounded-full bg-ink text-white">
           <Check className="size-5" />
         </span>
         <p className="display-sm">Demande envoyée</p>

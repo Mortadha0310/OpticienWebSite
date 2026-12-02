@@ -47,7 +47,7 @@ export async function CatalogView({
       currency={settings.currency}
     >
       {shown === 0 ? (
-        <div className="flex flex-col items-start border border-line bg-white/50 px-8 py-20 md:items-center md:text-center">
+        <div className="flex flex-col items-start rounded-3xl bg-white px-8 py-20 md:items-center md:text-center">
           <p className="display-sm">{t.catalog.empty}</p>
           <p className="mt-3 text-stone">{t.catalog.emptyHint}</p>
           <Button asChild variant="outline" className="mt-8">

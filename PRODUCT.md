@@ -28,7 +28,8 @@ Offer is **mixed**: a premium designer selection is put forward, alongside acces
 
 ## Capabilities and Constraints
 - Stack: Next.js 16 (App Router, Cache Components), Tailwind v4, Supabase (DB, Auth, Storage), Framer Motion. Deployed on Vercel.
-- No AI features, no virtual try-on, no checkout.
+- No checkout. No generative AI.
+- **Virtual try-on (added at the owner's request, Dec 2026):** visitors can put frames on their own face (live camera or photo). Frames are placed automatically with on-device face/eye landmark detection running only in the browser, then adjusted by hand. Photos and video never leave the device and are never stored or sent; no face recognition or identification. A drawn mannequin lets visitors try without a photo. Face-shape suggestions are indicative advice, to be confirmed with the optician.
 - **Store name, city, address, phone, logo: not decided yet** — the design must work with any name entered later in the admin (currently the placeholder "Votre opticien").
 
 ## Brand Commitments
@@ -39,6 +40,7 @@ None binding yet (no logo, no name, no palette imposed by the owner). The origin
 - Must not fabricate: store name, address, brands carried, reviews, years of experience, customer counts or any statistic.
 
 ## Product Principles
+0. Trying comes before buying: the visitor should see a frame on a face (theirs or the mannequin's) before being asked to decide.
 1. The frame is the hero: product imagery and its details come before decoration.
 2. Every page leads to a human: an optician to ask, a frame to reserve, a time to come in.
 3. Expertise is shown through precise, factual detail (measurements, materials, services), never through invented claims.

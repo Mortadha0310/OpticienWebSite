@@ -34,7 +34,7 @@ export function FeaturedCollections({
   if (!items.length) return null;
 
   return (
-    <section className="bg-sand py-20 md:py-28" aria-label={content.title || "Collections"}>
+    <section className="py-20 md:py-28" aria-label={content.title || "Collections"}>
       <div className="container-x">
         <SectionHeading title={content.title || "Collections"} link={{ href: "/collections", label: "Toutes les collections" }} />
         <ul className="mt-12 grid gap-4 md:mt-16 md:grid-cols-12 md:gap-5">
@@ -43,8 +43,8 @@ export function FeaturedCollections({
             const count = counts[collection.id] ?? 0;
             return (
               <Reveal as="li" key={collection.id} delay={(i % 3) * 0.06} y={16} className={cn("group", layout.wrap)}>
-                <Link href={`/collections/${collection.slug}`} className="relative flex h-full flex-col bg-paper">
-                  <ImageReveal className={cn("relative bg-line", layout.ratio)}>
+                <Link href={`/collections/${collection.slug}`} className="relative flex h-full flex-col rounded-3xl bg-white p-2 transition-shadow duration-500 hover:shadow-[0_24px_44px_-30px_rgb(15_18_22/0.4)]">
+                  <ImageReveal className={cn("relative overflow-hidden rounded-[18px] bg-sand", layout.ratio)}>
                     <SmartImage
                       src={collection.image_url}
                       alt=""
@@ -53,14 +53,14 @@ export function FeaturedCollections({
                       className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
                     />
                   </ImageReveal>
-                  <span className="flex items-center justify-between gap-4 px-4 py-4 md:px-5">
+                  <span className="flex items-center justify-between gap-4 px-3 pb-2 pt-4 md:px-4">
                     <span>
                       <span className="display-sm block">{collection.name}</span>
                       <span className="mt-1 block text-sm text-stone">
                         <span className="figure text-ink">{count}</span> {count > 1 ? "montures" : "monture"}
                       </span>
                     </span>
-                    <span className="grid size-10 shrink-0 place-items-center border border-line transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                       <ArrowUpRight className="size-4" strokeWidth={1.75} />
                     </span>
                   </span>

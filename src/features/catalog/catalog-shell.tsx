@@ -91,7 +91,7 @@ export function CatalogShell({ basePath, filters, fixed, facets, categories, bra
           >
             <SlidersHorizontal className="size-4" strokeWidth={1.5} />
             {t.catalog.filters}
-            {activeCount ? <span className="grid size-5 place-items-center bg-ink text-[0.625rem] text-paper">{activeCount}</span> : null}
+            {activeCount ? <span className="grid size-5 place-items-center rounded-full bg-accent text-[0.625rem] text-white">{activeCount}</span> : null}
           </button>
           <p className="hidden text-sm text-stone lg:block">
             {pending ? <Loader2 className="inline size-4 animate-spin" /> : t.catalog.results(total)}
@@ -129,13 +129,13 @@ export function CatalogShell({ basePath, filters, fixed, facets, categories, bra
         <SheetContent title={t.catalog.filters} side="bottom" className="h-[88dvh]">
           <div className="flex-1 overflow-y-auto px-6 pb-6">{panel}</div>
           <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <button type="button" onClick={clearAll} className="h-12 border border-ink text-[0.9375rem] font-semibold">
+            <button type="button" onClick={clearAll} className="h-12 rounded-full border border-ink text-[0.9375rem] font-semibold">
               {t.catalog.clear}
             </button>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-12 items-center justify-center gap-2 bg-accent text-[0.9375rem] font-semibold text-ink"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent text-[0.9375rem] font-semibold text-white"
             >
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {t.catalog.showResults} ({total})
@@ -152,7 +152,7 @@ function SearchField({ initial, onSubmit }: { initial: string; onSubmit: (q: str
   return (
     <form
       role="search"
-      className="ms-auto flex min-w-0 max-w-xs flex-1 items-center gap-2 border-b border-line focus-within:border-ink"
+      className="ms-auto flex h-10 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-full border border-line bg-white px-4 focus-within:border-accent"
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(value.trim());
@@ -272,7 +272,7 @@ function FilterPanel({
                     onClick={() => apply({ colors: toggle(filters.colors, color) })}
                     className={cn(
                       "inline-flex items-center gap-2 border px-3 py-1.5 text-[0.8125rem] transition-colors",
-                      active ? "border-ink bg-ink text-paper" : "border-line bg-white hover:border-ink",
+                      active ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink/40",
                     )}
                   >
                     <span
@@ -390,7 +390,7 @@ function PriceRange({
         aria-label={t.catalog.price}
       >
         <SliderPrimitive.Track className="relative h-px grow bg-line">
-          <SliderPrimitive.Range className="absolute h-full bg-ink" />
+          <SliderPrimitive.Range className="absolute h-full bg-accent" />
         </SliderPrimitive.Track>
         {[0, 1].map((i) => (
           <SliderPrimitive.Thumb
@@ -453,7 +453,7 @@ function ActiveChips({
           key={chip.key}
           type="button"
           onClick={chip.remove}
-          className="inline-flex items-center gap-2 bg-ink px-3 py-1.5 text-[0.8125rem] text-paper transition-colors hover:bg-bench"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[0.8125rem] text-white transition-colors hover:bg-[#262c34]"
           aria-label={`Retirer le filtre ${chip.label}`}
         >
           {chip.label}

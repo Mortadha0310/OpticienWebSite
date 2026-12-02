@@ -1,33 +1,42 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { SmartImage } from "@/components/ui/smart-image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ScanFace } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { EASE } from "@/components/site/motion";
-import { frameCode, formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import type { HeroContent } from "@/lib/validation/homepage";
-import type { ProductCard } from "@/types/models";
-import { BookingTicket } from "./booking-ticket";
-import { BenchMat } from "@/components/site/bench-mat";
-import { WorkshopTag } from "@/components/site/workshop-tag";
+import { FrameArt, FRAME_FIT, FRAME_VIEWBOX } from "@/features/tryon/frame-art";
+import { Mannequin, MANNEQUIN, MANNEQUIN_EYES } from "@/features/tryon/mannequin";
+import type { TryOnFrame } from "@/features/tryon/frame-spec";
+
+// Where a frame sits on the mannequin, in % of the mirror.
+const IPD = MANNEQUIN_EYES.right.x - MANNEQUIN_EYES.left.x;
+const FRAME_W = ((IPD / (FRAME_VIEWBOX.rightX - FRAME_VIEWBOX.leftX)) * FRAME_VIEWBOX.width * FRAME_FIT) / MANNEQUIN.width;
+const EYE_X = (MANNEQUIN_EYES.left.x + MANNEQUIN_EYES.right.x) / 2 / MANNEQUIN.width;
+const EYE_Y = MANNEQUIN_EYES.left.y / MANNEQUIN.height;
+
+/** Old default copy that belonged to earlier designs: replaced by this one's. */
+const LEGACY_CTA = new Set(["Réserver un essai"]);
 
 /**
- * The bench: headline, a working booking ticket, and one real frame laid on
- * the mat with its measuring tag.
+ * The fitting mirror: headline and the two actions on the left; on the right an
+ * oval mirror on its stand where the mannequin wears real catalogue frames,
+ * swapped with the chips below it.
  */
 export function Hero({
   content,
   storeName,
-  frame,
+  frames,
   currency,
   whatsappHref,
   demo = false,
 }: {
   content: HeroContent;
   storeName: string;
-  frame: ProductCard | null;
+  frames: TryOnFrame[];
   currency: string;
   whatsappHref: string | null;
   demo?: boolean;
@@ -35,105 +44,143 @@ export function Hero({
   const reduce = useReducedMotion();
   const title = content.title || storeName;
   const lines = title.split("\n").filter(Boolean);
-  const photo = frame?.images[0]?.url || content.image_url || null;
-  const code = frame ? frameCode(frame) : null;
-
-  // "Set down on the bench": a short drop and a settling shadow, once.
-  const setDown = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { y: -18 },
-          animate: { y: 0 },
-          transition: { duration: 0.9, ease: EASE, delay },
-        };
+  const [index, setIndex] = React.useState(0);
+  const frame = frames[index] ?? null;
+  const ctaLabel = content.primary_cta_label && !LEGACY_CTA.has(content.primary_cta_label) ? content.primary_cta_label : "Essayer sur mon visage";
+  const ctaHref = content.primary_cta_href && !LEGACY_CTA.has(content.primary_cta_label ?? "") ? content.primary_cta_href : "/essayage";
 
   return (
-    <section data-hero aria-label={storeName} className="bench relative isolate overflow-hidden">
-      <BenchMat id="hero-mat" />
-      <div className="container-x grid gap-12 pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 lg:min-h-[min(92svh,860px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+2rem)]">
-        <div className="lg:col-span-7">
-          <h1 className="display-xl max-w-[13ch] text-on-bench">
+    <section data-hero aria-label={storeName} className="relative isolate overflow-hidden">
+      <div className="container-x grid gap-12 pb-16 pt-[calc(var(--header-h)+2.5rem)] md:pb-24 lg:min-h-[min(94svh,900px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-[calc(var(--header-h)+1.5rem)]">
+        <div className="lg:col-span-6 xl:col-span-7">
+          <h1 className="display-xl max-w-[13ch]">
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          {content.subtitle ? (
-            <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-on-bench-muted md:text-lg">{content.subtitle}</p>
-          ) : null}
+          {content.subtitle ? <p className="mt-7 max-w-[46ch] text-[1.0625rem] leading-relaxed text-stone md:text-lg">{content.subtitle}</p> : null}
 
-          <BookingTicket className="mt-10 max-w-2xl" />
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.9375rem] font-semibold">
-            {content.secondary_cta_label && content.secondary_cta_href ? (
-              <Link
-                href={content.secondary_cta_href}
-                className="inline-flex items-center gap-1.5 underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors hover:decoration-on-bench"
-              >
-                {content.secondary_cta_label}
-                <ArrowRight className="size-4" strokeWidth={2} />
-              </Link>
-            ) : null}
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              href={frame && ctaHref === "/essayage" ? `/essayage?produit=${frame.slug}` : ctaHref}
+              className="inline-flex h-14 items-center gap-2.5 rounded-full bg-accent px-7 text-[1rem] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(43_68_232/0.8)] transition-colors hover:bg-accent-ink"
+            >
+              <ScanFace className="size-5" strokeWidth={1.75} />
+              {ctaLabel}
+            </Link>
+            <Link
+              href={content.secondary_cta_href || "/boutique"}
+              className="inline-flex h-14 items-center gap-2 rounded-full border border-line bg-white px-7 text-[1rem] font-semibold text-ink transition-colors hover:border-ink/40"
+            >
+              {content.secondary_cta_label || "Voir les montures"}
+              <ArrowRight className="size-4" strokeWidth={2} />
+            </Link>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.875rem] text-stone">
+            <span>Caméra ou photo, analysée sur votre appareil</span>
             {whatsappHref ? (
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-on-bench-muted transition-colors hover:text-on-bench"
-              >
-                <WhatsAppIcon className="size-[18px]" /> Écrire sur WhatsApp
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-accent-ink">
+                <WhatsAppIcon className="size-4" /> Écrire sur WhatsApp
               </a>
             ) : null}
           </div>
         </div>
 
-        <div className="relative lg:col-span-5">
-          <motion.figure {...setDown(0.15)} className="relative mx-auto max-w-md lg:max-w-none">
-            {/* The print laid on the mat */}
-            <div className="relative bg-white p-2.5 shadow-[0_28px_40px_-24px_rgb(0_0_0/0.6),0_2px_6px_rgb(0_0_0/0.25)]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-                <SmartImage
-                  src={photo}
-                  alt={frame ? `${frame.name}${frame.brand ? ` — ${frame.brand.name}` : ""}` : storeName}
-                  fill
-                  priority
-                  sizes="(min-width:1024px) 38vw, 90vw"
-                  quality={85}
-                  className="object-cover"
-                />
-              </div>
-              <span aria-hidden className="absolute start-1/2 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-ink bg-accent" />
-            </div>
-          </motion.figure>
-
-          {frame ? (
+        <div className="lg:col-span-6 xl:col-span-5">
+          <figure className="mx-auto w-full max-w-[19rem] sm:max-w-[26rem]">
+            {/* The mirror on its stand */}
             <motion.div
-              {...setDown(0.45)}
-              className="absolute -bottom-7 start-0 w-[min(19rem,86%)] -rotate-2 sm:start-[-1.5rem] lg:-bottom-9 lg:start-[-3.5rem]"
+              initial={reduce ? false : { y: 16 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1, ease: EASE }}
+              className="relative"
             >
-              <WorkshopTag hole="var(--bench)" className="text-ink">
-                <Link href={`/produit/${frame.slug}`} className="group block py-4 pe-5">
-                  <span className="block text-[1.125rem] font-semibold leading-tight tracking-[-0.01em]">{frame.name}</span>
-                  {frame.brand ? <span className="mt-0.5 block text-sm text-stone">{frame.brand.name}</span> : null}
-                  <span className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
-                    <span className="figure text-stone">
-                      {code ? <span className="block text-ink">{code}</span> : null}
-                      <span className="block">Réf. {frame.reference}</span>
-                    </span>
-                    <span className="text-end">
-                      <span className="figure block text-[0.875rem] text-ink">{formatPrice(frame.effective_price, currency)}</span>
-                      {demo ? <span className="block text-[0.75rem] text-stone">prix d’exemple</span> : null}
-                    </span>
-                  </span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
-                    Voir la monture <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2.25} />
-                  </span>
-                </Link>
-              </WorkshopTag>
+              <div className="rounded-[50%] bg-white p-3 shadow-[0_40px_70px_-40px_rgb(15_18_22/0.55),0_2px_4px_rgb(15_18_22/0.08)]">
+                <div className="mirror-glass relative overflow-hidden rounded-[50%]" style={{ aspectRatio: `${MANNEQUIN.width} / ${MANNEQUIN.height}` }}>
+                  <Mannequin className="absolute inset-0 h-full w-full translate-y-[4%]" />
+                  {frame ? (
+                    <div
+                      className="absolute"
+                      style={{
+                        left: `${EYE_X * 100}%`,
+                        top: `${EYE_Y * 100 + 4}%`, // the mannequin is drawn 4% lower
+                        width: `${FRAME_W * 100}%`,
+                        aspectRatio: `${FRAME_VIEWBOX.width} / ${FRAME_VIEWBOX.height}`,
+                        transform: `translate(-50%, -${(FRAME_VIEWBOX.eyeY / FRAME_VIEWBOX.height) * 100}%)`,
+                        filter: "drop-shadow(0 5px 5px rgb(0 0 0 / 0.22))",
+                      }}
+                    >
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.div
+                          key={frame.id}
+                          className="h-full w-full"
+                          initial={reduce ? { opacity: 0 } : { y: -28, opacity: 0 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                          transition={{ duration: 0.6, ease: EASE }}
+                        >
+                          {frame.tryonImage ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- transparent overlay asset
+                            <img src={frame.tryonImage} alt="" className="h-full w-full object-contain" />
+                          ) : (
+                            <FrameArt spec={frame.spec} id={`hero-${frame.id}`} className="h-full w-full" />
+                          )}
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  ) : null}
+                  <span aria-hidden className="mirror-sweep" />
+                </div>
+              </div>
+              <span aria-hidden className="mx-auto block h-7 w-3 bg-gradient-to-b from-[#c9cfd6] to-[#aeb6bf]" />
+              <span aria-hidden className="mx-auto block h-2.5 w-36 rounded-full bg-[#aeb6bf]" />
             </motion.div>
-          ) : null}
+
+            {frame ? (
+              <figcaption className="mt-6 flex items-end justify-between gap-4 border-t border-line pt-4">
+                <span className="min-w-0">
+                  <Link href={`/produit/${frame.slug}`} className="block truncate text-[1.0625rem] font-semibold leading-tight hover:text-accent-ink">
+                    {frame.name}
+                  </Link>
+                  <span className="mt-0.5 block truncate text-sm text-stone">
+                    {[frame.brand, frame.shapeLabel].filter(Boolean).join(" · ")}
+                    {frame.code ? <span className="figure ms-2 text-ink">{frame.code}</span> : null}
+                  </span>
+                </span>
+                <span className="shrink-0 text-end">
+                  <span className="figure block text-[0.9375rem] text-ink">{formatPrice(frame.price, currency)}</span>
+                  {demo ? <span className="block text-[0.75rem] text-stone">prix d’exemple</span> : null}
+                </span>
+              </figcaption>
+            ) : null}
+
+            {frames.length > 1 ? (
+              <div role="group" aria-label="Changer de monture" className="mt-4 grid grid-cols-4 gap-2">
+                {frames.map((f, i) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setIndex(i)}
+                    aria-pressed={i === index}
+                    aria-label={`Essayer ${f.name} sur le mannequin`}
+                    className={cn(
+                      "flex aspect-[16/9] items-center justify-center rounded-xl border bg-white px-2 transition-[border-color,box-shadow]",
+                      i === index ? "border-accent shadow-[0_0_0_3px_var(--tint)]" : "border-transparent hover:border-line",
+                    )}
+                  >
+                    {f.tryonImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- small overlay preview
+                      <img src={f.tryonImage} alt="" className="max-h-full w-full object-contain" />
+                    ) : (
+                      <FrameArt spec={f.spec} id={`hero-chip-${f.id}`} className="w-full" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </figure>
         </div>
       </div>
     </section>
