@@ -311,7 +311,7 @@ export function TryOnStudio({
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* The mirror */}
       <div className="lg:col-span-7">
-        <div className="sticky top-[calc(var(--header-h)+1rem)]">
+        <div className="flex flex-col lg:sticky lg:top-[calc(var(--header-h)+1rem)]">
           <div className="rounded-[32px] bg-white p-3 shadow-[0_30px_60px_-36px_rgb(15_18_22/0.45)] sm:p-4">
             <div
               ref={stageRef}
@@ -394,9 +394,9 @@ export function TryOnStudio({
           </div>
 
           {/* Source */}
-          <div className="mt-4 grid grid-cols-3 gap-2" role="group" aria-label="Source de l’image">
+          <div className="mb-3 grid grid-cols-3 gap-2 max-lg:order-first lg:mb-0 lg:mt-4" role="group" aria-label="Source de l’image">
             <SourceButton active={mode === "camera"} onClick={startCamera} icon={<Camera className="size-4" />} label="Caméra" disabled={busy && mode !== "camera"} />
-            <SourceButton active={mode === "photo"} onClick={() => fileRef.current?.click()} icon={<ImageUp className="size-4" />} label="Importer une photo" />
+            <SourceButton active={mode === "photo"} onClick={() => fileRef.current?.click()} icon={<ImageUp className="size-4" />} label="Photo" />
             <SourceButton active={mode === "mannequin"} onClick={useMannequin} icon={<UserRound className="size-4" />} label="Mannequin" />
           </div>
           <input ref={fileRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
