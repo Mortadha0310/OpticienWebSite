@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "commercial/offre.html"
+        ],
+        "createdAt": "2026-12-04T14:33:20.933Z",
+        "reason": "agent: A4 flyer; .top has 0 bottom padding only so the phone mockup rises from the band's edge, text is inset 13-14mm"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "commercial/offre.html"
+        ],
+        "createdAt": "2026-12-04T14:33:20.940Z",
+        "reason": "agent: printed one-page A4 offer where the headline is the pitch; render check shows lede, phone and all body content fit on the page"
+      }
+    ]
+  }
+}
