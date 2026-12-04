@@ -344,8 +344,8 @@ export function TryOnStudio({
           </p>
 
           {/* The mirror on its stand */}
-          <div className="mx-auto mt-5 w-[min(100%,calc((100svh-var(--header-h)-19rem)*0.8333))] min-w-[15rem]">
-            <div className="rounded-[50%] bg-white p-2.5 shadow-[0_40px_70px_-40px_rgb(15_18_22/0.55),0_2px_4px_rgb(15_18_22/0.08)] sm:p-3">
+          <div className="mx-auto mt-5 w-[min(100%,calc((100svh-var(--header-h)-16rem)*0.8333))] min-w-[15rem]">
+            <div className="relative rounded-[50%] bg-white p-2.5 shadow-[0_40px_70px_-40px_rgb(15_18_22/0.55),0_2px_4px_rgb(15_18_22/0.08)] sm:p-3">
               <div
                 ref={stageRef}
                 className="mirror-glass relative w-full touch-none select-none overflow-hidden rounded-[50%]"
@@ -414,29 +414,6 @@ export function TryOnStudio({
                     <Loader2 className="size-4 animate-spin" /> Analyse sur l’appareil…
                   </div>
                 ) : null}
-                {mode === "mannequin" ? (
-                  <div
-                    role="radiogroup"
-                    aria-label="Modèle"
-                    className="absolute bottom-[7%] start-1/2 inline-flex -translate-x-1/2 gap-1 rounded-full bg-white/92 p-1 shadow-[0_10px_24px_-14px_rgb(15_18_22/0.6)] backdrop-blur-sm"
-                  >
-                    {MANNEQUIN_MODELS.map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={model === m.id}
-                        onClick={() => setModel(m.id)}
-                        className={cn(
-                          "h-9 rounded-full px-4 text-[0.875rem] font-semibold transition-colors",
-                          model === m.id ? "bg-ink text-white" : "text-stone hover:text-ink",
-                        )}
-                      >
-                        {m.label}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
                 {mode === "camera" ? (
                   <button
                     type="button"
@@ -448,8 +425,31 @@ export function TryOnStudio({
                 ) : null}
                 <span aria-hidden className="mirror-sweep" />
               </div>
+              {mode === "mannequin" ? (
+                <div
+                  role="radiogroup"
+                  aria-label="Modèle"
+                  className="absolute bottom-0 start-1/2 z-10 inline-flex -translate-x-1/2 translate-y-1/2 gap-1 rounded-full bg-white p-1 border border-line shadow-[0_10px_24px_-14px_rgb(15_18_22/0.6)]"
+                >
+                  {MANNEQUIN_MODELS.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={model === m.id}
+                      onClick={() => setModel(m.id)}
+                      className={cn(
+                        "h-9 rounded-full px-4 text-[0.875rem] font-semibold transition-colors",
+                        model === m.id ? "bg-ink text-white" : "text-stone hover:text-ink",
+                      )}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
-            <span aria-hidden className="mx-auto block h-6 w-3 bg-gradient-to-b from-[#c9cfd6] to-[#aeb6bf]" />
+            <span aria-hidden className={cn("mx-auto block w-3 bg-gradient-to-b from-[#c9cfd6] to-[#aeb6bf]", mode === "mannequin" ? "h-9" : "h-6")} />
             <span aria-hidden className="mx-auto block h-2.5 w-32 rounded-full bg-[#aeb6bf]" />
           </div>
           <input ref={fileRef} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />

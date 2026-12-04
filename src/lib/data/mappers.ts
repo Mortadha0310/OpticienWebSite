@@ -120,6 +120,7 @@ export function mapProductDetail(row: Row): ProductDetail {
       ? { id: str(brand.id), name: str(brand.name), slug: str(brand.slug), logo_url: strOrNull(brand.logo_url) }
       : null,
     variants: variants.sort((a, b) => a.sort_order - b.sort_order),
+    tryon_image_url: strOrNull(row.tryon_image_url),
   };
 }
 

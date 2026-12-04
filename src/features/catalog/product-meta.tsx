@@ -18,16 +18,20 @@ export function StockLabel({ status, className }: { status: ProductCardType["sto
   );
 }
 
-export function ProductBadges({ product, className }: { product: ProductCardType; className?: string }) {
+/**
+ * Status pills. On a card only the most useful one shows (new, then price
+ * drop, then best-seller): a row of labels on every photo reads as noise.
+ */
+export function ProductBadges({ product, className, max = 1 }: { product: ProductCardType; className?: string; max?: number }) {
   const badges: string[] = [];
   if (product.is_new) badges.push(t.badges.new);
-  if (product.is_bestseller) badges.push(t.badges.bestseller);
   if (product.discount_price != null) badges.push(t.badges.sale);
+  if (product.is_bestseller) badges.push(t.badges.bestseller);
   if (!badges.length) return null;
   return (
     <div className={cn("flex flex-wrap gap-1.5", className)}>
-      {badges.map((b) => (
-        <span key={b} className="rounded-full bg-ink px-2.5 py-1 text-[0.75rem] font-semibold leading-none text-white">
+      {badges.slice(0, max).map((b) => (
+        <span key={b} className="rounded-full border border-line bg-white/95 px-2.5 py-1.5 text-[0.75rem] font-semibold leading-none text-ink">
           {b}
         </span>
       ))}

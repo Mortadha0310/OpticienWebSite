@@ -1,3 +1,4 @@
+import { brandLine } from "@/features/brands/brand-card";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!brand) return { title: "Marque introuvable", robots: { index: false } };
   return {
     title: `${brand.name} — lunettes`,
-    description: brand.description || `Découvrez les montures ${brand.name} disponibles en boutique.`,
+    description: brandLine(brand.description) || `Découvrez les montures ${brand.name} disponibles en boutique.`,
     alternates: { canonical: `/marques/${brand.slug}` },
   };
 }
@@ -44,7 +45,7 @@ async function BrandContent({ params, searchParams }: { params: Props["params"];
       <PageIntro
         eyebrow={t.nav.brands}
         title={brand.name}
-        description={brand.description}
+        description={brandLine(brand.description)}
         crumbs={[{ label: t.nav.home, href: "/" }, { label: t.nav.brands, href: "/marques" }, { label: brand.name }]}
         aside={
           <div className="mt-6 flex items-center gap-6">

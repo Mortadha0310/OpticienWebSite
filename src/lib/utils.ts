@@ -27,6 +27,12 @@ export function formatPrice(value: number | null | undefined, currency = "TND", 
   }
 }
 
+/** Filled-in opening hours, or none when nothing but closed days is set (a lone "Fermé" is not a timetable). */
+export function openingHours(hours: { day: string; hours: string }[]) {
+  const filled = hours.filter((h) => h.day && h.hours?.trim());
+  return filled.some((h) => !/^ferm/i.test(h.hours.trim())) ? filled : [];
+}
+
 /** Human name of the shop's currency, for sentences ("exprimés en …"). */
 export function currencyName(currency: string) {
   const c = currency.toUpperCase();

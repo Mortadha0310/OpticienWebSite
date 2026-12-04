@@ -15,6 +15,8 @@ function layoutFor(i: number, count: number) {
   if (count >= 3 && i === 0) return { wrap: "md:col-span-7 md:row-span-2", ratio: "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[560px]" };
   if (count >= 3 && i < 3) return { wrap: "md:col-span-5", ratio: "aspect-[16/10]" };
   const rest = count >= 3 ? count - 3 : count;
+  // Two plates under the first row keep its 7 / 5 column line.
+  if (count === 5) return { wrap: i === 3 ? "md:col-span-7" : "md:col-span-5", ratio: "aspect-[16/9] md:aspect-auto md:h-[320px]" };
   return { wrap: SPAN[Math.min(rest, 5)] ?? "md:col-span-4", ratio: rest <= 2 ? "aspect-[16/9]" : "aspect-[4/5]" };
 }
 

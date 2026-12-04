@@ -4,6 +4,7 @@ import { FeaturedCollections } from "@/features/home/featured-collections";
 import { Bestsellers, BrandsShowcase, Editorial, PromoBanner, Services, SocialGallery } from "@/features/home/sections";
 import { getBrands, getCollections, getHomepageSections, getSiteSettings } from "@/lib/data/site";
 import { getProductCounts } from "@/lib/data/products";
+import { brandPackshots } from "@/features/brands/brand-card";
 import { getTryOnCatalog } from "@/lib/data/tryon";
 import type { TryOnFrame } from "@/features/tryon/frame-spec";
 import { parseHomepageContent, type HomepageSection } from "@/lib/validation/homepage";
@@ -49,13 +50,7 @@ export default async function HomePage() {
   // The hero is always rendered (with defaults) so the page never starts empty.
   const heroSection = sections.find((s) => s.key === "hero") as HomepageSection<"hero"> | undefined;
   const hero = heroSection?.content ?? parseHomepageContent("hero", {});
-  // Packshots per brand for the brand cards (front views, most viewed first).
-  const brandImages: Record<string, string[]> = {};
-  for (const f of catalog) {
-    if (!f.brand || !f.image) continue;
-    const list = (brandImages[f.brand] ??= []);
-    if (list.length < 2) list.push(f.image);
-  }
+  const brandImages = brandPackshots(catalog);
 
 
   return (

@@ -184,7 +184,7 @@ components:
 
 **Creative North Star: "Le Miroir"**
 
-The site is the boutique's fitting mirror. Frames are tried on a face before they are shown in a grid: the first viewport and the try-on page both stand an oval mirror on its stand, a drawn mannequin (or the visitor's own face) inside it, and a real catalogue frame drawn from its data sitting on the eyes. Everything else is the shop around that mirror: silvered pale ground, white panels set on it like display trays, and the dark tain (the mirror's backing) used for full-width bands and the footer.
+The site is the boutique's fitting mirror. Frames are tried on a face before they are shown in a grid: the first viewport and the try-on page both stand an oval mirror on its stand, a photographed model (Femme or Homme, chosen from the frame's gender; or the visitor's own face) inside it, and the frame's real photographic cut-out sitting on the eyes. Everything else is the shop around that mirror: silvered pale ground, white panels set on it like display trays, and the dark tain (the mirror's backing) used for full-width bands and the footer.
 
 The register is clean, bright and precise. One accent only, "bleu verre", the blue of an anti-reflective coating, carries every action, focus and selection. Type is a single grotesk set tight and bold for display and plain for reading; numbers that are measurements, references or prices use the same face in tabular figures, never a monospace costume. Density is moderate: generous section rhythm, compact information inside panels.
 
@@ -273,7 +273,7 @@ Mostly flat and tonal: white panels on silvered paper, tain bands under both. Sh
 - **Card hover** (`0 24px 44px -30px rgb(15 18 22 / 0.4)`): product, collection and brand cards on hover only.
 - **Accent glow** (`0 8px 18px -10px rgb(43 68 232 / 0.9)`; hero CTA `0 14px 30px -14px rgb(43 68 232 / 0.8)`): under accent pill buttons.
 - **Selection ring** (`0 0 0 3px var(--tint)`): with an accent border on the active frame chip.
-- **Frame on face** (`drop-shadow(0 5px 5px rgb(0 0 0 / 0.22))`): the drawn frame sitting on the mannequin or photo.
+- **Frame on face** (`drop-shadow(0 5px 5px rgb(0 0 0 / 0.22))`): the frame cut-out (or drawn fallback) sitting on the model or photo.
 
 ### Named Rules
 **The Silvered Glass Rule.** The mirror's glass is a soft top light over a pale silver gradient (radial white at 30% 0%, then #f6f7f9 to #e3e7ec). That glass is reserved for the mirror; other surfaces stay flat white or sand.
@@ -281,6 +281,8 @@ Mostly flat and tonal: white panels on silvered paper, tain bands under both. Sh
 ## Shapes
 
 Soft, rounded and consistent. Actions are full pills. Media (product photos, frame wells) use 12px corners; cards use 16px; panels 24px; large feature panels 28px; the widest feature bands 32px. Fields are 10px, checkboxes 5px. The one non-rectangular form is the oval: the mirror is a full 50% ellipse with the mannequin's proportions, framed by a 12px white rim and set on a short silver stem and a pill-shaped foot.
+
+Catalogue photography: every frame has two packshots (face, trois-quarts) on one shared cool studio backdrop (#E4E8EC with a soft vignette), plus a transparent try-on cut-out (1280×480, lens centres at x=380/900, y=232; clear lenses fully transparent, sun lenses tinted). Product cards show one status badge at most (new, then sale, then best-seller); the product page shows them all and, above its CTAs, a small oval mirror with the matching model wearing the frame. Brand cards lead with two packshots of that brand (hover swaps them). Prices are set in Tunisian dinars, written `1 290 DT`.
 
 Frames are drawn, not photographed, when no cut-out exists: an SVG front view generated from shape, colour and lens data in a 320×120 viewBox with lens centres 130 units apart, scaled so lens + bridge is about 68mm against a 63mm pupil distance (FRAME_FIT = 68/63).
 
@@ -318,7 +320,7 @@ Frames are drawn, not photographed, when no cut-out exists: an SVG front view ge
 A full-width tain section: heading and intro in on-tain / on-tain-muted on the left, and on the right a list whose rows are separated by 1px tain hairlines, each with a line drawing, a display-sm title and a muted description.
 
 ### The Fitting Mirror (signature)
-An oval of mirror glass with the mannequin's proportions inside a white 12px rim (mirror-lift shadow), on a silver stem and foot. It holds the drawn mannequin, the visitor's camera feed or photo (processed on-device), and the frame placed from eye landmarks; on /essayage the frame can be dragged, scaled and rotated, with sliders for size, tilt and height. A caption under it gives name, brand · shape, frame code and price.
+An oval of mirror glass with the mannequin's proportions inside a white 12px rim (mirror-lift shadow), on a silver stem and foot. It holds a studio portrait (femme or homme, switched by a small pill seated on the rim's lower edge, pupils aligned to a fixed eye grid so no detection is needed), the visitor's camera feed or photo (processed on-device), and the frame placed from eye landmarks; on /essayage the frame can be dragged, scaled and rotated, with sliders for size, tilt and height. A caption under it gives name, brand · shape, frame code and price.
 - **Motion:** the mirror rises 16px over 1s on appearance; one reflection sweep (a 105° white band) crosses the glass once, 1.8s after a 0.4s delay; a newly chosen frame drops 24–28px into place over 0.6s while the old one fades in 0.15s. All on ease-out-expo (cubic-bezier(0.16, 1, 0.3, 1)).
 
 ## Do's and Don'ts

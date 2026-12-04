@@ -59,3 +59,53 @@ export async function getTryOnCatalog(): Promise<TryOnFrame[]> {
     };
   });
 }
+
+export interface CollectionPick {
+  slug: string;
+  name: string;
+  price: number;
+  code: string | null;
+  image: string;
+}
+
+/** Up to four published frames per collection (by collection id), with their front packshot. */
+export async function getCollectionPicks(): Promise<Record<string, CollectionPick[]>> {
+  "use cache";
+  cacheTag(TAGS.products, TAGS.collections);
+  cacheLife("hours");
+  const sb = getPublicClient();
+  if (!sb) return {};
+  const { data, error } = await sb
+    .from("collection_products")
+    .select(
+      "collection_id,sort_order,product:products!inner(slug,name,effective_price,lens_width,bridge_width,temple_length,is_published,view_count,images:product_images(url,sort_order,is_primary))",
+    )
+    .eq("product.is_published", true)
+    .order("sort_order");
+  if (error) {
+    console.error("[data:collection-picks]", error);
+    cacheLife("seconds");
+    return {};
+  }
+  const out: Record<string, CollectionPick[]> = {};
+  for (const r of (data ?? []) as Row[]) {
+    const p = one(r.product);
+    if (!p) continue;
+    const images = sortImages(Array.isArray(p.images) ? (p.images as { url: string; sort_order: number; is_primary: boolean }[]) : []);
+    if (!images[0]) continue;
+    const list = (out[String(r.collection_id)] ??= []);
+    if (list.length >= 4) continue;
+    list.push({
+      slug: String(p.slug),
+      name: String(p.name),
+      price: Number(p.effective_price ?? 0),
+      code: frameCode({
+        lens_width: p.lens_width == null ? null : Number(p.lens_width),
+        bridge_width: p.bridge_width == null ? null : Number(p.bridge_width),
+        temple_length: p.temple_length == null ? null : Number(p.temple_length),
+      }),
+      image: images[0].url,
+    });
+  }
+  return out;
+}
