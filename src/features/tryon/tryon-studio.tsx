@@ -609,9 +609,11 @@ export function TryOnStudio({
           ) : (
             <p className="mt-4 rounded-2xl bg-white p-4 text-sm text-stone">Aucune monture de cette forme pour l’instant.</p>
           )}
-          <p className="mt-4 text-[0.8125rem] leading-snug text-stone">
-            Les montures sans photo détourée sont dessinées d’après leur forme et leur couleur : un rendu indicatif, à confirmer en boutique.
-          </p>
+          {frames.some((f) => !f.tryonImage) ? (
+            <p className="mt-4 text-[0.8125rem] leading-snug text-stone">
+              Les montures sans photo détourée sont dessinées d’après leur forme et leur couleur : un rendu indicatif, à confirmer en boutique.
+            </p>
+          ) : null}
         </section>
       </div>
     </div>
