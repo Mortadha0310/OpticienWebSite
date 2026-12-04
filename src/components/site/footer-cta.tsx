@@ -4,7 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 
 /** Pages that already end on this invitation (or are the try-on itself) skip the closing band. */
-const WITHOUT_BAND = ["/essayage", "/a-propos"];
+const WITHOUT_BAND = ["/essayage", "/a-propos", "/contact"];
 
 function Band({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
