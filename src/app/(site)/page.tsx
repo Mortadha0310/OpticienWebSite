@@ -59,6 +59,13 @@ function showcaseFrames(catalog: TryOnFrame[], skip: string | undefined) {
   return picks.slice(0, 4);
 }
 
+/** The hero rail: every frame with a try-on cut-out, the featured one first. */
+function heroFrames(catalog: TryOnFrame[], first: string | undefined) {
+  const pool = catalog.filter((f) => f.tryonImage);
+  const lead = pool.find((f) => f.slug === first);
+  return (lead ? [lead, ...pool.filter((f) => f !== lead)] : pool).slice(0, 14);
+}
+
 export default async function HomePage() {
   const [sections, settings, collections, brands, counts, featured, catalog] =
     await Promise.all([
@@ -86,6 +93,7 @@ export default async function HomePage() {
         content={hero}
         storeName={settings.store_name}
         frame={featured[0] ?? null}
+        frames={heroFrames(catalog, featured[0]?.slug)}
         currency={settings.currency}
         whatsappHref={whatsappHref(
           settings.whatsapp,
