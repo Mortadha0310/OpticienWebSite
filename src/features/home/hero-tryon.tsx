@@ -60,6 +60,7 @@ export function HeroTryOn({
   const reduce = useReducedMotion();
   const [index, setIndex] = React.useState(0);
   const [camera, setCamera] = React.useState(false);
+  const [tracked, setTracked] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [status, setStatus] = React.useState<Status>(null);
   const [media, setMedia] = React.useState<{ w: number; h: number }>({ w: SW, h: SH });
@@ -172,6 +173,7 @@ export function HeroTryOn({
         browMid: { x: 0, y: 0 },
         chin: { x: 0, y: 0 },
       });
+      setTracked(false);
       setCamera(true);
       setStatus({
         tone: "info",
@@ -190,6 +192,7 @@ export function HeroTryOn({
               setGeometry((prev) => (found ? smooth(prev, g, 0.45) : g));
               if (!found) {
                 found = true;
+                setTracked(true);
                 setStatus(null);
               }
             }
@@ -277,7 +280,7 @@ export function HeroTryOn({
               }}
             />
 
-            {frame ? (
+            {frame && (!camera || tracked) ? (
               <div
                 role="img"
                 aria-label={`Monture ${frame.name} posée sur le visage`}
