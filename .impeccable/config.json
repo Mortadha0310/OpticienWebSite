@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-04T14:33:20.940Z",
         "reason": "agent: printed one-page A4 offer where the headline is the pitch; render check shows lede, phone and all body content fit on the page"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "commercial/publication/carrousel.html"
+        ],
+        "createdAt": "2026-12-04T20:45:32.007Z",
+        "reason": "agent: fixed 1080x1350 social-post slides, no fold; the headline is the post's hook and the rendered slide shows it alongside the phone visual"
       }
     ]
   }
