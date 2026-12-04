@@ -270,6 +270,14 @@ The drawn cutting mat behind every bench section: 40px fine grid, 200px major gr
 ### Booking Ticket
 A one-row workshop-white strip (6px padding) holding name, phone and the brass submit button; becomes a confirmation line with a success-green check square once sent.
 
+### Virtual try-on (added)
+
+- **Try-on studio (/essayage):** the stage is a print pinned on a cutting-mat panel (bench, BenchMat), not a mirror: white 10px border, brass pin, square corners. Source buttons sit on the bench (selected = brass). The chosen frame is described on a workshop tag (name, brand · shape, real measurements, price in DT). Status messages use a full 1px border in the tone colour, never a side bar.
+- **Model wearing a frame:** two photographed models (femme / homme, pupils on a fixed 400×480 eye grid) wear the frame's transparent cut-out. Used in the home hero (featured frame), the home "Essayez-les avant de venir" band on steel-tray (four frame compartments swap the frame on the pinned print, with its tag) and a small pinned print on the product page above the brass "Essayer sur mon visage".
+- **Product cards on phones:** the tag is a size container; under 13rem the price drops under the name and the eyelet margin narrows (`WorkshopTag compact`). One status label per card (new, then price drop, then best-seller).
+- **Brand cards:** a white compartment with a 1px steel border, two packshots of the brand (second on hover), name, one line, an eyelet and the model count. The seed's "Marque de démonstration" sentence is stripped (`brandLine`).
+- **Footer:** empty columns (visit, hours, follow) are hidden; links are grouped as Boutique / L’atelier. The closing band offers "Réserver un essai" and "Essayer sur mon visage", and is not shown on /essayage, /a-propos and /contact.
+
 ## Do's and Don'ts
 
 ### Do:

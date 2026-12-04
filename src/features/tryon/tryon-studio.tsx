@@ -671,7 +671,7 @@ export function TryOnStudio({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 className={cn(
-                  "mt-5 border-s-4 bg-white px-4 py-3 text-[0.875rem] leading-snug text-ink",
+                  "mt-5 border bg-white px-4 py-3 text-[0.875rem] leading-snug text-ink",
                   status.tone === "error"
                     ? "border-danger"
                     : status.tone === "ok"
@@ -827,7 +827,7 @@ export function TryOnStudio({
             })}
           </div>
           {shapeInfo ? (
-            <div className="mt-4 border-s-4 border-accent bg-white p-4 text-sm leading-relaxed text-stone">
+            <div className="mt-4 border border-line bg-white p-4 text-sm leading-relaxed text-stone">
               <p>{shapeInfo.advice}</p>
               <label className="mt-3 flex items-center gap-2 font-semibold text-ink">
                 <input

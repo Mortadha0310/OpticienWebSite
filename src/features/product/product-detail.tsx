@@ -101,7 +101,7 @@ export function ProductDetail({
             transition={{ duration: 1, ease: EASE, delay: 0.1 }}
             className="flex flex-col"
           >
-            <ProductBadges product={product} />
+            <ProductBadges product={product} max={3} />
             <h1 className="display-lg mt-3 md:mt-4">{product.name}</h1>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-stone">
               {product.brand ? (

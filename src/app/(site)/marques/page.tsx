@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/site/page-intro";
 import { Reveal } from "@/components/site/motion";
-import { SmartImage } from "@/components/ui/smart-image";
+import { BrandCard, brandPackshots } from "@/features/brands/brand-card";
+import { getTryOnCatalog } from "@/lib/data/tryon";
 import { getBrands } from "@/lib/data/site";
 import { getProductCounts } from "@/lib/data/products";
 import { t } from "@/i18n";
@@ -15,7 +14,12 @@ export const metadata: Metadata = {
 };
 
 export default async function BrandsPage() {
-  const [brands, counts] = await Promise.all([getBrands(), getProductCounts()]);
+  const [brands, counts, catalog] = await Promise.all([
+    getBrands(),
+    getProductCounts(),
+    getTryOnCatalog(),
+  ]);
+  const images = brandPackshots(catalog);
   return (
     <>
       <PageIntro
@@ -26,28 +30,19 @@ export default async function BrandsPage() {
       />
       <section className="container-x py-14 md:py-20">
         {brands.length === 0 ? (
-          <p className="border border-line px-8 py-16 text-center text-stone">Les marques seront bientôt présentées.</p>
+          <p className="border border-line px-8 py-16 text-center text-stone">
+            Les marques seront bientôt présentées.
+          </p>
         ) : (
-          <ul className="grid border-s border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {brands.map((brand, i) => (
-              <Reveal as="li" key={brand.id} delay={(i % 3) * 0.06} y={16} className="border-b border-e border-line">
-                  <Link href={`/marques/${brand.slug}`} className="group flex h-full min-h-64 flex-col justify-between bg-paper p-7 transition-colors duration-300 hover:bg-white md:p-8">
-                    <div className="flex items-start justify-between gap-4">
-                      {brand.logo_url ? (
-                        <span className="relative block h-14 w-40">
-                          <SmartImage src={brand.logo_url} alt={brand.name} fill sizes="160px" className="object-contain object-left" />
-                        </span>
-                      ) : (
-                        <span aria-hidden className="eyelet" />
-                      )}
-                      <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.75} />
-                    </div>
-                    <div className="mt-12">
-                      <h2 className="display-md">{brand.name}</h2>
-                      {brand.description ? <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-stone">{brand.description}</p> : null}
-                      <p className="figure mt-6 text-stone">{counts.byBrand[brand.id] ?? 0} modèles</p>
-                    </div>
-                  </Link>
+              <Reveal as="li" key={brand.id} delay={(i % 3) * 0.06} y={16}>
+                <BrandCard
+                  brand={brand}
+                  count={counts.byBrand[brand.id] ?? 0}
+                  images={images[brand.name] ?? []}
+                  size="lg"
+                />
               </Reveal>
             ))}
           </ul>
