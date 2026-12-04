@@ -479,7 +479,7 @@ export function TryOnStudio({
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* The mirror */}
       <div className="lg:col-span-7">
-        <div className="bench relative isolate flex flex-col overflow-hidden px-4 pb-8 pt-5 sm:px-8 sm:pt-7 lg:sticky lg:top-[calc(var(--header-h)+1rem)]">
+        <div className="bench relative isolate flex flex-col overflow-hidden px-5 pb-10 pt-10 sm:pe-8 sm:ps-12 sm:pt-12 lg:sticky lg:top-[calc(var(--header-h)+1rem)]">
           <BenchMat id="tryon-mat" />
           {/* Source */}
           <div
@@ -702,7 +702,7 @@ export function TryOnStudio({
                       .filter(Boolean)
                       .join(" · ")}
                     {selected.code ? (
-                      <span className="figure ms-2 text-ink">
+                      <span className="figure ms-2 whitespace-nowrap text-ink">
                         {selected.code}
                       </span>
                     ) : null}

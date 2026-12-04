@@ -83,6 +83,9 @@ export interface ProductCard {
   lens_width: number | null;
   bridge_width: number | null;
   temple_length: number | null;
+  gender: Gender | null;
+  /** Transparent try-on cut-out, when the frame has one. */
+  tryon_image_url: string | null;
   brand: { name: string; slug: string } | null;
   images: Pick<ProductImage, "url" | "alt" | "sort_order" | "is_primary">[];
 }
