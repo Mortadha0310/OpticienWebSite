@@ -101,6 +101,8 @@ export interface ProductDetail extends Omit<ProductCard, "images"> {
   category: Pick<Category, "id" | "name" | "slug"> | null;
   brand_full: Pick<Brand, "id" | "name" | "slug" | "logo_url"> | null;
   variants: ProductVariant[];
+  /** Transparent try-on cut-out (1280 x 480, lens centres at x=380/900, y=232). */
+  tryon_image_url: string | null;
 }
 
 export interface OpeningHour {

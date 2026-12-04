@@ -46,7 +46,7 @@ function buildNav(categories: Category[], collections: Collection[], brands: Bra
     };
   });
 
-  const items: NavItem[] = [{ label: t.nav.home, href: "/" }, ...categoryItems];
+  const items: NavItem[] = [{ label: t.nav.home, href: "/" }, ...categoryItems, { label: "Essayage virtuel", href: "/essayage" }];
 
   if (collections.length) {
     const half = Math.ceil(collections.length / 2);

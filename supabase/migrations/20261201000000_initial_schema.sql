@@ -322,6 +322,9 @@ create table if not exists public.site_settings (
   updated_at             timestamptz not null default now()
 );
 
+-- Added for the virtual try-on: optional transparent front-view PNG of a frame.
+alter table public.products add column if not exists tryon_image_url text;
+
 -- Added after the first release: shows a "demo catalogue" notice on the site.
 alter table public.site_settings add column if not exists demo_notice boolean not null default false;
 

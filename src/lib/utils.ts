@@ -5,8 +5,16 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatPrice(value: number | null | undefined, currency = "EUR", locale = "fr-FR") {
+export function formatPrice(value: number | null | undefined, currency = "TND", locale = "fr-FR") {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "";
+  // Tunisian dinar: shops write "189 DT", not the ISO code Intl prints ("189 TND").
+  if (currency.toUpperCase() === "TND") {
+    const n = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: Number(value) % 1 === 0 ? 0 : 3,
+      maximumFractionDigits: 3,
+    }).format(Number(value));
+    return `${n}\u00a0DT`;
+  }
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
@@ -17,6 +25,20 @@ export function formatPrice(value: number | null | undefined, currency = "EUR", 
   } catch {
     return `${Number(value).toFixed(2)} ${currency}`;
   }
+}
+
+/** Filled-in opening hours, or none when nothing but closed days is set (a lone "Fermé" is not a timetable). */
+export function openingHours(hours: { day: string; hours: string }[]) {
+  const filled = hours.filter((h) => h.day && h.hours?.trim());
+  return filled.some((h) => !/^ferm/i.test(h.hours.trim())) ? filled : [];
+}
+
+/** Human name of the shop's currency, for sentences ("exprimés en …"). */
+export function currencyName(currency: string) {
+  const c = currency.toUpperCase();
+  if (c === "TND") return "dinars tunisiens (DT)";
+  if (c === "EUR") return "euros (€)";
+  return c;
 }
 
 export function slugify(input: string) {

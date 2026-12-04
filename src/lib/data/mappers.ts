@@ -120,6 +120,7 @@ export function mapProductDetail(row: Row): ProductDetail {
       ? { id: str(brand.id), name: str(brand.name), slug: str(brand.slug), logo_url: strOrNull(brand.logo_url) }
       : null,
     variants: variants.sort((a, b) => a.sort_order - b.sort_order),
+    tryon_image_url: strOrNull(row.tryon_image_url),
   };
 }
 
@@ -185,7 +186,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   socials: {},
   google_maps_url: null,
   google_maps_embed_url: null,
-  currency: "EUR",
+  currency: "TND",
   default_locale: "fr",
   theme: {},
   seo_title: null,
@@ -215,7 +216,7 @@ export function mapSettings(r: Row | null): SiteSettings {
     socials: obj(r.socials) as SiteSettings["socials"],
     google_maps_url: strOrNull(r.google_maps_url),
     google_maps_embed_url: strOrNull(r.google_maps_embed_url),
-    currency: str(r.currency) || "EUR",
+    currency: str(r.currency) || "TND",
     default_locale: str(r.default_locale) || "fr",
     theme: obj(r.theme) as SiteSettings["theme"],
     seo_title: strOrNull(r.seo_title),

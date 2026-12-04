@@ -40,6 +40,7 @@ export async function saveProduct(productId: string | null, input: unknown): Pro
       lens_width: v.lens_width,
       bridge_width: v.bridge_width,
       temple_length: v.temple_length,
+      tryon_image_url: v.tryon_image_url,
       stock_status: v.stock_status,
       is_published: v.is_published,
       is_featured: v.is_featured,

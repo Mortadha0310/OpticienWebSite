@@ -76,6 +76,13 @@ export function Hero({
                 <ArrowRight className="size-4" strokeWidth={2} />
               </Link>
             ) : null}
+            <Link
+              href="/essayage"
+              className="inline-flex items-center gap-1.5 underline decoration-accent decoration-2 underline-offset-[0.35em] transition-colors hover:decoration-on-bench"
+            >
+              Essayer sur mon visage
+              <ArrowRight className="size-4" strokeWidth={2} />
+            </Link>
             {whatsappHref ? (
               <a
                 href={whatsappHref}

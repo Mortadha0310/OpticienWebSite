@@ -117,6 +117,7 @@ export const productSchema = z
     lens_width: optionalInt(1, 120),
     bridge_width: optionalInt(1, 60),
     temple_length: optionalInt(1, 200),
+    tryon_image_url: optionalUrl,
     stock_status: stockStatusSchema,
     is_published: z.boolean(),
     is_featured: z.boolean(),
