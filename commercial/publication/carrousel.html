@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel — essayage virtuel</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bench:#1f3b34; --brass:#b98a3e; --brass-ink:#7a5a22; --brass-hi:#d9ad5f; --paper:#f1f2ee; --sand:#e2e6e1; --ink:#16231f; --stone:#5d6b66; --line:#cfd5cf; --on-bench:#eef2ee; --muted:#a9bbb1; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#888; font-family:"Archivo",system-ui,sans-serif; display:flex; flex-direction:column; gap:40px; padding:40px; }
+  .s { position:relative; width:1080px; height:1350px; overflow:hidden; flex:none; }
+  .bench { background:var(--bench); color:var(--on-bench); }
+  .bench::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px); background-size:54px 54px; }
+  .paper { background:var(--paper); color:var(--ink); }
+  .s > * { position:relative; }
+  .pin { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--brass); border:4px solid var(--brass-ink); flex:none; }
+  .tagline { display:flex; align-items:center; gap:16px; font-size:30px; font-weight:700; letter-spacing:-.01em; }
+  .fig { font-family:"Martian Mono",ui-monospace,monospace; letter-spacing:-.02em; }
+  h1, h2 { font-stretch:80%; font-weight:800; letter-spacing:-.03em; line-height:.96; }
+  h1 em, h2 em { font-style:normal; color:var(--brass-hi); }
+  .paper h2 em { color:var(--brass-ink); }
+  .phone { position:absolute; background:#0d1512; border-radius:64px; padding:16px; box-shadow:0 50px 80px -40px rgb(0 0 0/.65); }
+  .phone .scr { width:100%; height:100%; border-radius:50px; overflow:hidden; background:var(--bench); }
+  .phone img { width:100%; display:block; }
+  .count { position:absolute; top:64px; right:72px; font-size:24px; color:var(--muted); }
+  .paper .count { color:var(--stone); }
+
+  /* 1 */
+  #s1 { padding:72px; }
+  #s1 h1 { margin-top:84px; font-size:124px; max-width:9ch; }
+  #s1 .phone { width:470px; height:960px; right:-20px; bottom:-120px; transform:rotate(4deg); }
+  #s1 .swipe { position:absolute; left:72px; bottom:72px; display:flex; align-items:center; gap:14px; font-size:28px; font-weight:600; color:var(--muted); }
+  #s1 .swipe b { color:var(--brass-hi); font-size:36px; }
+
+  /* 2 */
+  #s2 { padding:72px; }
+  #s2 h2 { margin-top:60px; font-size:84px; max-width:12ch; }
+  #s2 .duo { position:absolute; left:72px; right:72px; bottom:0; height:880px; }
+  #s2 .phone { width:440px; height:900px; bottom:-120px; }
+  #s2 .p1 { left:0; transform:rotate(-3deg); }
+  #s2 .p2 { right:0; bottom:-60px; transform:rotate(3deg); }
+  #s2 .cap { position:absolute; z-index:2; background:var(--bench); color:var(--on-bench); font-size:30px; font-weight:700; padding:18px 24px; box-shadow:0 18px 30px -16px rgb(0 0 0/.5); display:flex; gap:14px; align-items:baseline; }
+  #s2 .cap .fig { color:var(--brass-hi); font-size:24px; }
+  #s2 .c1 { left:-10px; top:110px; }
+  #s2 .c2 { right:-10px; top:170px; }
+
+  /* 3 */
+  #s3 { padding:72px; display:grid; grid-template-columns:1fr 430px; gap:56px; } #s3 > .count { position:absolute; }
+  #s3 h2 { margin-top:60px; font-size:76px; }
+  #s3 ul { margin-top:56px; list-style:none; display:grid; gap:26px; }
+  #s3 li { display:grid; grid-template-columns:40px 1fr; font-size:31px; line-height:1.3; color:var(--stone); }
+  #s3 li::before { content:""; width:16px; height:16px; margin-top:12px; background:var(--brass); }
+  #s3 li b { color:var(--ink); font-weight:700; }
+  #s3 .phone { position:relative; width:430px; height:auto; margin-top:230px; transform:rotate(2deg); }
+
+  /* 4 */
+  #s4 { padding:72px; display:flex; flex-direction:column; }
+  #s4 h2 { margin-top:190px; font-size:112px; max-width:10ch; }
+  #s4 .lede { margin-top:44px; font-size:36px; line-height:1.4; color:var(--muted); max-width:24ch; }
+  #s4 .link { margin-top:80px; border:2px solid rgb(255 255 255/.25); padding:30px 34px; }
+  #s4 .link span { display:block; font-size:26px; color:var(--muted); }
+  #s4 .link .fig { margin-top:10px; font-size:40px; color:var(--on-bench); }
+  #s4 .cta { margin-top:28px; align-self:flex-start; background:var(--brass); color:var(--ink); font-size:34px; font-weight:750; padding:28px 34px; box-shadow:inset 0 -5px 0 rgb(0 0 0/.18); }
+</style>
+</head>
+<body>
+
+<section class="s bench" id="s1">
+  <div class="tagline"><span class="pin"></span>Pour les opticiens</div>
+  <span class="count fig">1/4</span>
+  <h1>Vos clients essaient vos montures <em>sur leur visage.</em></h1>
+  <div class="phone"><div class="scr"><img src="ecran-camera.png" alt=""></div></div>
+  <div class="swipe">Faites glisser <b>→</b></div>
+</section>
+
+<section class="s paper" id="s2">
+  <div class="tagline"><span class="pin"></span>Essayage virtuel</div>
+  <span class="count fig">2/4</span>
+  <h2>Depuis leur téléphone, <em>avant de venir.</em></h2>
+  <div class="duo">
+    <div class="cap c1"><span class="fig">01</span>Ils font glisser les montures</div>
+    <div class="phone p1"><div class="scr"><img src="ecran-modele.png" alt=""></div></div>
+    <div class="cap c2"><span class="fig">02</span>Ou essaient avec la caméra</div>
+    <div class="phone p2"><div class="scr"><img src="ecran-camera.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="s paper" id="s3">
+  <div>
+    <div class="tagline"><span class="pin"></span>Tout est inclus</div>
+    <h2>Puis ils voient le prix et vous écrivent <em>sur WhatsApp.</em></h2>
+    <ul>
+      <li><span><b>Un site à votre nom</b>, avec vos montures et vos prix en DT</span></li>
+      <li><span><b>Essayage</b> par caméra, photo ou sur un modèle</span></li>
+      <li><span><b>Demandes WhatsApp</b> et rendez-vous</span></li>
+      <li><span><b>Vous gérez tout</b> : montures, prix, promos</span></li>
+      <li><span><b>Rien n’est envoyé</b> : le visage reste sur le téléphone</span></li>
+    </ul>
+  </div>
+  <span class="count fig">3/4</span>
+  <div><div class="phone"><div class="scr"><img src="ecran-fiche.png" alt=""></div></div></div>
+</section>
+
+<section class="s bench" id="s4">
+  <div class="tagline"><span class="pin"></span>Opticiens, à vous de jouer</div>
+  <span class="count fig">4/4</span>
+  <h2>Soyez le premier de votre ville à <em>le proposer.</em></h2>
+  <p class="lede">Une démo gratuite, avec vos propres montures, en 48&nbsp;h.</p>
+  <div class="link"><span>Testez-la maintenant sur votre téléphone</span><div class="fig">opticien-website.vercel.app</div></div>
+  <div class="cta">Écrivez-nous en message privé</div>
+</section>
+
+</body>
+</html>
