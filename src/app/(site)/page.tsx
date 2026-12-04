@@ -49,6 +49,13 @@ export default async function HomePage() {
   // The hero is always rendered (with defaults) so the page never starts empty.
   const heroSection = sections.find((s) => s.key === "hero") as HomepageSection<"hero"> | undefined;
   const hero = heroSection?.content ?? parseHomepageContent("hero", {});
+  // Packshots per brand for the brand cards (front views, most viewed first).
+  const brandImages: Record<string, string[]> = {};
+  for (const f of catalog) {
+    if (!f.brand || !f.image) continue;
+    const list = (brandImages[f.brand] ??= []);
+    if (list.length < 2) list.push(f.image);
+  }
 
 
   return (
@@ -92,6 +99,7 @@ export default async function HomePage() {
                   content={(section as HomepageSection<"brands">).content}
                   brands={brands}
                   counts={counts.byBrand}
+                  images={brandImages}
                 />
               );
             case "promo":

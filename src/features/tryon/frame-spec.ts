@@ -34,6 +34,8 @@ export interface TryOnFrame {
   code: string | null;
   spec: FrameSpec;
   shapeLabel: string;
+  /** Who the frame is made for, to pick the matching model in the hero. */
+  gender: "homme" | "femme" | "unisexe" | "enfant" | null;
 }
 
 const SHAPE_ALIASES: [RegExp, FrameShape][] = [

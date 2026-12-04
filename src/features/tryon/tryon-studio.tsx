@@ -10,7 +10,7 @@ import { track } from "@/components/site/tracker";
 import { EASE } from "@/components/site/motion";
 import { FrameArt, FRAME_FIT, FRAME_VIEWBOX } from "./frame-art";
 import { FACE_SHAPES, type FaceShape, type TryOnFrame } from "./frame-spec";
-import { Mannequin, MANNEQUIN, MANNEQUIN_EYES } from "./mannequin";
+import { Mannequin, MANNEQUIN, MANNEQUIN_EYES, MANNEQUIN_MODELS, mannequinSrc, type MannequinModel } from "./mannequin";
 import { detectFace, estimateFaceShape, loadFaceApi, type FaceGeometry, type Point } from "./face-detect";
 
 type Mode = "mannequin" | "camera" | "photo";
@@ -43,6 +43,7 @@ export function TryOnStudio({
   whatsapp: string | null;
 }) {
   const [mode, setMode] = React.useState<Mode>("mannequin");
+  const [model, setModel] = React.useState<MannequinModel>("femme");
   const [media, setMedia] = React.useState<{ w: number; h: number }>({ w: MANNEQUIN.width, h: MANNEQUIN.height });
   const [geometry, setGeometry] = React.useState<FaceGeometry>(MANNEQUIN_GEOMETRY);
   const [photoUrl, setPhotoUrl] = React.useState<string | null>(null);
@@ -277,10 +278,13 @@ export function TryOnStudio({
     if (!selected) return;
     setBusy(true);
     try {
+      // The model portraits ship at 2x: export them at that size too.
+      const R = mode === "mannequin" ? 2 : 1;
       const canvas = document.createElement("canvas");
-      canvas.width = media.w;
-      canvas.height = media.h;
+      canvas.width = media.w * R;
+      canvas.height = media.h * R;
       const ctx = canvas.getContext("2d")!;
+      ctx.scale(R, R);
       if (mode === "camera" && videoRef.current) {
         ctx.save();
         ctx.translate(media.w, 0);
@@ -290,10 +294,7 @@ export function TryOnStudio({
       } else if (mode === "photo" && imgRef.current) {
         ctx.drawImage(imgRef.current, 0, 0, media.w, media.h);
       } else {
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() || "#eef0f2";
-        ctx.fillRect(0, 0, media.w, media.h);
-        const svg = stageRef.current?.querySelector<SVGSVGElement>("[data-mannequin] svg");
-        if (svg) ctx.drawImage(await svgToImage(svg, media.w, media.h), 0, 0, media.w, media.h);
+        ctx.drawImage(await loadImage(mannequinSrc(model)), 0, 0, media.w, media.h);
       }
       const frameImg = selected.tryonImage
         ? await loadImage(selected.tryonImage)
@@ -353,7 +354,7 @@ export function TryOnStudio({
               >
                 {mode === "mannequin" ? (
                   <div data-mannequin className="absolute inset-0">
-                    <Mannequin className="h-full w-full" />
+                    <Mannequin model={model} priority className="h-full w-full" />
                   </div>
                 ) : null}
                 <video
@@ -411,6 +412,29 @@ export function TryOnStudio({
                 {busy ? (
                   <div className="absolute start-1/2 top-[9%] inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-[0.8125rem] font-medium text-ink shadow">
                     <Loader2 className="size-4 animate-spin" /> Analyse sur l’appareil…
+                  </div>
+                ) : null}
+                {mode === "mannequin" ? (
+                  <div
+                    role="radiogroup"
+                    aria-label="Modèle"
+                    className="absolute bottom-[7%] start-1/2 inline-flex -translate-x-1/2 gap-1 rounded-full bg-white/92 p-1 shadow-[0_10px_24px_-14px_rgb(15_18_22/0.6)] backdrop-blur-sm"
+                  >
+                    {MANNEQUIN_MODELS.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={model === m.id}
+                        onClick={() => setModel(m.id)}
+                        className={cn(
+                          "h-9 rounded-full px-4 text-[0.875rem] font-semibold transition-colors",
+                          model === m.id ? "bg-ink text-white" : "text-stone hover:text-ink",
+                        )}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
                   </div>
                 ) : null}
                 {mode === "camera" ? (

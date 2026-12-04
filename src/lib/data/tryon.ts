@@ -19,7 +19,7 @@ export async function getTryOnCatalog(): Promise<TryOnFrame[]> {
   const { data, error } = await sb
     .from("products")
     .select(
-      "id,slug,name,effective_price,frame_shape,frame_color,frame_material,lens_type,lens_width,bridge_width,temple_length,tryon_image_url,view_count,brand:brands(name),category:categories(slug),images:product_images(url,sort_order,is_primary),variants:product_variants(color_hex,sort_order)",
+      "id,slug,name,gender,effective_price,frame_shape,frame_color,frame_material,lens_type,lens_width,bridge_width,temple_length,tryon_image_url,view_count,brand:brands(name),category:categories(slug),images:product_images(url,sort_order,is_primary),variants:product_variants(color_hex,sort_order)",
     )
     .eq("is_published", true)
     .order("view_count", { ascending: false })
@@ -55,6 +55,7 @@ export async function getTryOnCatalog(): Promise<TryOnFrame[]> {
       }),
       spec,
       shapeLabel: SHAPE_LABELS[spec.shape],
+      gender: (r.gender as TryOnFrame["gender"]) ?? null,
     };
   });
 }

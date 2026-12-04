@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/page-intro";
 import { getSiteSettings } from "@/lib/data/site";
 import { t } from "@/i18n";
+import { currencyName } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Conditions générales",
@@ -30,7 +31,7 @@ export default async function TermsPage() {
           <h2>Produits et prix</h2>
           <p>
             Les photographies et descriptions sont aussi fidèles que possible mais n’ont pas de valeur contractuelle. Les prix indiqués
-            concernent la monture seule, sont exprimés en {s.currency} et peuvent évoluer. La disponibilité affichée est indicative et doit être
+            concernent la monture seule, sont exprimés en {currencyName(s.currency)} et peuvent évoluer. La disponibilité affichée est indicative et doit être
             confirmée par la boutique.
           </p>
           <h2>Demandes d’information</h2>

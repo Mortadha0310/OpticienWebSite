@@ -4,6 +4,7 @@ import { STATION_DRAWINGS } from "./station-drawings";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ImageReveal, Reveal } from "@/components/site/motion";
 import { SmartImage } from "@/components/ui/smart-image";
+import { cn } from "@/lib/utils";
 import { InstagramIcon } from "@/components/icons/social";
 import { getHighlightedProducts } from "@/lib/data/products";
 import type { Brand, SiteSettings } from "@/types/models";
@@ -109,14 +110,24 @@ export function Editorial({ content }: { content: EditorialContent }) {
   );
 }
 
+/** "Marque de démonstration — à remplacer. Lignes architecturales…" → the line that describes the house. */
+function brandLine(description: string | null | undefined) {
+  if (!description) return null;
+  const parts = description.split(/(?<=\.)\s+/).filter((p) => !/d[ée]monstration|à remplacer/i.test(p));
+  return parts[0]?.replace(/\.$/, "") ?? null;
+}
+
 export function BrandsShowcase({
   content,
   brands,
   counts,
+  images = {},
 }: {
   content: BrandsSectionContent;
   brands: Brand[];
   counts: Record<string, number>;
+  /** Packshots of each brand's frames, keyed by brand name. */
+  images?: Record<string, string[]>;
 }) {
   const featured = brands.filter((b) => b.is_featured);
   const list = (featured.length ? featured : brands).slice(0, 10);
@@ -126,26 +137,55 @@ export function BrandsShowcase({
       <div className="container-x">
         <SectionHeading title={content.title || "Les marques"} link={{ href: "/marques", label: "Toutes les marques" }} />
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
-          {list.map((brand, i) => (
-            <Reveal as="li" key={brand.id} delay={(i % 4) * 0.04} y={10} >
-              <Link href={`/marques/${brand.slug}`} className="group flex h-full min-h-48 flex-col justify-between rounded-3xl bg-white p-6 transition-shadow duration-500 hover:shadow-[0_24px_44px_-30px_rgb(15_18_22/0.4)]">
-                <span className="flex items-start justify-between gap-3">
-                  {brand.logo_url ? (
-                    <span className="relative block h-10 w-28">
-                      <SmartImage src={brand.logo_url} alt={brand.name} fill sizes="112px" className="object-contain object-left" />
+          {list.map((brand, i) => {
+            const shots = images[brand.name] ?? [];
+            const line = brandLine(brand.description);
+            return (
+              <Reveal as="li" key={brand.id} delay={(i % 4) * 0.04} y={10}>
+                <Link
+                  href={`/marques/${brand.slug}`}
+                  className="group flex h-full flex-col rounded-3xl bg-white p-2.5 transition-shadow duration-500 hover:shadow-[0_24px_44px_-30px_rgb(15_18_22/0.4)]"
+                >
+                  {shots.length ? (
+                    <span className="relative block aspect-[3/2] overflow-hidden rounded-2xl bg-[#eae9e7]">
+                      <SmartImage
+                        src={shots[0]}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                        className={cn("object-cover transition-opacity duration-500", shots[1] && "group-hover:opacity-0")}
+                      />
+                      {shots[1] ? (
+                        <SmartImage
+                          src={shots[1]}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                          className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                        />
+                      ) : null}
                     </span>
-                  ) : (
-                    <span className="display-md">{brand.name}</span>
-                  )}
-                  <ArrowUpRight className="size-5 shrink-0 text-stone transition-colors group-hover:text-accent" strokeWidth={1.75} />
-                </span>
-                <span className="mt-8 flex items-end justify-between gap-3">
-                  <span className="line-clamp-2 max-w-[28ch] text-sm leading-snug text-stone">{brand.description?.split(".")[0]}</span>
-                  <span className="shrink-0 text-sm text-stone"><span className="figure text-ink">{counts[brand.id] ?? 0}</span> modèles</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+                  ) : null}
+                  <span className="flex flex-1 flex-col px-3.5 pb-3 pt-4">
+                    <span className="flex items-start justify-between gap-3">
+                      {brand.logo_url ? (
+                        <span className="relative block h-9 w-28">
+                          <SmartImage src={brand.logo_url} alt={brand.name} fill sizes="112px" className="object-contain object-left" />
+                        </span>
+                      ) : (
+                        <span className="display-sm">{brand.name}</span>
+                      )}
+                      <ArrowUpRight className="mt-1 size-5 shrink-0 text-stone transition-colors group-hover:text-accent" strokeWidth={1.75} />
+                    </span>
+                    {line ? <span className="mt-1.5 line-clamp-2 max-w-[32ch] text-sm leading-snug text-stone">{line}</span> : null}
+                    <span className="mt-auto pt-4 text-sm text-stone">
+                      <span className="figure text-ink">{counts[brand.id] ?? 0}</span> {(counts[brand.id] ?? 0) > 1 ? "modèles" : "modèle"}
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

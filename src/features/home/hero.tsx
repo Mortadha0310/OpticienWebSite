@@ -9,7 +9,7 @@ import { EASE } from "@/components/site/motion";
 import { cn, formatPrice } from "@/lib/utils";
 import type { HeroContent } from "@/lib/validation/homepage";
 import { FrameArt, FRAME_FIT, FRAME_VIEWBOX } from "@/features/tryon/frame-art";
-import { Mannequin, MANNEQUIN, MANNEQUIN_EYES } from "@/features/tryon/mannequin";
+import { Mannequin, MANNEQUIN, MANNEQUIN_EYES, MANNEQUIN_MODELS, type MannequinModel } from "@/features/tryon/mannequin";
 import type { TryOnFrame } from "@/features/tryon/frame-spec";
 
 // Where a frame sits on the mannequin, in % of the mirror.
@@ -23,7 +23,7 @@ const LEGACY_CTA = new Set(["Réserver un essai"]);
 
 /**
  * The fitting mirror: headline and the two actions on the left; on the right an
- * oval mirror on its stand where the mannequin wears real catalogue frames,
+ * oval mirror on its stand where a photographed model wears real catalogue frames,
  * swapped with the chips below it.
  */
 export function Hero({
@@ -46,6 +46,14 @@ export function Hero({
   const lines = title.split("\n").filter(Boolean);
   const [index, setIndex] = React.useState(0);
   const frame = frames[index] ?? null;
+  // The model follows the frame: a men's frame on him, a women's frame on her;
+  // unisex and kids' frames keep whoever is already wearing the last one.
+  const [model, setModel] = React.useState<MannequinModel>(frames[0]?.gender === "homme" ? "homme" : "femme");
+  const pick = (i: number) => {
+    setIndex(i);
+    const g = frames[i]?.gender;
+    if (g === "homme" || g === "femme") setModel(g);
+  };
   const ctaLabel = content.primary_cta_label && !LEGACY_CTA.has(content.primary_cta_label) ? content.primary_cta_label : "Essayer sur mon visage";
   const ctaHref = content.primary_cta_href && !LEGACY_CTA.has(content.primary_cta_label ?? "") ? content.primary_cta_href : "/essayage";
 
@@ -99,13 +107,20 @@ export function Hero({
             >
               <div className="rounded-[50%] bg-white p-3 shadow-[0_40px_70px_-40px_rgb(15_18_22/0.55),0_2px_4px_rgb(15_18_22/0.08)]">
                 <div className="mirror-glass relative overflow-hidden rounded-[50%]" style={{ aspectRatio: `${MANNEQUIN.width} / ${MANNEQUIN.height}` }}>
-                  <Mannequin className="absolute inset-0 h-full w-full translate-y-[4%]" />
+                  {MANNEQUIN_MODELS.map((m) => (
+                    <Mannequin
+                      key={m.id}
+                      model={m.id}
+                      priority={m.id === model}
+                      className={cn("absolute inset-0 h-full w-full transition-opacity duration-700 ease-out", m.id === model ? "opacity-100" : "opacity-0")}
+                    />
+                  ))}
                   {frame ? (
                     <div
                       className="absolute"
                       style={{
                         left: `${EYE_X * 100}%`,
-                        top: `${EYE_Y * 100 + 4}%`, // the mannequin is drawn 4% lower
+                        top: `${EYE_Y * 100}%`,
                         width: `${FRAME_W * 100}%`,
                         aspectRatio: `${FRAME_VIEWBOX.width} / ${FRAME_VIEWBOX.height}`,
                         transform: `translate(-50%, -${(FRAME_VIEWBOX.eyeY / FRAME_VIEWBOX.height) * 100}%)`,
@@ -162,9 +177,9 @@ export function Hero({
                   <button
                     key={f.id}
                     type="button"
-                    onClick={() => setIndex(i)}
+                    onClick={() => pick(i)}
                     aria-pressed={i === index}
-                    aria-label={`Essayer ${f.name} sur le mannequin`}
+                    aria-label={`Essayer ${f.name} sur le modèle`}
                     className={cn(
                       "flex aspect-[16/9] items-center justify-center rounded-xl border bg-white px-2 transition-[border-color,box-shadow]",
                       i === index ? "border-accent shadow-[0_0_0_3px_var(--tint)]" : "border-transparent hover:border-line",
