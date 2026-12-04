@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Offre — Site opticien avec essayage virtuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ====== À MODIFIER : vos coordonnées ====== */
+  :root {
+    --bench: #1f3b34; --bench-2: #2a4a42; --brass: #b98a3e; --brass-ink: #7a5a22; --brass-hi: #d9ad5f;
+    --paper: #f1f2ee; --sand: #e2e6e1; --ink: #16231f; --stone: #5d6b66; --line: #cfd5cf; --on-bench: #eef2ee; --on-bench-muted: #a9bbb1;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { width: 210mm; height: 297mm; overflow: hidden; font-family: "Archivo", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fig { font-family: "Martian Mono", ui-monospace, monospace; letter-spacing: -0.02em; }
+
+  /* ---------- the bench ---------- */
+  .top { position: relative; background: var(--bench); color: var(--on-bench); height: 110mm; padding: 13mm 14mm 0 14mm; overflow: hidden; display: grid; grid-template-columns: 1fr 58mm; gap: 10mm; }
+  .top::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px); background-size: 10mm 10mm; }
+  .top > * { position: relative; }
+  .brand { display: flex; align-items: center; gap: 2.4mm; font-weight: 700; font-size: 10.5pt; letter-spacing: -0.01em; color: var(--on-bench); }
+  .pin { width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--brass); border: .7mm solid var(--brass-ink); flex: none; }
+  h1 { margin-top: 10mm; font-stretch: 82%; font-weight: 800; font-size: 31pt; line-height: 1; letter-spacing: -0.025em; max-width: 15ch; }
+  h1 em { font-style: normal; color: var(--brass-hi); }
+  .lede { margin-top: 6mm; font-size: 12pt; line-height: 1.45; color: var(--on-bench-muted); max-width: 43ch; }
+  .lede strong { color: var(--on-bench); font-weight: 600; }
+  .badge { margin-top: 7mm; display: inline-flex; align-items: center; gap: 2.5mm; border: 1px solid rgb(255 255 255 / .22); padding: 2.6mm 3.6mm; font-size: 9.5pt; font-weight: 600; }
+  .badge b { color: var(--brass-hi); }
+
+  .phone { align-self: end; justify-self: center; width: 56mm; height: 100mm; background: #0d1512; border-radius: 9mm 9mm 0 0; padding: 2.6mm 2.6mm 0; box-shadow: 0 10mm 16mm -8mm rgb(0 0 0 / .6); }
+  .phone .screen { width: 100%; height: 100%; border-radius: 6.6mm 6.6mm 0 0; overflow: hidden; background: var(--bench); }
+  .phone img { width: 100%; display: block; }
+
+  /* ---------- the paper ---------- */
+  .body { padding: 9mm 14mm 0; }
+  h2 { font-stretch: 90%; font-weight: 800; font-size: 14.5pt; letter-spacing: -0.015em; }
+  .features { margin-top: 4.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 8mm; }
+  .features li { list-style: none; display: grid; grid-template-columns: 5mm 1fr; font-size: 10pt; line-height: 1.38; color: var(--stone); }
+  .features li::before { content: ""; width: 2.2mm; height: 2.2mm; margin-top: 1.3mm; background: var(--brass); }
+  .features b { color: var(--ink); font-weight: 650; }
+
+  .row { margin-top: 7.5mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+  .price { background: #fff; border: 1px solid var(--line); padding: 4.5mm 4.5mm 4mm; display: flex; flex-direction: column; }
+  .price .k { font-size: 9.5pt; font-weight: 650; }
+  .price .v { margin-top: 2.5mm; font-size: 19pt; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .price .v small { font-size: 9pt; color: var(--stone); }
+  .price p { margin-top: 2.5mm; font-size: 8.6pt; line-height: 1.4; color: var(--stone); }
+  .price.main { border: 2px solid var(--brass); }
+
+  .excl { margin-top: 3.5mm; background: var(--brass); color: var(--ink); padding: 3.8mm 4.5mm; display: flex; align-items: center; gap: 3.5mm; font-size: 10.3pt; line-height: 1.35; box-shadow: inset 0 -.6mm 0 rgb(0 0 0 / .16); }
+  .excl .pin { background: var(--paper); border-color: var(--brass-ink); }
+  .excl b { font-weight: 750; }
+
+  .steps { margin-top: 7.5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .steps div { border-top: 1px solid var(--ink); padding-top: 3mm; font-size: 9.6pt; line-height: 1.4; color: var(--stone); }
+  .steps .n { font-size: 9pt; color: var(--brass-ink); }
+  .steps b { display: block; margin: 1mm 0 .6mm; color: var(--ink); font-size: 10.5pt; font-weight: 700; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 21mm; padding: 0 14mm; background: var(--sand); display: flex; align-items: center; justify-content: space-between; gap: 8mm; font-size: 10pt; }
+  .foot .who b { display: block; font-size: 11.5pt; }
+  .foot .who span { color: var(--stone); }
+  .foot .demo { text-align: right; color: var(--stone); font-size: 9pt; }
+  .foot .demo .fig { display: block; color: var(--ink); font-size: 9.5pt; margin-top: .6mm; }
+</style>
+</head>
+<body>
+  <section class="top">
+    <div>
+      <div class="brand"><span class="pin"></span>Site opticien · Essayage virtuel</div>
+      <h1>Soyez le premier opticien de votre ville à proposer <em>l’essayage virtuel.</em></h1>
+      <p class="lede">Vos clients essaient <strong>vos montures sur leur visage</strong>, depuis leur téléphone, avant de venir en boutique. Ils choisissent, voient le prix, puis vous écrivent sur WhatsApp.</p>
+    </div>
+    <div class="phone"><div class="screen"><img src="ecran-essayage.png" alt="Essayage virtuel sur téléphone"></div></div>
+  </section>
+
+  <section class="body">
+    <h2>Ce que vous obtenez</h2>
+    <ul class="features">
+      <li><span><b>Essayage virtuel</b> en direct avec la caméra, sur une photo, ou sur un modèle.</span></li>
+      <li><span><b>Un site à votre nom</b> : catalogue, fiches montures, collections, marques, prix en DT.</span></li>
+      <li><span><b>Demandes sur WhatsApp</b> et prise de rendez-vous, directement depuis chaque monture.</span></li>
+      <li><span><b>Un espace de gestion simple</b> : ajoutez vos montures, prix et promotions vous-même.</span></li>
+      <li><span><b>Pensé pour le téléphone</b>, rapide, et visible sur Google.</span></li>
+      <li><span><b>Respect de la vie privée</b> : le visage est analysé sur le téléphone, rien n’est envoyé.</span></li>
+    </ul>
+
+    <div class="row">
+      <div class="price main">
+        <span class="k">Mise en place</span>
+        <span class="v fig">1&#8239;490 <small>DT</small></span>
+        <p>Site à votre nom, 30 montures préparées pour l’essayage, mise en ligne.</p>
+      </div>
+      <div class="price">
+        <span class="k">Abonnement</span>
+        <span class="v fig">89 <small>DT / mois</small></span>
+        <p>Hébergement, mises à jour, assistance, 10 nouvelles montures par mois.</p>
+      </div>
+      <div class="price">
+        <span class="k">Monture en plus</span>
+        <span class="v fig">12 <small>DT</small></span>
+        <p>Photo détourée et réglée pour l’essayage, au-delà des montures incluses.</p>
+      </div>
+    </div>
+    <div class="excl"><span class="pin"></span><span><b>Un seul opticien par ville.</b> L’essayage virtuel est réservé au premier opticien qui signe dans sa ville, pendant 12 mois.</span></div>
+
+    <div class="steps">
+      <div><span class="n fig">01</span><b>Démo gratuite</b>Une version avec vos montures, en 48 h, sans engagement.</div>
+      <div><span class="n fig">02</span><b>Vos montures</b>Je photographie et prépare vos montures pour l’essayage.</div>
+      <div><span class="n fig">03</span><b>En ligne</b>Votre site est en ligne en 7 jours, à votre nom.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="who"><b>[Votre nom]</b><span>[Votre téléphone / WhatsApp] · [Votre e-mail]</span></div>
+    <div class="demo">Voir la démo en ligne<span class="fig">opticien-website.vercel.app</span></div>
+  </footer>
+</body>
+</html>
