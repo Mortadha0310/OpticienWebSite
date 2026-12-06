@@ -45,6 +45,33 @@ const clamp = (v: number, lo: number, hi: number) =>
 
 type Status = { tone: "info" | "error"; text: string } | null;
 
+/** Every visible string of the hero try-on, so the same component can speak French or English. */
+export const HERO_TRYON_FR = {
+  noCamera:
+    "La caméra n’est pas disponible ici. Essayez la page d’essayage avec une photo.",
+  allow: "Autorisez la caméra : l’image reste sur votre appareil.",
+  placeFace:
+    "Placez votre visage face à l’écran, puis faites défiler les montures.",
+  denied:
+    "Caméra refusée. Autorisez-la dans votre navigateur, ou essayez sur le modèle.",
+  failed:
+    "La caméra n’a pas pu démarrer. Essayez sur le modèle, ou avec une photo sur la page d’essayage.",
+  cameraLabel: "Votre caméra",
+  onFace: (name: string) => `Monture ${name} posée sur le visage`,
+  stop: "Arrêter",
+  viewFrame: "Voir la monture",
+  slideHint: "Faites glisser pour changer de monture",
+  railLabel: "Montures à essayer",
+  prev: "Monture précédente",
+  next: "Monture suivante",
+  fullTryOn: "Ajuster la taille, essai complet",
+  backToModel: "Revenir au modèle",
+  opening: "Ouverture de la caméra…",
+  tryCamera: "Essayer avec ma caméra",
+  privacy: "Analysé sur votre appareil, rien n’est envoyé.",
+};
+export type HeroTryOnCopy = typeof HERO_TRYON_FR;
+
 /**
  * The first viewport's try-on: a print pinned on the bench showing the model
  * (or, once allowed, the visitor's camera) wearing the frame that sits under
@@ -53,9 +80,16 @@ type Status = { tone: "info" | "error"; text: string } | null;
 export function HeroTryOn({
   frames,
   currency,
+  copy: t = HERO_TRYON_FR,
+  priceLocale = "fr-FR",
+  links = true,
 }: {
   frames: TryOnFrame[];
   currency: string;
+  copy?: HeroTryOnCopy;
+  priceLocale?: string;
+  /** Link the tag to the product page and offer the full try-on page (French site only). */
+  links?: boolean;
 }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = React.useState(0);
@@ -63,7 +97,10 @@ export function HeroTryOn({
   const [tracked, setTracked] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [status, setStatus] = React.useState<Status>(null);
-  const [media, setMedia] = React.useState<{ w: number; h: number }>({ w: SW, h: SH });
+  const [media, setMedia] = React.useState<{ w: number; h: number }>({
+    w: SW,
+    h: SH,
+  });
   const [geometry, setGeometry] = React.useState<FaceGeometry>(MODEL_GEOMETRY);
 
   const railRef = React.useRef<HTMLDivElement>(null);
@@ -133,14 +170,14 @@ export function HeroTryOn({
     if (!navigator.mediaDevices?.getUserMedia) {
       setStatus({
         tone: "error",
-        text: "La caméra n’est pas disponible ici. Essayez la page d’essayage avec une photo.",
+        text: t.noCamera,
       });
       return;
     }
     setBusy(true);
     setStatus({
       tone: "info",
-      text: "Autorisez la caméra : l’image reste sur votre appareil.",
+      text: t.allow,
     });
     try {
       stopCamera();
@@ -177,7 +214,7 @@ export function HeroTryOn({
       setCamera(true);
       setStatus({
         tone: "info",
-        text: "Placez votre visage face à l’écran, puis faites défiler les montures.",
+        text: t.placeFace,
       });
       let last = 0;
       let found = false;
@@ -211,9 +248,7 @@ export function HeroTryOn({
         (error.name === "NotAllowedError" || error.name === "SecurityError");
       setStatus({
         tone: "error",
-        text: denied
-          ? "Caméra refusée. Autorisez-la dans votre navigateur, ou essayez sur le modèle."
-          : "La caméra n’a pas pu démarrer. Essayez sur le modèle, ou avec une photo sur la page d’essayage.",
+        text: denied ? t.denied : t.failed,
       });
     } finally {
       setBusy(false);
@@ -267,7 +302,7 @@ export function HeroTryOn({
               ref={videoRef}
               playsInline
               muted
-              aria-label="Votre caméra"
+              aria-label={t.cameraLabel}
               className={cn(
                 "absolute max-w-none -scale-x-100",
                 camera ? "block" : "hidden",
@@ -283,7 +318,7 @@ export function HeroTryOn({
             {frame && (!camera || tracked) ? (
               <div
                 role="img"
-                aria-label={`Monture ${frame.name} posée sur le visage`}
+                aria-label={t.onFace(frame.name)}
                 className="pointer-events-none absolute"
                 style={{
                   left: `${((displayX * k + ox) / SW) * 100}%`,
@@ -330,7 +365,7 @@ export function HeroTryOn({
                 onClick={backToModel}
                 className="absolute end-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 bg-white/95 px-3 text-[0.8125rem] font-semibold text-ink transition-colors hover:bg-white"
               >
-                <CameraOff className="size-4" /> Arrêter
+                <CameraOff className="size-4" /> {t.stop}
               </button>
             ) : null}
           </div>
@@ -344,8 +379,8 @@ export function HeroTryOn({
         {frame ? (
           <div className="absolute -bottom-9 -start-3 w-[min(16rem,74%)] -rotate-2 sm:-start-8 lg:-start-14">
             <WorkshopTag hole="var(--bench)" className="text-ink">
-              <Link
-                href={`/produit/${frame.slug}`}
+              <TagLink
+                href={links ? `/produit/${frame.slug}` : null}
                 className="group block py-3 pe-4"
               >
                 <span className="flex items-baseline justify-between gap-3">
@@ -353,7 +388,7 @@ export function HeroTryOn({
                     {frame.name}
                   </span>
                   <span className="figure shrink-0 text-[0.875rem]">
-                    {formatPrice(frame.price, currency)}
+                    {formatPrice(frame.price, currency, priceLocale)}
                   </span>
                 </span>
                 <span className="mt-0.5 flex items-baseline justify-between gap-3 text-sm text-stone">
@@ -366,14 +401,16 @@ export function HeroTryOn({
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
-                  Voir la monture{" "}
-                  <ArrowRight
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                    strokeWidth={2.25}
-                  />
-                </span>
-              </Link>
+                {links ? (
+                  <span className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent-ink">
+                    {t.viewFrame}{" "}
+                    <ArrowRight
+                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={2.25}
+                    />
+                  </span>
+                ) : null}
+              </TagLink>
             </WorkshopTag>
           </div>
         ) : null}
@@ -382,7 +419,7 @@ export function HeroTryOn({
       {/* The rail: slide it, the frame under the brass marker goes on the face */}
       <div className="relative mt-16 w-full max-w-[40rem]">
         <p className="mb-3 text-center text-[0.8125rem] text-on-bench-muted">
-          Faites glisser pour changer de monture
+          {t.slideHint}
         </p>
         <span
           aria-hidden
@@ -392,7 +429,7 @@ export function HeroTryOn({
           ref={railRef}
           onScroll={onRailScroll}
           role="listbox"
-          aria-label="Montures à essayer"
+          aria-label={t.railLabel}
           aria-activedescendant={frame ? `hero-rail-${frame.id}` : undefined}
           tabIndex={0}
           onKeyDown={(e) => {
@@ -445,7 +482,7 @@ export function HeroTryOn({
                   {f.name}
                 </span>
                 <span className="figure text-[0.75rem] text-stone">
-                  {formatPrice(f.price, currency)}
+                  {formatPrice(f.price, currency, priceLocale)}
                 </span>
               </button>
             );
@@ -457,18 +494,26 @@ export function HeroTryOn({
             type="button"
             onClick={() => step(-1)}
             disabled={index === 0}
-            aria-label="Monture précédente"
+            aria-label={t.prev}
             className="hidden size-12 place-items-center border border-on-bench/30 text-on-bench transition-colors hover:border-on-bench disabled:opacity-35 sm:grid"
           >
             <ArrowLeft className="size-4" />
           </button>
-          {camera ? (
+          {camera && links ? (
             <Link
               href={frame ? `/essayage?produit=${frame.slug}` : "/essayage"}
               className="inline-flex h-12 items-center gap-2 border border-on-bench/40 px-5 text-[0.9375rem] font-semibold text-on-bench transition-colors hover:border-on-bench"
             >
-              Ajuster la taille, essai complet <ArrowRight className="size-4" />
+              {t.fullTryOn} <ArrowRight className="size-4" />
             </Link>
+          ) : camera ? (
+            <button
+              type="button"
+              onClick={backToModel}
+              className="inline-flex h-12 items-center gap-2 border border-on-bench/40 px-5 text-[0.9375rem] font-semibold text-on-bench transition-colors hover:border-on-bench"
+            >
+              <CameraOff className="size-4" /> {t.backToModel}
+            </button>
           ) : (
             <button
               type="button"
@@ -481,14 +526,14 @@ export function HeroTryOn({
               ) : (
                 <Camera className="size-[18px]" />
               )}
-              {busy ? "Ouverture de la caméra…" : "Essayer avec ma caméra"}
+              {busy ? t.opening : t.tryCamera}
             </button>
           )}
           <button
             type="button"
             onClick={() => step(1)}
             disabled={index === frames.length - 1}
-            aria-label="Monture suivante"
+            aria-label={t.next}
             className="hidden size-12 place-items-center border border-on-bench/30 text-on-bench transition-colors hover:border-on-bench disabled:opacity-35 sm:grid"
           >
             <ArrowRight className="size-4" />
@@ -524,12 +569,30 @@ export function HeroTryOn({
                 className="size-4 shrink-0 text-accent"
                 strokeWidth={1.75}
               />
-              Analysé sur votre appareil, rien n’est envoyé.
+              {t.privacy}
             </motion.p>
           )}
         </AnimatePresence>
       </div>
     </div>
+  );
+}
+
+function TagLink({
+  href,
+  className,
+  children,
+}: {
+  href: string | null;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return href ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
   );
 }
 
